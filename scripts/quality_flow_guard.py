@@ -65,13 +65,14 @@ def contract_consistency() -> dict[str, Any]:
     for name, payload in (("contract", contract), ("eight_rules", eight)):
         if isinstance(payload, dict) and payload.get("__read_error__"):
             issues.append(f"{name}:json_read_failed:{payload['__read_error__']}")
-    required_end = contract.get("publish_copy", {}).get("hashtags", {}).get("industry_tags_required_at_end", []) if isinstance(contract, dict) else []
-    expected_end = ["#ShortDrama", "#DramaReels", "#MiniSeries"]
-    if required_end != expected_end:
-        issues.append("contract:industry_hashtags_required_at_end_mismatch")
     hashtags = contract.get("publish_copy", {}).get("hashtags", {}) if isinstance(contract, dict) else {}
-    if int(hashtags.get("max_count", 0) or 0) != 5:
-        issues.append("contract:hashtag_max_count_not_5")
+    expected_order = ["category_hashtag", "drama_title_hashtag", "#MoboReels"]
+    if hashtags.get("exact_order_required") != expected_order:
+        issues.append("contract:hashtag_exact_order_required_mismatch")
+    if int(hashtags.get("min_count", 0) or 0) != 3 or int(hashtags.get("max_count", 0) or 0) != 3:
+        issues.append("contract:hashtag_count_not_exactly_3")
+    if hashtags.get("brand_hashtag_must_be_last") != "#MoboReels":
+        issues.append("contract:brand_hashtag_not_moboreels")
     if eight.get("scope", {}).get("max_accounts") != 8:
         issues.append("eight_rules:max_accounts_not_8")
     allowed_accounts = eight.get("scope", {}).get("allowed_accounts", [])
@@ -194,7 +195,7 @@ def contract_consistency() -> dict[str, Any]:
     return {
         "status": "passed" if not issues else "failed",
         "issues": issues,
-        "industry_tags_required_at_end": required_end,
+        "hashtag_exact_order_required": hashtags.get("exact_order_required"),
         "allowed_accounts": allowed_accounts,
         "b_roll_overlay_enabled": bool(eight.get("b_roll_overlay_enabled")),
         "account_effect_bundle_enabled": bool(eight.get("account_effect_bundle_enabled")),

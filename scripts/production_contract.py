@@ -31,7 +31,12 @@ def script_allowlist() -> dict[str, Any]:
 
 
 def industry_hashtag_tail() -> list[str]:
-    return list(contract()["publish_copy"]["hashtags"]["industry_tags_required_at_end"])
+    hashtag_contract = contract()["publish_copy"]["hashtags"]
+    legacy_tail = hashtag_contract.get("industry_tags_required_at_end")
+    if isinstance(legacy_tail, list):
+        return list(legacy_tail)
+    brand = str(hashtag_contract.get("brand_hashtag_must_be_last") or "#MoboReels").strip()
+    return [brand]
 
 
 def segment_count_range(video_id: str) -> tuple[int, int]:

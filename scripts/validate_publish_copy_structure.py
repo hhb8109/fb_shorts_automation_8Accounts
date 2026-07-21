@@ -66,10 +66,10 @@ FIXED_PINNED_REDIRECT_PATTERN = re.compile(
     r"(?i)\blink\s+in\s+the\s+pinned\s+comment\s+below\s*[👇\.\!\?]*"
 )
 HASHTAG_MIN_COUNT = 3
-HASHTAG_MAX_COUNT = 5
+HASHTAG_MAX_COUNT = 3
 DESCRIPTION_BODY_MIN_WORDS = 40
 DESCRIPTION_BODY_MAX_WORDS = 50
-REQUIRED_INDUSTRY_TAGS_AT_END = ["#ShortDrama", "#DramaReels", "#MiniSeries"]
+REQUIRED_BRAND_HASHTAG = "#MoboReels"
 
 DANGLING_OUTLINE_ENDINGS = {"a", "an", "the", "and", "or", "but", "to", "of", "for", "from", "with", "by", "at", "in", "on", "into", "as", "then", "that", "which", "who", "whose", "her", "his", "their"}
 
@@ -159,6 +159,30 @@ def pinned_first_sentence(text: str) -> str:
     if not first_line:
         return ""
     return re.split(r"(?<=[.!?])\s+", first_line, maxsplit=1)[0].strip()
+
+
+def expected_drama_hashtag(drama_title: str = "") -> str:
+    words = re.findall(r"[A-Za-z0-9]+", str(drama_title or ""))
+    return "#" + "".join(word[:1].upper() + word[1:] for word in words) if words else ""
+
+
+def hashtag_protocol_issues(video_id: str, tags: list[str], drama_title: str = "") -> list[str]:
+    issues: list[str] = []
+    if len(tags) != 3 or not all(tag.startswith("#") for tag in tags):
+        issues.append(f"{video_id}:hashtags_must_be_exact_category_title_moboreels")
+        return issues
+    if tags[0] not in AUTHORIZED_HASHTAGS or tags[0] == REQUIRED_BRAND_HASHTAG:
+        issues.append(f"{video_id}:category_hashtag_failed")
+    expected = expected_drama_hashtag(drama_title)
+    if expected and tags[1] != expected:
+        issues.append(f"{video_id}:drama_title_hashtag_failed:expected_{expected}_got_{tags[1]}")
+    if not expected and not re.fullmatch(r"#[A-Z][A-Za-z0-9]{2,}", tags[1]):
+        issues.append(f"{video_id}:drama_title_hashtag_shape_failed")
+    if tags[2] != REQUIRED_BRAND_HASHTAG:
+        issues.append(f"{video_id}:brand_hashtag_must_be_moboreels")
+    if any(tag in {"#ShortDrama", "#DramaReels", "#MiniSeries"} for tag in tags[1:]):
+        issues.append(f"{video_id}:old_industry_tail_hashtags_forbidden")
+    return issues
 
 
 def pinned_comment_protocol_issues(video_id: str, pinned: str, tracking_link: str = "") -> list[str]:
@@ -330,13 +354,7 @@ def validate_new_block(
         issues.append(f"{video_id}:publish_copy_gossip_style_too_weak")
     tag_lines = [line.strip() for line in (description_section.splitlines() if description_section else []) if line.strip().startswith("#")]
     tags = tag_lines[-1].split() if tag_lines else []
-    if not (HASHTAG_MIN_COUNT <= len(tags) <= HASHTAG_MAX_COUNT) or not all(tag.startswith("#") for tag in tags):
-        issues.append(f"{video_id}:hashtags_failed")
-    if len(tags) >= len(REQUIRED_INDUSTRY_TAGS_AT_END) and tags[-len(REQUIRED_INDUSTRY_TAGS_AT_END):] != REQUIRED_INDUSTRY_TAGS_AT_END:
-        issues.append(f"{video_id}:industry_hashtags_not_at_end")
-    unauthorized = [t for t in tags if t not in AUTHORIZED_HASHTAGS]
-    if unauthorized:
-        issues.append(f"{video_id}:unauthorized_hashtags:{','.join(unauthorized)}")
+    issues.extend(hashtag_protocol_issues(video_id, tags, drama_title))
     pinned = "\n".join(_section_lines(block, pinned_heading, ("## Comment Interaction", "Comment Interaction:")) if pinned_heading else [])
     if tracking_link and tracking_link not in pinned:
         issues.append(f"{video_id}:pinned_comment_missing_tracking_link")
@@ -526,13 +544,7 @@ def validate(path: Path, tracking_link: str, video_ids: list[str] | None = None)
         tags = block[3].split()
         if tags:
             hashtag_signatures_by_id.setdefault(video_id, []).append(" ".join(tags))
-        if not (HASHTAG_MIN_COUNT <= len(tags) <= HASHTAG_MAX_COUNT) or not all(tag.startswith("#") for tag in tags):
-            issues.append(f"{video_id}:line4_hashtags_failed")
-        if len(tags) >= len(REQUIRED_INDUSTRY_TAGS_AT_END) and tags[-len(REQUIRED_INDUSTRY_TAGS_AT_END):] != REQUIRED_INDUSTRY_TAGS_AT_END:
-            issues.append(f"{video_id}:line4_industry_hashtags_not_at_end")
-        unauthorized = [t for t in tags if t not in AUTHORIZED_HASHTAGS]
-        if unauthorized:
-            issues.append(f"{video_id}:line4_unauthorized_hashtags:{','.join(unauthorized)}")
+        issues.extend(hashtag_protocol_issues(video_id, tags, drama_title))
         if block[4].strip() != drama_title:
             issues.append(f"{video_id}:line5_drama_title_failed")
         if block[5].strip() != outline or not complete_viral_outline(block[5].strip()):
@@ -549,9 +561,6 @@ def validate(path: Path, tracking_link: str, video_ids: list[str] | None = None)
     for video_id, signatures in redirect_signatures_by_id.items():
         if len(signatures) > 1 and len(signatures) != len(set(signatures)):
             issues.append(f"{video_id}:duplicate_pinned_comment_redirect_across_accounts")
-    for video_id, signatures in hashtag_signatures_by_id.items():
-        if len(signatures) > 1 and len(set(signatures)) == 1:
-            issues.append(f"{video_id}:duplicate_hashtag_line_across_accounts")
     return {
         "status": "passed" if not issues else "failed",
         "publish_copy_structure_ok": not issues,

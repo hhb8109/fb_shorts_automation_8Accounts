@@ -48,7 +48,7 @@ Project root: `D:/fb_shorts_automation_8Accounts`
    - exactly 3 evidence-grounded English sentences totaling 40-50 body words
    - the first 30 displayed words must already deliver the tracking-link line plus the core gender/class conflict; AI-style context padding is forbidden
    - raw or broken dialogue fragments such as "Last week, down the stairs" must be distilled into short US social-media slang summaries
-   - 3-5 authorized popular hashtags ending with `#ShortDrama #DramaReels #MiniSeries`
+   - exactly 3 hashtags in this order: `#[分类标签] #[剧名标签] #MoboReels`
    - `## Pinned Comment`
    - unique emoji-anchored evidence-grounded pinned comment with the actual tracking link
 4. Description and pinned-comment claims require 100% final evidence coverage.

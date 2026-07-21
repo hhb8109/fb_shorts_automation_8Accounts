@@ -320,14 +320,34 @@ def evidence_items(video: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def choose_story_tags(video: dict[str, Any], account_id: str = "") -> list[str]:
+def drama_title_hashtag(drama_name: str) -> str:
+    clean = re.sub(r"^\s*\d+\s*[._-]\s*", "", str(drama_name or "")).strip()
+    words = re.findall(r"[A-Za-z0-9]+", clean)
+    tag = "#" + "".join(word[:1].upper() + word[1:] for word in words)
+    return tag if len(tag) > 1 else "#ShortDrama"
+
+
+def fallback_category_tag(drama_name: str, evidence_text: str) -> str:
+    source = " ".join([str(drama_name or ""), str(evidence_text or "")]).lower()
+    if re.search(r"\b(wolf|werewolf|luna|alpha|mate|lycan)\b", source):
+        return "#WerewolfDrama"
+    if re.search(r"\b(secret|identity|secretary|billionaire|ceo|hidden)\b", source):
+        return "#HiddenIdentity"
+    if re.search(r"\b(red|revenge|payback|karma|betray|betrayal|cheat|mistress)\b", source):
+        return "#RevengeStory"
+    if re.search(r"\b(humiliat|public|slap)\b", source):
+        return "#PublicHumiliation"
+    return "#BetrayalDrama"
+
+
+def choose_story_tags(video: dict[str, Any], account_id: str = "", drama_name: str = "") -> list[str]:
     text = " ".join(
         str(value)
         for item in evidence_items(video)
         for field in ("subtitles", "verified_actions", "verified_objects", "verified_reactions")
         for value in (item.get(field, []) if isinstance(item.get(field), list) else [])
     ).lower()
-    candidates = []
+    candidates: list[str] = []
     keyword_tags = [
         ("betray", "#BetrayalDrama"),
         ("secret", "#HiddenIdentity"),
@@ -345,28 +365,16 @@ def choose_story_tags(video: dict[str, Any], account_id: str = "") -> list[str]:
     for keyword, tag in keyword_tags:
         if keyword in text and tag in AUTHORIZED_HASHTAGS and tag not in candidates:
             candidates.append(tag)
-    fallback_sets = [
-        ("#WerewolfDrama", "#FatedMates"),
-        ("#WerewolfRomance", "#AlphaMale"),
-        ("#HiddenIdentity", "#PowerReversal"),
-        ("#PublicHumiliation", "#MaleRegret"),
-        ("#RevengeStory", "#InstantKarma"),
-    ]
-    account_number = int(re.search(r"(\d+)$", str(account_id or "1")).group(1)) if re.search(r"(\d+)$", str(account_id or "")) else 1
-    fallback = fallback_sets[(account_number + video_number(str(video.get("video_id") or ""))) % len(fallback_sets)]
-    for tag in fallback:
-        if tag in AUTHORIZED_HASHTAGS and tag not in candidates:
-            candidates.append(tag)
-        if len(candidates) >= 2:
-            break
-    tail = industry_hashtag_tail()
-    return [tag for tag in candidates[:2] if tag not in tail] + tail
+    fallback = fallback_category_tag(drama_name, text)
+    category_tag = next((tag for tag in candidates if tag in AUTHORIZED_HASHTAGS), fallback)
+    return [category_tag, drama_title_hashtag(drama_name), "#MoboReels"]
 
 
 def build_copy_item(
     video: dict[str, Any],
     account_id: str,
     link: str,
+    drama_name: str = "",
     persona: str = "unknown",
     profile: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -415,7 +423,7 @@ def build_copy_item(
             "evidence_ids": [last_id, first_id],
             "evidence_quotes": [last_quote, first_quote],
         },
-        "hashtags": choose_story_tags(video, account_id),
+        "hashtags": choose_story_tags(video, account_id, drama_name),
         "comment_interaction_pack": {
             "debate_question": f"Was {last_quote} the moment everything turned?",
             "team_comment": f"Team {profile['lead_name']} or team payback?",
@@ -450,16 +458,15 @@ def normalize_for_render_job(payload: dict[str, Any]) -> dict[str, Any]:
             description_text = str(description).strip()
         pinned = item.get("pinned_comment") or {}
         pinned_text = str(pinned.get("text", "")).strip() if isinstance(pinned, dict) else str(pinned).strip()
-        tail = industry_hashtag_tail()
         body_tags: list[str] = []
         for tag in item.get("hashtags", []) or []:
             value = str(tag).strip()
-            if value in AUTHORIZED_HASHTAGS and value not in tail and value not in body_tags:
+            if value.startswith("#") and value not in body_tags:
                 body_tags.append(value)
         normalized["publish_copy_candidates"].append(
             {
                 **item,
-                "hashtags": body_tags[:2] + tail,
+                "hashtags": body_tags[:3],
                 "facebook_description_text": description_text,
                 "pinned_comment_text": pinned_text,
             }
@@ -501,7 +508,7 @@ def main() -> int:
     persona = infer_publish_persona(args.drama, about_text)
     profile = character_profile(about_text, persona)
     copy_items = [
-        build_copy_item(video, args.account, link, persona, profile)
+        build_copy_item(video, args.account, link, args.drama, persona, profile)
         for video in evidence.get("videos", []) or []
         if isinstance(video, dict) and str(video.get("account_id")) == args.account
     ]

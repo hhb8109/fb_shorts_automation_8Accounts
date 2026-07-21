@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-22-lean-copy-golden-line-v22",
+  "version": "2026-07-22-lean-copy-three-hashtag-v23",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -412,17 +412,26 @@
     },
     "hashtags": {
       "min_count": 3,
-      "max_count": 5,
-      "recommended_count": 5,
-      "authorized_only": true,
-      "genre_bucket_must_match_about_txt": true,
-      "popular_short_drama_tags_required": true,
-      "copy_specific_story_tags_max": 2,
-      "industry_tags_required_at_end": [
+      "max_count": 3,
+      "recommended_count": 3,
+      "exact_order_required": [
+        "category_hashtag",
+        "drama_title_hashtag",
+        "#MoboReels"
+      ],
+      "format": "#[分类标签] #[剧名标签] #MoboReels",
+      "category_hashtag_must_match_about_txt_genre": true,
+      "drama_title_hashtag_must_be_generated_from_source_title": true,
+      "brand_hashtag_must_be_last": "#MoboReels",
+      "old_industry_tail_forbidden": [
         "#ShortDrama",
         "#DramaReels",
         "#MiniSeries"
-      ]
+      ],
+      "authorized_only": false,
+      "genre_bucket_must_match_about_txt": true,
+      "popular_short_drama_tags_required": true,
+      "copy_specific_story_tags_max": 1
     },
     "forbidden_viewer_phrases": [
       "This preview follows",
