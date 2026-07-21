@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-22-universal-copy-matrix-v21",
+  "version": "2026-07-22-lean-copy-golden-line-v22",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -277,8 +277,19 @@
   "publish_copy": {
     "video_description": {
       "sentence_count": 3,
-      "word_cap": null,
-      "word_limit_removed": true,
+      "body_word_count_min": 40,
+      "body_word_count_max": 50,
+      "word_limit_removed": false,
+      "front_30_words_golden_line_required": true,
+      "front_30_words_must_complete": [
+        "tracking_link_line",
+        "core_gender_or_class_conflict"
+      ],
+      "front_30_words_forbid_ai_context_padding": true,
+      "dialogue_sentence_distillation_filter_required": true,
+      "raw_multi_clause_dialogue_listing_forbidden": true,
+      "broken_or_nonstandard_subtitle_fragments_forbidden_in_viewer_copy": true,
+      "subtitle_fragments_must_be_rewritten_as_us_social_slang_summary": true,
       "tone": "Facebook-safe high-octane short-drama gossip/outrage; never academic movie-summary voice",
       "dynamic_gender_and_persona_adaptation_required": true,
       "persona_source_must_be_checked_before_copy_generation": [
@@ -321,6 +332,11 @@
         "Nobody in this toxic scene gets to look innocent"
       ],
       "broken_dialogue_fingerprint_forbidden": true,
+      "industrial_dialogue_filler_examples_forbidden": [
+        "Last week, down the stairs",
+        "I didn't know",
+        "Make her do it"
+      ],
       "incomplete_last_second_quote_must_be_rewritten_as_emotional_context": true,
       "character_name_alignment_must_use_about_txt_name_database": true,
       "unknown_or_misheard_character_names_are_blocking": true,
@@ -430,9 +446,10 @@
       "principle": "Local-model final copy and any deterministic repair must sound like one production voice: Facebook-safe high-octane short-drama gossip, not neutral summary.",
       "description_body": {
         "exactly_3_sentences": true,
-        "sentence_1_role": "outrage/gossip setup naming the visible betrayal, insult, humiliation, rescue, evidence, kiss, slap, or status reveal",
-        "sentence_2_role": "concrete cut-specific escalation/payoff with names, objects, actions, or public reaction; no vague plot summary",
-        "sentence_3_role": "unique account/cut-specific redirect to pinned comment; never fixed CTA template",
+        "total_body_words": "40-50",
+        "sentence_1_role": "fast outrage/gossip setup naming the core gender/class betrayal, insult, humiliation, rescue, evidence, kiss, slap, or status reveal inside the first 30 displayed words",
+        "sentence_2_role": "compressed US social slang summary of the confrontation; never mechanically list raw dialogue fragments",
+        "sentence_3_role": "short account/cut-specific redirect to pinned comment; never fixed CTA template",
         "min_gossip_style_signal_count": 2,
         "forbidden_style": [
           "neutral recap",

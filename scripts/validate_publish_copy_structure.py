@@ -58,11 +58,17 @@ def emoji_count(text: str) -> int:
 
 def gossip_style_signal_count(text: str) -> int:
     return len(GOSSIP_STYLE_SIGNAL_PATTERN.findall(str(text or "")))
+
+
+def english_word_count(text: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9]+(?:['鈥?][A-Za-z0-9]+)?", str(text or "")))
 FIXED_PINNED_REDIRECT_PATTERN = re.compile(
     r"(?i)\blink\s+in\s+the\s+pinned\s+comment\s+below\s*[👇\.\!\?]*"
 )
 HASHTAG_MIN_COUNT = 3
 HASHTAG_MAX_COUNT = 5
+DESCRIPTION_BODY_MIN_WORDS = 40
+DESCRIPTION_BODY_MAX_WORDS = 50
 REQUIRED_INDUSTRY_TAGS_AT_END = ["#ShortDrama", "#DramaReels", "#MiniSeries"]
 
 DANGLING_OUTLINE_ENDINGS = {"a", "an", "the", "and", "or", "but", "to", "of", "for", "from", "with", "by", "at", "in", "on", "into", "as", "then", "that", "which", "who", "whose", "her", "his", "their"}
@@ -105,6 +111,8 @@ GENERIC_TEMPLATE_PATTERNS = (
 BROKEN_DIALOGUE_FINGERPRINT_PATTERNS = (
     r"(?i)\bi\s+didn'?t\s+know\b",
     r"(?i)\bmake\s+(?:her|him|them)\s+do\s+it\b",
+    r"(?i)\blast\s+week,\s*down\s+the\s+stairs\b",
+    r"(?i)\b(?:last\s+week|yesterday|tomorrow),\s*(?:down|up|over|there|here)\b",
     r"(?i):\s*(?:[A-Za-z']+\s+){0,3}(?:a|an|and|are|as|at|be|but|by|for|from|had|has|have|he|her|him|his|i|if|in|into|is|it|me|my|of|on|or|she|that|the|their|then|they|this|to|was|we|were|what|when|while|who|with|you|your)[.!?]?$",
 )
 
@@ -298,6 +306,12 @@ def validate_new_block(
         issues.append(f"{video_id}:video_description_missing_pinned_comment_redirect")
     if FIXED_PINNED_REDIRECT_PATTERN.search(desc):
         issues.append(f"{video_id}:fixed_pinned_comment_redirect_template_forbidden")
+    desc_word_count = english_word_count(desc)
+    if desc and not (DESCRIPTION_BODY_MIN_WORDS <= desc_word_count <= DESCRIPTION_BODY_MAX_WORDS):
+        issues.append(f"{video_id}:video_description_not_40_50_words:{desc_word_count}")
+    first_30_words = " ".join(re.findall(r"[A-Za-z0-9]+(?:['鈥?][A-Za-z0-9]+)?", desc)[:30])
+    if desc and not re.search(r"(?i)\b(toxic|betrayal|betraying|gaslighting|humiliation|revenge|protect|power|secret|twist|karma|receipts?)\b", first_30_words):
+        issues.append(f"{video_id}:video_description_first_30_words_missing_core_conflict")
     description_sentences = [part for part in re.split(r"(?<=[.!?])\s+", desc) if part.strip()]
     if len(description_sentences) != 3:
         issues.append(f"{video_id}:video_description_not_3_sentences")

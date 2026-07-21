@@ -5029,6 +5029,7 @@ def repair_publish_copy_only_delivery(
     drama: DramaContext,
     account: AccountContext,
     selected_video_ids: list[str],
+    force_copy_refresh: bool = False,
 ) -> dict[str, Any]:
     qa_dir = ROOT / "qa_reports" / drama.drama_folder_name / account.account_id
     previous_path = qa_dir / "final_delivery_qa_report.json"
@@ -5048,7 +5049,7 @@ def repair_publish_copy_only_delivery(
                 "publish_copy_structure_failed:"
                 + ",".join(current_publish_validation.get("issues", []) or ["unknown"])
             ]
-        else:
+        elif not force_copy_refresh:
             cleanup_path = qa_dir / "jianying_draft_cleanup_report.json"
             originality_path = qa_dir / "originality_qa_report.json"
             cleanup = read_json(cleanup_path) if cleanup_path.exists() else previous.get("jianying_draft_cleanup", {})
@@ -5063,7 +5064,9 @@ def repair_publish_copy_only_delivery(
             }
     if previous.get("status") == "passed" and previous_blocking:
         previous = {**previous, "status": "failed", "blocking_issues": previous_blocking}
-    if previous.get("status") == "passed":
+    if force_copy_refresh and previous.get("status") == "passed" and not previous_blocking:
+        previous_blocking = ["publish_copy_structure_failed:force_copy_refresh"]
+    if previous.get("status") == "passed" and not force_copy_refresh:
         cleanup_path = qa_dir / "jianying_draft_cleanup_report.json"
         originality_path = qa_dir / "originality_qa_report.json"
         cleanup = read_json(cleanup_path) if cleanup_path.exists() else previous.get("jianying_draft_cleanup", {})
@@ -5334,6 +5337,7 @@ def main() -> int:
     parser.add_argument("--draft-only", action="store_true", help="Create Jianying drafts and QA only; do not export, publish-copy, register, or clean drafts.")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--copy-only-repair", action="store_true", help="Repair publish copy after current Jianying export QA passed; do not re-export or recut video.")
+    parser.add_argument("--force-copy-refresh", action="store_true", help="With --copy-only-repair, rewrite publish copy from current final_publish_copy even when the existing Description already validates.")
     parser.add_argument("--storage-profile", choices=["d_drive"], help="Override active storage profile for this run.")
     parser.add_argument("--json-out")
     parser.add_argument("--quiet", action="store_true", help="Print one compact status line instead of the JSON summary.")
@@ -5428,7 +5432,7 @@ def main() -> int:
         for account_id in accounts:
             account = resolve_account_context(drama, account_id)
             if args.copy_only_repair:
-                account_result = repair_publish_copy_only_delivery(drama, account, selected_video_ids)
+                account_result = repair_publish_copy_only_delivery(drama, account, selected_video_ids, force_copy_refresh=args.force_copy_refresh)
             else:
                 account_result = None
                 if request_payload.get("request_type") == "repair" and not plan_only:

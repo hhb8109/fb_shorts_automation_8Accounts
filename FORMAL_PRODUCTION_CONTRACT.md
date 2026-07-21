@@ -75,7 +75,9 @@ video_id
 
 ## Video Description
 ✅Watch👉{tracking_link}
-three evidence-grounded English sentences
+three evidence-grounded English sentences totaling 40-50 body words
+the first 30 displayed words must already carry the tracking-link line plus the core gender/class conflict
+raw or broken dialogue fragments must be distilled into short US social-media slang summaries
 
 authorized hashtags with the fixed industry tail
 

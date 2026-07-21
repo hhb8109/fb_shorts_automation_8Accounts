@@ -45,7 +45,9 @@ Project root: `D:/fb_shorts_automation_8Accounts`
    - `video_id`
    - `## Video Description`
    - exact `✅Watch👉{tracking_link}` line
-   - exactly 3 evidence-grounded English sentences
+   - exactly 3 evidence-grounded English sentences totaling 40-50 body words
+   - the first 30 displayed words must already deliver the tracking-link line plus the core gender/class conflict; AI-style context padding is forbidden
+   - raw or broken dialogue fragments such as "Last week, down the stairs" must be distilled into short US social-media slang summaries
    - 3-5 authorized popular hashtags ending with `#ShortDrama #DramaReels #MiniSeries`
    - `## Pinned Comment`
    - unique emoji-anchored evidence-grounded pinned comment with the actual tracking link

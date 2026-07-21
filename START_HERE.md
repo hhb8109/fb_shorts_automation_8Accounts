@@ -81,7 +81,9 @@ video_id
 
 ## Video Description
 ✅Watch👉{actual_tracking_link}
-exactly 3 evidence-grounded English sentences
+exactly 3 evidence-grounded English sentences totaling 40-50 body words
+first 30 displayed words must already carry the tracking-link line plus the core gender/class conflict
+raw or broken dialogue fragments must be distilled into short US social-media slang summaries
 
 3-5 authorized popular hashtags ending with:
 #ShortDrama #DramaReels #MiniSeries

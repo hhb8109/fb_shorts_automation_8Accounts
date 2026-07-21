@@ -16,9 +16,9 @@ GOOD_BLOCK = f"""{VIDEO_ID}
 
 ## Video Description
 ✅Watch👉{TRACKING}
-When Alistair steps into the ruined church to protect Olivia, the entire Miller room realizes the game is officially over 😡!
-Then this ignored wife stopped begging, exposed the fake-saint mistress, and made the whole Miller room choke on the truth.
-The pinned comment has the church-collapse betrayal that made everyone pick sides.
+When Alistair steps in to protect Olivia, that power move makes the whole Miller room freeze! 👑
+The gaslighting, receipts, and messy confrontation make this clip absolute short-drama replay bait for anyone who loves instant karma.
+Dropping the church-collapse betrayal receipt in the pinned comment below!👇
 
 #ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 

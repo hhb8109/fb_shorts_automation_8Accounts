@@ -173,10 +173,22 @@ def phrase_is_complete(value: str) -> bool:
     return bool(re.search(r"[A-Za-z]", str(value or "")))
 
 
+def copy_word_count(*parts: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)?", " ".join(str(part or "") for part in parts)))
+
+
 def semantic_scene_phrase(value: str, video_id: str, account_id: str, role: str) -> str:
-    text = quote_fragment(value, 14)
-    if phrase_is_complete(text):
-        return text
+    raw = " ".join(str(value or "").replace("\n", " ").split()).lower()
+    if re.search(r"\b(gaslight|liar|lie|lied|cheat|betray|mistress|affair|bed)\b", raw):
+        return "a gaslighting betrayal"
+    if re.search(r"\b(slap|kneel|humiliat|beg|worthless|trash|public|mock)\b", raw):
+        return "a public humiliation"
+    if re.search(r"\b(secret|truth|expos|receipt|proof|identity|fake|fraud)\b", raw):
+        return "a receipts-filled reveal"
+    if re.search(r"\b(protect|rescue|boss|billionaire|alpha|power|contract|guard)\b", raw):
+        return "a protector power move"
+    if re.search(r"\b(revenge|payback|karma|destroy|downfall|counterattack)\b", raw):
+        return "an instant-karma counterattack"
     seed = video_number(video_id) + int(re.search(r"(\d+)$", account_id).group(1))
     if role == "last":
         return UNIVERSAL_LAST_BEATS[seed % len(UNIVERSAL_LAST_BEATS)]
@@ -258,13 +270,13 @@ def build_description_sentences(
     ally = profile["ally_name"]
     lead_object = profile["lead_object"]
     if dimension == "protagonist_crisis":
-        s1 = f"The toxic audacity of {villain} pushing this betrayal while {lead} is stuck in {first_text} makes the whole cut feel personal."
+        s1 = f"The toxic audacity of {villain} betraying {lead} through {first_text} is insane 😱!"
     elif dimension == "counterattack_reversal":
-        s1 = f"{lead} turns {first_text} into a full-blown revenge counterattack, and by {middle_text}, the old power game is already cracking."
+        s1 = f"{lead} turns {first_text} into revenge mode, and the old power game cracks fast 🔥!"
     elif dimension == "powerful_protector":
-        s1 = f"When {ally} steps into {middle_text} to protect {lead_object}, the entire room realizes that power move just ended the game."
+        s1 = f"When {ally} protects {lead}, that power move proves the game is over 👑!"
     else:
-        s1 = f"{villain} thought the secret damage was buried for good, but who survives when {last_text} hits the final second?"
+        s1 = f"{villain} thought the secret damage was buried, but who survives this final-second twist 😳?"
     redirect_focus = {
         1: "the toxic pain-point receipt",
         2: "the betrayal crisis receipt",
@@ -275,8 +287,14 @@ def build_description_sentences(
         7: "the final-second secret question",
         8: "the reversal cliffhanger receipt",
     }.get(account_number, "the final cliffhanger receipt")
-    s2 = f"The messy escalation through {middle_text} turns the betrayal into a revenge pressure cooker before {last_text} lands like instant karma."
-    s3 = f"The pinned comment turns {last_text} into {redirect_focus} everyone should be arguing about."
+    s2 = "The gaslighting and receipts make this clip pure replay bait tonight with zero filler for anyone who loves instant karma."
+    s3 = f"Pinned comment has {redirect_focus} below 👇!"
+    if copy_word_count(s1, s2, s3) > 50:
+        s2 = s2.replace(" with zero filler", "")
+    if copy_word_count(s1, s2, s3) > 50:
+        s2 = s2.replace(" tonight", "")
+    if copy_word_count(s1, s2, s3) < 40:
+        s2 = s2.replace("instant karma", "instant karma hard")
     return sentence_text(s1, "This cut turns a verified betrayal into a full short-drama crisis."), sentence_text(s2, "The same fight keeps escalating from the selected evidence."), sentence_text(s3, "The pinned comment has the final cliffhanger receipt."), dimension
 
 
