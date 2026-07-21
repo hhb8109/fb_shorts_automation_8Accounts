@@ -25,7 +25,7 @@ Dropping the church-collapse betrayal receipt in the pinned comment below!👇
 ## Pinned Comment
 😭🔥 Olivia getting left under that church rubble is exactly why this betrayal feels unforgivable.
 💅👑 Can Olivia survive the final-second rescue, or is Sebastian about to make the fallout even worse?
-🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {TRACKING}
+🚨👇✨ Binge the full story here to catch the fallout! Watch now ➔ {TRACKING}
 """.splitlines()
 
 BAD_FIXED_CTA = f"""{VIDEO_ID}
@@ -122,7 +122,7 @@ The pinned comment breaks down why the final-second reveal is the cliffhanger ev
 ## Pinned Comment
 😭🔥 Blair getting dragged through I didn't know is exactly why this betrayal feels unforgivable.
 💅👑 Can Blair survive the final-second reveal, or is Roman about to double down on revenge?
-🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {TRACKING}
+🚨👇✨ Binge the full story here to catch the fallout! Watch now ➔ {TRACKING}
 """.splitlines()
 
 BAD_ACCOUNT_DIMENSION = f"""short_001
@@ -132,6 +132,22 @@ BAD_ACCOUNT_DIMENSION = f"""short_001
 The toxic audacity of Dan pushing betrayal while Blair is trapped in public humiliation makes the whole cut feel personal.
 The cut escalates through the confrontation that made the whole room choose sides, then swerves into the final-second reveal that made every lie feel dangerous.
 The pinned comment breaks down why the final-second reveal is the cliffhanger everyone should be arguing about.
+
+#BetrayalDrama #HiddenIdentity #ShortDrama #DramaReels #MiniSeries
+
+## Pinned Comment
+😭🔥 Blair getting dragged through public humiliation is exactly why this betrayal feels unforgivable.
+💅👑 Can Blair survive the final-second reveal, or is Roman about to double down on revenge?
+🚨👇✨ Binge the full story here to catch the fallout! Watch now ➔ {TRACKING}
+""".splitlines()
+
+BAD_OVERSTATED_EPISODES = f"""short_001
+
+## Video Description
+✅Watch👉{TRACKING}
+The toxic audacity of Dan betraying Blair through public humiliation is insane 😱!
+The gaslighting and receipts make this clip pure replay bait tonight with zero filler for anyone who loves instant karma.
+Pinned comment has the betrayal crisis receipt below 👇!
 
 #BetrayalDrama #HiddenIdentity #ShortDrama #DramaReels #MiniSeries
 
@@ -205,6 +221,16 @@ def run() -> dict:
             drama_title="His Secretary By Day, His Secret By Night",
             outline="Blair discovers Dan and Laura before Roman protects her from the office scandal.",
             account_id="account_03",
+        ),
+        check_case(
+            "overstated_episode_range_fails",
+            BAD_OVERSTATED_EPISODES,
+            False,
+            "pinned_comment_overstated_episode_range_forbidden",
+            video_id="short_001",
+            drama_title="His Secretary By Day, His Secret By Night",
+            outline="Blair discovers Dan and Laura before Roman protects her from the office scandal.",
+            account_id="account_01",
         ),
         {
             "name": "copy_only_repair_revalidates_previous_passed_description",

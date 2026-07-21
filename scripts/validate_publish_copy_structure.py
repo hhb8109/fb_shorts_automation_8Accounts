@@ -107,6 +107,9 @@ GENERIC_TEMPLATE_PATTERNS = (
     r"\bthat\s+ending\s+is\s+not\s+small\b",
     r"\bthe\s+earlier\s+evidence\s+already\s+made\s+this\s+conflict\s+impossible\s+to\s+ignore\b",
 )
+OVERSTATED_EPISODE_RANGE_PATTERN = re.compile(
+    r"(?i)\b(?:episodes?\s*)?\d+\s*-\s*(?:\d{2,3}|100)\b"
+)
 
 BROKEN_DIALOGUE_FINGERPRINT_PATTERNS = (
     r"(?i)\bi\s+didn'?t\s+know\b",
@@ -176,6 +179,8 @@ def pinned_comment_protocol_issues(video_id: str, pinned: str, tracking_link: st
         issues.append(f"{video_id}:pinned_comment_part3_must_start_cta_arrow_emoji")
     if tracking_link and tracking_link not in lines[2]:
         issues.append(f"{video_id}:pinned_comment_part3_missing_tracking_link")
+    if OVERSTATED_EPISODE_RANGE_PATTERN.search(lines[2]):
+        issues.append(f"{video_id}:pinned_comment_overstated_episode_range_forbidden")
     return issues
 
 

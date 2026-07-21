@@ -304,7 +304,7 @@ def build_pinned_comment(first_text: str, last_text: str, link: str, profile: di
     return "\n".join([
         f"😭🔥 {lead} being dragged through {first_text} is exactly the kind of betrayal that makes the payback feel earned.",
         f"💅👑 Can {lead} really survive {last_text}, or is {ally} about to double down on the revenge?",
-        f"🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {link}",
+        f"🚨👇✨ Binge the full story here to catch the fallout! Watch now ➔ {link}",
     ])
 
 

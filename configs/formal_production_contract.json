@@ -367,6 +367,14 @@
       "part_2_role": "final-second FOMO cliffhanger question",
       "part_3_must_start_with": "🚨👇✨",
       "part_3_role": "native short-drama CTA with actual tracking link",
+      "part_3_forbids_unverified_episode_ranges": true,
+      "part_3_forbidden_episode_range_examples": [
+        "episodes 4-100",
+        "4-100",
+        "1-100"
+      ],
+      "part_3_must_not_promise_more_episode_count_than_source_inventory": true,
+      "part_3_preferred_non_numeric_cta": "Binge the full story here to catch the fallout! Watch now ➔ {tracking_link}",
       "first_sentence_must_be_final_second_cliffhanger_question": false,
       "mechanical_opening_fragments_forbidden": [
         "That last beat is nasty:",

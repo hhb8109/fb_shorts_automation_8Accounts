@@ -89,6 +89,7 @@ unique emoji-anchored evidence-grounded comment with tracking link
 - Rigid publish-copy templates are blocking. Same-video account descriptions must use the 8-account first-sentence dimension matrix: accounts 1-2 protagonist crisis, 3-4 counterattack/reversal, 5-6 powerful protector/backer, 7-8 suspense question.
 - Broken subtitle fragments or incomplete last-second quotes must be rewritten into complete emotional context; unknown or misheard names outside about.txt are blocking.
 - Pinned Comment must be the three-part conversion loop: `😭🔥` pain recap, `💅👑` final-second FOMO question, and `🚨👇✨` CTA with the actual tracking link.
+- Pinned Comment CTA must not claim unverified episode ranges such as `4-100`; use non-numeric wording such as `full story`.
 
 Copy failures are repaired as copy-only failures. Passed video exports must not be recut or re-exported just to repair copy.
 

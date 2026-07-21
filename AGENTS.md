@@ -55,7 +55,7 @@ Project root: `D:/fb_shorts_automation_8Accounts`
 5. Before generating copy, inspect the step-1 drama outline/about/title/final evidence for gender and persona. Female terms such as `heroine`, `she`, and `her` are allowed only for source-confirmed female-lead dramas; male-lead and BL dramas must use `hero`, `protagonist`, `male lead`, `he`, or `him`.
 6. Rigid publish-copy templates are forbidden. Same-video account descriptions must use the 8-account first-sentence dimension matrix: accounts 1-2 protagonist crisis, 3-4 counterattack/reversal, 5-6 powerful protector/backer, 7-8 suspense question.
 7. Broken subtitle fragments or incomplete last-second quotes must be rewritten into complete emotional context; unknown or misheard character names outside the about.txt character set are blocking.
-8. Pinned Comment must be the three-part conversion loop: `😭🔥` pain recap, `💅👑` final-second FOMO question, and `🚨👇✨` CTA with the actual tracking link.
+8. Pinned Comment must be the three-part conversion loop: `😭🔥` pain recap, `💅👑` final-second FOMO question, and `🚨👇✨` CTA with the actual tracking link. The CTA must not claim unverified episode ranges such as `4-100`; use non-numeric wording such as `full story`.
 9. Copy-only failures must repair copy only; do not recut or re-export videos when current Jianying export QA already passed.
 
 ## Jianying
