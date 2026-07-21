@@ -3437,6 +3437,9 @@ def recover_misdirected_export(
         paths = list(root.glob("*.mp4"))
         if root == Path("D:/"):
             paths.extend(root.glob("fb_shorts_*/*.mp4"))
+            paths.extend(root.glob("*/*.mp4"))
+        if output_path.is_dir():
+            paths.extend(output_path.glob("*.mp4"))
         for path in paths:
             if path.name in existing_pool_files:
                 continue

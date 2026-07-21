@@ -84,22 +84,23 @@ def choose_story_tags(video: dict[str, Any]) -> list[str]:
     ).lower()
     candidates = []
     keyword_tags = [
-        ("betray", "#Betrayal"),
-        ("secret", "#Secret"),
-        ("revenge", "#Revenge"),
-        ("truth", "#Truth"),
-        ("slap", "#Revenge"),
-        ("pregnant", "#Pregnancy"),
-        ("wedding", "#WeddingDrama"),
-        ("king", "#RoyalDrama"),
-        ("alpha", "#WerewolfDrama"),
-        ("billionaire", "#BillionaireDrama"),
-        ("ceo", "#CEODrama"),
+        ("betray", "#BetrayalDrama"),
+        ("secret", "#HiddenIdentity"),
+        ("revenge", "#RevengeStory"),
+        ("truth", "#HiddenIdentity"),
+        ("slap", "#FaceSlap"),
+        ("humiliation", "#PublicHumiliation"),
+        ("alpha", "#AlphaMale"),
+        ("wolf", "#WerewolfRomance"),
+        ("luna", "#FatedMates"),
+        ("power", "#PowerReversal"),
+        ("karma", "#InstantKarma"),
+        ("ceo", "#SecretBillionaire"),
     ]
     for keyword, tag in keyword_tags:
         if keyword in text and tag in AUTHORIZED_HASHTAGS and tag not in candidates:
             candidates.append(tag)
-    for tag in ("#Drama", "#Romance", "#Revenge", "#Betrayal", "#Secret"):
+    for tag in ("#WerewolfRomance", "#FatedMates", "#HiddenIdentity", "#PowerReversal", "#PublicHumiliation"):
         if tag in AUTHORIZED_HASHTAGS and tag not in candidates:
             candidates.append(tag)
         if len(candidates) >= 3:
