@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-21-local-jianying-export-blocking-v16",
+  "version": "2026-07-21-hot-five-publish-copy-v17",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -328,16 +328,17 @@
       "fallback_unification": "Local-model final copy must use the same emoji-anchored pinned-comment schema; plain fallback comments are blocking."
     },
     "hashtags": {
-      "min_count": 8,
-      "max_count": 12,
+      "min_count": 3,
+      "max_count": 5,
+      "recommended_count": 5,
       "authorized_only": true,
       "genre_bucket_must_match_about_txt": true,
+      "popular_short_drama_tags_required": true,
+      "copy_specific_story_tags_max": 2,
       "industry_tags_required_at_end": [
         "#ShortDrama",
-        "#MiniSeries",
-        "#BingeWatch",
-        "#PlotTwist",
-        "#MoboReels"
+        "#DramaReels",
+        "#MiniSeries"
       ]
     },
     "forbidden_viewer_phrases": [
@@ -379,7 +380,9 @@
           "academic summary",
           "generic inspirational comeback",
           "same hashtags for every account",
-          "same CTA/link anchor for every account"
+          "same CTA/link anchor for every account",
+          "same sentence frame repeated across most account/video blocks",
+          "same pinned-comment opening repeated with only evidence swapped"
         ]
       },
       "pinned_comment": {

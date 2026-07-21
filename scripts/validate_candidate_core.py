@@ -764,8 +764,8 @@ def validate_candidate_quality(data: dict[str, Any], expected: set[tuple[str, st
             elif pinned_opening:
                 pinned_opening_seen[pinned_opening] = prefix
         hashtags = [str(tag).lower() for tag in item.get("hashtags", []) or []]
-        if hashtags and not (8 <= len(hashtags) <= 12):
-            issues.append(f"{prefix}:hashtags_count_not_8_to_12")
+        if hashtags and not (3 <= len(hashtags) <= 5):
+            issues.append(f"{prefix}:hashtags_count_not_3_to_5")
         if len(hashtags) >= len(required_industry_tail) and hashtags[-len(required_industry_tail):] != required_industry_tail:
             issues.append(f"{prefix}:industry_hashtags_not_at_end")
         if hashtags and sum(1 for tag in hashtags if tag in generic_hashtags) > max(1, len(hashtags) // 2):

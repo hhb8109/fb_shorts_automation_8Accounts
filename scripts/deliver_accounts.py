@@ -3998,8 +3998,9 @@ def publish_copy_v2(job: dict[str, Any]) -> Path:
     account_index = job["account"]["account_index"]
     lines = [job["account"]["account_id"]]
     for index, video in enumerate(job["videos"], start=1):
-        desc = publish_description_from_outline(job, video, index)
+        desc = str(video.get("facebook_description") or "").strip() or publish_description_from_outline(job, video, index)
         tags = list(video["hashtags"])
+        pinned = str(video.get("pinned_comment") or "").strip() or pinned_comment_for_video(job, video)
         # Keep industry hashtag tail stable for formal publish-copy validation.
         block_lines = [
             f"{video['video_id']}",
@@ -4011,7 +4012,7 @@ def publish_copy_v2(job: dict[str, Any]) -> Path:
             " ".join(tags),
             "",
             "## Pinned Comment",
-            pinned_comment_for_video(job, video),
+            pinned,
         ]
         block = "\n".join(block_lines)
         lines.append(block)

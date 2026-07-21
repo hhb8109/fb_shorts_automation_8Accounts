@@ -66,9 +66,12 @@ def contract_consistency() -> dict[str, Any]:
         if isinstance(payload, dict) and payload.get("__read_error__"):
             issues.append(f"{name}:json_read_failed:{payload['__read_error__']}")
     required_end = contract.get("publish_copy", {}).get("hashtags", {}).get("industry_tags_required_at_end", []) if isinstance(contract, dict) else []
-    expected_end = ["#ShortDrama", "#MiniSeries", "#BingeWatch", "#PlotTwist", "#MoboReels"]
+    expected_end = ["#ShortDrama", "#DramaReels", "#MiniSeries"]
     if required_end != expected_end:
         issues.append("contract:industry_hashtags_required_at_end_mismatch")
+    hashtags = contract.get("publish_copy", {}).get("hashtags", {}) if isinstance(contract, dict) else {}
+    if int(hashtags.get("max_count", 0) or 0) != 5:
+        issues.append("contract:hashtag_max_count_not_5")
     if eight.get("scope", {}).get("max_accounts") != 8:
         issues.append("eight_rules:max_accounts_not_8")
     allowed_accounts = eight.get("scope", {}).get("allowed_accounts", [])

@@ -83,8 +83,8 @@ video_id
 ✅Watch👉{actual_tracking_link}
 exactly 3 evidence-grounded English sentences
 
-8-12 authorized hashtags ending with:
-#ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
+3-5 authorized popular hashtags ending with:
+#ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
 unique emoji-anchored evidence-grounded comment with the actual tracking link

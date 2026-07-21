@@ -27,6 +27,42 @@ EMOTION_BY_ACCOUNT = {
     "account_08": ("🤯🔥", "🎬💥", "👉🔗✨", "Jump into"),
 }
 
+DESCRIPTION_FRAMES = [
+    (
+        "This cut throws the first toxic receipt fast: {first}",
+        "By the time {middle} crashes into {last}, the betrayal is already messy",
+        "The pinned comment is where I am calling out why {last} turns the room toxic",
+    ),
+    (
+        "Nobody in this toxic scene gets to look innocent after the opener: {first}",
+        "{middle} makes the betrayal louder before {last} drops the real sting",
+        "The pinned comment has my verdict on why {last} feels like instant karma",
+    ),
+    (
+        "The opening humiliation makes the whole cut feel personal: {first}",
+        "Then {middle} twists the betrayal until {last} becomes the messy part people replay",
+        "The pinned comment is for everyone picking sides after {last}",
+    ),
+    (
+        "This account's cut puts toxic audacity on screen immediately: {first}",
+        "{middle} keeps the betrayal pressure up while {last} turns the ending into a problem",
+        "The pinned comment has the messy detail in {last} that I cannot let slide",
+    ),
+    (
+        "The drama opens like a toxic receipt, not a recap: {first}",
+        "The tension jumps from {middle} to {last}, and that is where the betrayal gets dangerous",
+        "The pinned comment is where {last} gets the reaction it deserves",
+    ),
+]
+
+PINNED_FRAMES = [
+    "{emotion} I am stuck on this part: {last}\n{context} After {first}, that does not feel random at all.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} Be serious, how was anyone supposed to ignore {last}?\n{context} The setup already started with {first}, so the ending feels personal.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} My vote changed the second {last} hit the screen.\n{context} {first} was the warning sign, and nobody treated it like one.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} This is the scene I would argue about in the comments: {last}\n{context} You can trace the whole mess back to {first}.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} That ending is not small, it is the receipt: {last}\n{context} The earlier beat, {first}, makes the whole thing look worse.\n{cta} {verb} the full episode here: {link}",
+]
+
 
 def load_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -68,6 +104,20 @@ def evidence_quote(item: dict[str, Any]) -> str:
     return "Selected complete subtitle unit."
 
 
+def quote_fragment(value: str, max_words: int = 12) -> str:
+    text = " ".join(str(value or "").replace("\n", " ").split()).strip()
+    text = re.sub(r"[.!?]+$", "", text).strip(" ,;:")
+    words = text.split()
+    if len(words) > max_words:
+        text = " ".join(words[:max_words]).strip(" ,;:")
+    return text or "the verified scene"
+
+
+def video_number(video_id: str) -> int:
+    match = re.search(r"(\d+)$", str(video_id or ""))
+    return int(match.group(1)) if match else 1
+
+
 def evidence_items(video: dict[str, Any]) -> list[dict[str, Any]]:
     return [
         item for item in video.get("evidence_items", []) or []
@@ -75,7 +125,7 @@ def evidence_items(video: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
-def choose_story_tags(video: dict[str, Any]) -> list[str]:
+def choose_story_tags(video: dict[str, Any], account_id: str = "") -> list[str]:
     text = " ".join(
         str(value)
         for item in evidence_items(video)
@@ -91,7 +141,7 @@ def choose_story_tags(video: dict[str, Any]) -> list[str]:
         ("slap", "#FaceSlap"),
         ("humiliation", "#PublicHumiliation"),
         ("alpha", "#AlphaMale"),
-        ("wolf", "#WerewolfRomance"),
+        ("wolf", "#WerewolfDrama"),
         ("luna", "#FatedMates"),
         ("power", "#PowerReversal"),
         ("karma", "#InstantKarma"),
@@ -100,13 +150,22 @@ def choose_story_tags(video: dict[str, Any]) -> list[str]:
     for keyword, tag in keyword_tags:
         if keyword in text and tag in AUTHORIZED_HASHTAGS and tag not in candidates:
             candidates.append(tag)
-    for tag in ("#WerewolfRomance", "#FatedMates", "#HiddenIdentity", "#PowerReversal", "#PublicHumiliation"):
+    fallback_sets = [
+        ("#WerewolfDrama", "#FatedMates"),
+        ("#WerewolfRomance", "#AlphaMale"),
+        ("#HiddenIdentity", "#PowerReversal"),
+        ("#PublicHumiliation", "#MaleRegret"),
+        ("#RevengeStory", "#InstantKarma"),
+    ]
+    account_number = int(re.search(r"(\d+)$", str(account_id or "1")).group(1)) if re.search(r"(\d+)$", str(account_id or "")) else 1
+    fallback = fallback_sets[(account_number + video_number(str(video.get("video_id") or ""))) % len(fallback_sets)]
+    for tag in fallback:
         if tag in AUTHORIZED_HASHTAGS and tag not in candidates:
             candidates.append(tag)
-        if len(candidates) >= 3:
+        if len(candidates) >= 2:
             break
     tail = industry_hashtag_tail()
-    return [tag for tag in candidates[:7] if tag not in tail] + tail
+    return [tag for tag in candidates[:2] if tag not in tail] + tail
 
 
 def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[str, Any]:
@@ -119,28 +178,29 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[s
     first_quote = evidence_quote(first)
     middle_quote = evidence_quote(middle)
     last_quote = evidence_quote(last)
+    first_text = quote_fragment(first_quote)
+    middle_text = quote_fragment(middle_quote)
+    last_text = quote_fragment(last_quote)
     first_id = str(first["evidence_id"])
     middle_id = str(middle["evidence_id"])
     last_id = str(last["evidence_id"])
     video_id = str(video.get("video_id") or "")
-    angle = str(video.get("account_angle") or "this cut").replace("_", " ")
-    sentence_1 = sentence_text(
-        f"This {angle} cut opens on {first_quote}",
-        "This cut opens on a verified confrontation.",
-    )
-    sentence_2 = sentence_text(
-        f"Then {middle_quote} pushes the same fight toward {last_quote}",
-        "The same fight keeps escalating from the selected evidence.",
-    )
-    sentence_3 = sentence_text(
-        f"Drop your verdict in the pinned comment after that final {last_quote}",
-        "Drop your verdict in the pinned comment after that final cliffhanger.",
-    )
+    account_number = int(re.search(r"(\d+)$", account_id).group(1)) if re.search(r"(\d+)$", account_id) else 1
+    frame_index = (account_number + video_number(video_id)) % len(DESCRIPTION_FRAMES)
+    frame = DESCRIPTION_FRAMES[frame_index]
+    format_values = {"first": first_text, "middle": middle_text, "last": last_text}
+    sentence_1 = sentence_text(frame[0].format(**format_values), "This cut opens on a verified confrontation.")
+    sentence_2 = sentence_text(frame[1].format(**format_values), "The same fight keeps escalating from the selected evidence.")
+    sentence_3 = sentence_text(frame[2].format(**format_values), "The pinned comment has the final cliffhanger receipt.")
     emotion, context, cta, verb = EMOTION_BY_ACCOUNT.get(account_id, EMOTION_BY_ACCOUNT["account_01"])
-    pinned_text = (
-        f"{emotion} That last beat is nasty: {last_quote}\n"
-        f"{context} The earlier evidence already made this conflict impossible to ignore.\n"
-        f"{cta} {verb} the full episode here: {link}"
+    pinned_text = PINNED_FRAMES[frame_index].format(
+        emotion=emotion,
+        context=context,
+        cta=cta,
+        verb=verb,
+        link=link,
+        first=first_text,
+        last=last_text,
     )
     return {
         "account_id": account_id,
@@ -161,7 +221,7 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[s
             "evidence_ids": [last_id, first_id],
             "evidence_quotes": [last_quote, first_quote],
         },
-        "hashtags": choose_story_tags(video),
+        "hashtags": choose_story_tags(video, account_id),
         "comment_interaction_pack": {
             "debate_question": f"Was {last_quote} the moment everything turned?",
             "team_comment": "Team her or team payback?",
@@ -198,7 +258,7 @@ def normalize_for_render_job(payload: dict[str, Any]) -> dict[str, Any]:
         normalized["publish_copy_candidates"].append(
             {
                 **item,
-                "hashtags": body_tags[:7] + tail,
+                "hashtags": body_tags[:2] + tail,
                 "facebook_description_text": description_text,
                 "pinned_comment_text": pinned_text,
             }

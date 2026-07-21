@@ -20,7 +20,7 @@ Sebastian really carried Violet out like a hero while Olivia was still bleeding 
 Then this ignored wife stopped begging, exposed the fake-saint mistress, and made the whole Miller room choke on the truth.
 The pinned comment has the church-collapse betrayal that made everyone pick sides.
 
-#ToxicHusband #MistressExposed #BetrayalDrama #FaceSlap #RevengeStory #PowerReversal #InstantKarma #ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
+#ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
 I almost threw my phone when Sebastian ran straight to Violet and left Olivia trapped in that collapsed church 😭🔥
@@ -38,7 +38,7 @@ Olivia finally stops begging after the church betrayal.
 Sebastian chose Violet while his wife was bleeding under rubble.
 Link in the pinned comment below 👇
 
-#ToxicHusband #MistressExposed #BetrayalDrama #FaceSlap #RevengeStory #PowerReversal #InstantKarma #ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
+#ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
 I screamed when he chose Violet again 😭
@@ -53,7 +53,7 @@ Olivia finally stops begging after the church betrayal.
 Sebastian chose Violet while his wife was bleeding under rubble.
 The pinned comment has Olivia's dust-covered divorce moment.
 
-#ToxicHusband #MistressExposed #BetrayalDrama #FaceSlap #RevengeStory #PowerReversal #InstantKarma #ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
+#ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
 account_01 reaction: I screamed when he chose Violet again 😭
@@ -68,7 +68,7 @@ Olivia finally stops begging after the church betrayal.
 Sebastian chose Violet while his wife was bleeding under rubble.
 The pinned comment has the twist everyone is waiting for.
 
-#ToxicHusband #MistressExposed #BetrayalDrama #FaceSlap #RevengeStory #PowerReversal #InstantKarma #ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
+#ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
 I screamed when he chose Violet again 😭

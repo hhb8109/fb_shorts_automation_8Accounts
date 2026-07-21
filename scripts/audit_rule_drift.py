@@ -147,11 +147,11 @@ RULES = [
         "message": "Current contract removed Description word caps; use exactly 3 complete sentences with no word cap.",
     },
     {
-        "id": "old_5_to_8_hashtag_schema",
-        "pattern": r"(?i)5\s+to\s+8\s+hashtags",
+        "id": "old_8_to_12_hashtag_schema",
+        "pattern": r"(?i)(8\s*(?:-|to)\s*12\s+(?:authorized\s+)?hashtags|hashtags_count_not_8_to_12)",
         "files": ["AGENTS.md", "START_HERE.md", "CODEX_STORY_PLANNING_PROMPT.md", "FIXED_DELIVERY_FLOW.md", "scripts/local_final_copy_reconcile.py"],
         "severity": "blocking",
-        "message": "Current contract expects 8-12 authorized hashtags for formal publish copy.",
+        "message": "Current contract expects no more than 5 popular authorized hashtags for formal publish copy.",
     },
     {
         "id": "legacy_watch_full_episode_output",

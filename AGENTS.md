@@ -46,7 +46,7 @@ Project root: `D:/fb_shorts_automation_8Accounts`
    - `## Video Description`
    - exact `✅Watch👉{tracking_link}` line
    - exactly 3 evidence-grounded English sentences
-   - 8-12 authorized hashtags ending with `#ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels`
+   - 3-5 authorized popular hashtags ending with `#ShortDrama #DramaReels #MiniSeries`
    - `## Pinned Comment`
    - unique emoji-anchored evidence-grounded pinned comment with the actual tracking link
 4. Description and pinned-comment claims require 100% final evidence coverage.

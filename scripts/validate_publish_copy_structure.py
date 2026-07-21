@@ -61,7 +61,9 @@ def gossip_style_signal_count(text: str) -> int:
 FIXED_PINNED_REDIRECT_PATTERN = re.compile(
     r"(?i)\blink\s+in\s+the\s+pinned\s+comment\s+below\s*[👇\.\!\?]*"
 )
-REQUIRED_INDUSTRY_TAGS_AT_END = ["#ShortDrama", "#MiniSeries", "#BingeWatch", "#PlotTwist", "#MoboReels"]
+HASHTAG_MIN_COUNT = 3
+HASHTAG_MAX_COUNT = 5
+REQUIRED_INDUSTRY_TAGS_AT_END = ["#ShortDrama", "#DramaReels", "#MiniSeries"]
 
 DANGLING_OUTLINE_ENDINGS = {"a", "an", "the", "and", "or", "but", "to", "of", "for", "from", "with", "by", "at", "in", "on", "into", "as", "then", "that", "which", "who", "whose", "her", "his", "their"}
 
@@ -72,7 +74,7 @@ AUTHORIZED_HASHTAGS = frozenset({
     "#SecretHeiress", "#DukesDaughter", "#TheRebornHeiress", "#FromOrphanToHeiress",
     "#AnnulmentDrama", "#SecretBillionaire", "#HiddenIdentity",
     # Werewolf / Fantasy / Fated Mates
-    "#WerewolfRomance", "#FatedMates", "#AlphaMale", "#WolfShifter",
+    "#WerewolfRomance", "#FatedMates", "#AlphaMale", "#WolfShifter", "#WerewolfDrama",
     "#PossessiveAlpha", "#RarePower",
     # Billionaire / CEO / Arranged Marriage
     "#ArrangedMarriage", "#DisfiguredCEO", "#MarriageFirstLoveLater",
@@ -80,8 +82,16 @@ AUTHORIZED_HASHTAGS = frozenset({
     "#RevengeStory", "#PowerReversal", "#InstantKarma",
     "#PublicHumiliation", "#MaleRegret", "#HappyEnding",
     # Universal Industry (MUST appear at end of every video)
-    "#ShortDrama", "#MiniSeries", "#BingeWatch", "#PlotTwist", "#MoboReels",
+    "#ShortDrama", "#DramaReels", "#ReelsDrama", "#MiniSeries", "#BingeWatch", "#PlotTwist", "#MoboReels",
 })
+
+GENERIC_TEMPLATE_PATTERNS = (
+    r"^this\s+.+?\s+cut\s+opens\s+on\b",
+    r"\bthen\s+.+?\s+pushes\s+the\s+same\s+fight\s+toward\b",
+    r"^drop\s+your\s+verdict\s+in\s+the\s+pinned\s+comment\b",
+    r"^that\s+last\s+beat\s+is\s+nasty\b",
+    r"\bthe\s+earlier\s+evidence\s+already\s+made\s+this\s+conflict\s+impossible\s+to\s+ignore\b",
+)
 
 
 def complete_viral_outline(text: str) -> bool:
@@ -189,7 +199,7 @@ def validate_new_block(video_id: str, block: list[str], tracking_link: str, dram
         issues.append(f"{video_id}:publish_copy_gossip_style_too_weak")
     tag_lines = [line.strip() for line in (description_section.splitlines() if description_section else []) if line.strip().startswith("#")]
     tags = tag_lines[-1].split() if tag_lines else []
-    if not (8 <= len(tags) <= 12) or not all(tag.startswith("#") for tag in tags):
+    if not (HASHTAG_MIN_COUNT <= len(tags) <= HASHTAG_MAX_COUNT) or not all(tag.startswith("#") for tag in tags):
         issues.append(f"{video_id}:hashtags_failed")
     if len(tags) >= len(REQUIRED_INDUSTRY_TAGS_AT_END) and tags[-len(REQUIRED_INDUSTRY_TAGS_AT_END):] != REQUIRED_INDUSTRY_TAGS_AT_END:
         issues.append(f"{video_id}:industry_hashtags_not_at_end")
@@ -204,6 +214,8 @@ def validate_new_block(video_id: str, block: list[str], tracking_link: str, dram
     if pinned and not DIRECTIONAL_CTA_EMOJI_PATTERN.search(pinned):
         issues.append(f"{video_id}:pinned_comment_missing_directional_cta_emoji")
     viewer_text = "\n".join([desc, pinned])
+    if generic_template_signal_count(viewer_text) >= 2:
+        issues.append(f"{video_id}:publish_copy_template_too_repetitive")
     if RAW_MARKER_PATTERN.search(viewer_text):
         issues.append(f"{video_id}:raw_internal_marker_in_viewer_text")
     lowered_viewer_text = viewer_text.lower()
@@ -232,6 +244,11 @@ def pinned_redirect_signature(desc: str) -> str:
     signature = re.sub(r"[^a-z0-9\s]", "", pinned_sentences[-1].lower())
     signature = re.sub(r"\s+", " ", signature).strip()
     return signature
+
+
+def generic_template_signal_count(text: str) -> int:
+    lowered = re.sub(r"\s+", " ", str(text or "").lower()).strip()
+    return sum(1 for pattern in GENERIC_TEMPLATE_PATTERNS if re.search(pattern, lowered))
 
 
 def validate_selected_scope(path: Path, tracking_link: str, expected_video_ids: list[str], account_id: str, video_ids: list[str] | None = None) -> dict:
@@ -366,7 +383,7 @@ def validate(path: Path, tracking_link: str, video_ids: list[str] | None = None)
         tags = block[3].split()
         if tags:
             hashtag_signatures_by_id.setdefault(video_id, []).append(" ".join(tags))
-        if not (8 <= len(tags) <= 12) or not all(tag.startswith("#") for tag in tags):
+        if not (HASHTAG_MIN_COUNT <= len(tags) <= HASHTAG_MAX_COUNT) or not all(tag.startswith("#") for tag in tags):
             issues.append(f"{video_id}:line4_hashtags_failed")
         if len(tags) >= len(REQUIRED_INDUSTRY_TAGS_AT_END) and tags[-len(REQUIRED_INDUSTRY_TAGS_AT_END):] != REQUIRED_INDUSTRY_TAGS_AT_END:
             issues.append(f"{video_id}:line4_industry_hashtags_not_at_end")
