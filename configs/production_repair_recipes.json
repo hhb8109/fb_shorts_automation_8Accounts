@@ -1,0 +1,246 @@
+{
+  "ruleset_name": "production_repair_recipes",
+  "version": "2026-07-16",
+  "status": "active",
+  "principles": {
+    "bounded_retries_only": true,
+    "repair_failed_scope_only": true,
+    "preserve_passed_account_video_pairs": true,
+    "do_not_invent_story_or_timecode_evidence": true,
+    "do_not_modify_formal_code_during_production": true,
+    "successful_new_repairs_must_become_regression_tests": true
+  },
+  "recipes": {
+    "MODEL_JSON_FAILED": {
+      "max_attempts": 4,
+      "steps": [
+        "extract JSON from markdown or surrounding explanation",
+        "normalize field names and scalar/list shape without inventing values",
+        "retry the same failed account/video scope once",
+        "split to smaller account shards",
+        "switch to another allowed Codex planner after bounded failures"
+      ],
+      "user_blocker_only_when": "all allowed Codex planners remain unavailable or invalid"
+    },
+    "LOCAL_MODEL_COPY_UNAVAILABLE": {
+      "max_attempts": 2,
+      "steps": [
+        "record the unavailable local copy generator or missing local evidence input",
+        "repair only local evidence or deterministic copy formatting while preserving validators",
+        "record the local generator in final-copy provenance",
+        "rerun only failed account/video final-copy reconciliation"
+      ],
+      "user_blocker_only_when": "locked final_edit_evidence or tracking link is missing"
+    },
+    "PLAN_SCOPE_MISMATCH": {
+      "max_attempts": 2,
+      "steps": [
+        "discard unrequested pairs from the working shard",
+        "request only missing requested account/video pairs",
+        "rerun scope-aware validation"
+      ]
+    },
+    "PLAN_PREFLIGHT_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "read the machine-reported failed fields for the requested account/video scope",
+        "repair only missing or invalid plan fields without regenerating passed pairs",
+        "rerun local candidate validation, plan preflight, account-angle validation, and editorial continuity",
+        "switch the Codex planner only after bounded same-model repair failures"
+      ],
+      "user_blocker_only_when": "all allowed planners repeatedly fail the same requested scope or source evidence is missing"
+    },
+    "HOOK_STRENGTH_FALSE_PASS": {
+      "max_attempts": 2,
+      "steps": [
+        "reject calm talking heads, static reactions, walking, paperwork, neutral closeups, and motion-blurred first frames",
+        "require a visually legible active-conflict type and exact frame-zero evidence",
+        "replace the Hook with a complete 3-5 second conflict beat",
+        "rerun visual Hook, continuity, and pre-export validation"
+      ]
+    },
+    "HOOK_DIALOGUE_CLIPPED": {
+      "max_attempts": 2,
+      "steps": [
+        "extend or move the boundary to a subtitle or sentence boundary",
+        "preserve the complete high-energy beat",
+        "rerun continuity and duration validation"
+      ]
+    },
+    "CLIFFHANGER_SEMANTIC_FALSE_PASS": {
+      "max_attempts": 2,
+      "steps": [
+        "ignore model-authored unresolved-crisis booleans until the final story beat is independently classified",
+        "select an emotion-unit-allowed Cliffhanger type with exact last-frame evidence",
+        "ensure the final segment is the declared Cliffhanger segment and the answer is genuinely withheld",
+        "rerun continuity and final render-job validation"
+      ]
+    },
+    "ENDING_CTA_TEMPLATE_REUSE": {
+      "max_attempts": 1,
+      "steps": [
+        "remove rotating generic CTA keywords and fixed suffixes",
+        "derive exactly two CTA lines from the final Cliffhanger segment and evidence quote",
+        "require unique account-video CTA text and reject unsupported claims",
+        "rerun pre-export and final QA without recutting already-passed videos unless a new delivery is requested"
+      ]
+    },
+    "HOOK_ACTION_INCOMPLETE": {
+      "max_attempts": 2,
+      "steps": [
+        "extend the hook until the visible action completes",
+        "shorten a lower-value body segment if duration must be recovered",
+        "rerun continuity validation"
+      ]
+    },
+    "HOOK_VISUAL_ACTION_UNVERIFIED": {
+      "max_attempts": 2,
+      "steps": [
+        "extract ordered frames from the selected Hook starting at timeline second zero",
+        "run local multiframe action verification against a Beidou-aligned local_visual_review.json artifact",
+        "require literal action confidence, action phases, peak timing, reaction timing, and evidence-frame hashes",
+        "move the Hook boundary to the verified windup or replace the Hook when the action cannot be proven",
+        "never promote subtitle-only action text into verified visual evidence"
+      ]
+    },
+    "HOOK_VISUAL_FALSE_POSITIVE": {
+      "max_attempts": 2,
+      "steps": [
+        "classify literal physical action separately from metaphorical face-slap or public humiliation",
+        "reject ordinary gestures, camera cuts, and reaction-only frames",
+        "replace the candidate or run local borderline review only for borderline confidence",
+        "rerun candidate, continuity, and pre-export validation"
+      ]
+    },
+    "HOOK_BODY_CONTINUITY_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "keep the strong hook and search adjacent source context for a bridge",
+        "add a bridge that explains the same people and conflict",
+        "verify that the body advances or pays off the hook promise",
+        "replace the hook if no coherent bridge exists",
+        "never repair by mechanically scrambling unrelated body segments"
+      ]
+    },
+    "SHORT_SCENE_CONTINUITY_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "keep the strongest complete opening beat",
+        "replace cross-episode or backward-jump body segments with forward-moving material from the same source episode",
+        "prefer one complete 27-37 second scene over multiple fragments",
+        "require every boundary_validation field to pass",
+        "rerun deterministic continuity and pre-export validation"
+      ]
+    },
+    "DIALOGUE_OR_ACTION_BOUNDARY_FAILED": {
+      "max_attempts": 2,
+      "steps": [
+        "extend the selected source window to the next complete sentence or completed action reaction",
+        "do not shorten another dialogue mid-sentence to recover duration",
+        "use a smaller number of complete segments when necessary",
+        "rerun duration and continuity validation"
+      ]
+    },
+    "AUTOMATIC_BLACK_TRANSITION_DETECTED": {
+      "max_attempts": 1,
+      "steps": [
+        "recompile the timeline with direct continuous playback",
+        "coalesce adjacent same-source windows",
+        "keep only the pre-ending CTA arrow",
+        "rerun compiled timeline validation"
+      ]
+    },
+    "SHORT_VIDEO_MULTIPLE_COMPILED_STORY_CLIPS": {
+      "max_attempts": 2,
+      "steps": [
+        "rebuild the 3-8 beat flashforward-cause-return-cliffhanger structure from evidence",
+        "keep every contiguous raw source clip at or below 15 seconds",
+        "preserve complete dialogue, action, reaction, and natural scene boundaries",
+        "rerun compiled timeline, Cliffhanger, and same-account overlap validation"
+      ]
+    },
+    "UNEXPLAINED_TIME_OR_CHARACTER_SWITCH": {
+      "max_attempts": 2,
+      "steps": [
+        "replace the discontinuous segment with same-conflict context",
+        "for shorts require explicit flash-forward, cause flashback, return, and Cliffhanger segment IDs",
+        "for cross-episode shorts require same-conflict-chain bridge evidence",
+        "rerun first-20-second comprehension validation"
+      ]
+    },
+    "COPY_VIDEO_MISMATCH": {
+      "max_attempts": 3,
+      "steps": [
+        "rebuild final_edit_evidence.json from the locked edit job",
+        "identify unsupported characters, objects, actions, or outcomes",
+        "ask the local final-copy generator to rewrite only the failed sentences or pinned comment",
+        "require 100 percent evidence coverage",
+        "do not recut the video for a copy-only failure"
+      ]
+    },
+    "PINNED_COMMENT_DUPLICATE": {
+      "max_attempts": 2,
+      "steps": [
+        "provide the local final-copy generator with the current account angle and evidence only",
+        "rewrite the reaction opener, contextual tease, emoji sequence, and CTA anchor",
+        "rerun final-file cross-account uniqueness validation"
+      ]
+    },
+    "HASHTAG_GENRE_MISMATCH": {
+      "max_attempts": 1,
+      "steps": [
+        "re-read the drama genre from about.txt",
+        "select only the authorized genre bucket plus the exact five industry tags",
+        "rerun final publish-copy validation"
+      ]
+    },
+    "JY_METADATA_SYNC_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "verify draft_info.json and draft_meta_info.json",
+        "write real timeline duration",
+        "ensure draft_cover.jpg exists",
+        "repair root_meta_info.json to point to draft_info.json",
+        "rerun metadata validation before export"
+      ]
+    },
+    "JY_EXPORT_FAILED": {
+      "max_attempts": 2,
+      "steps": [
+        "quarantine stale target output",
+        "repair draft metadata and root index",
+        "retry Jianying export",
+        "do not use FFmpeg stitching or burn-in as a formal fallback"
+      ]
+    },
+    "JY_CLEANUP_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "verify every path remains inside the Jianying draft root",
+        "retry deletion after exporter/Jianying releases the draft",
+        "prune root_meta_info.json",
+        "require cleanup_enabled true and failed_draft_count zero"
+      ]
+    },
+    "DELIVERY_EXECUTION_FAILED": {
+      "max_attempts": 3,
+      "steps": [
+        "classify the failure as draft creation, metadata sync, Jianying export, final QA, publish-copy validation, or cleanup",
+        "apply the narrower stage-specific repair recipe when available",
+        "retry only failed account/video pairs",
+        "preserve passed outputs and Description sections",
+        "never use FFmpeg stitching or burn-in as a formal fallback"
+      ],
+      "user_blocker_only_when": "Jianying remains unavailable or the failure is unsafe to repair automatically"
+    },
+    "RULE_DRIFT_DETECTED": {
+      "max_attempts": 0,
+      "steps": [
+        "stop formal production",
+        "report the conflicting active rule sources",
+        "repair and regression-test the rule files outside production",
+        "rerun the semantic drift audit"
+      ]
+    }
+  }
+}

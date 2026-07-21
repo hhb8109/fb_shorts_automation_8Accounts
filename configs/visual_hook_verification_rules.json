@@ -1,0 +1,126 @@
+{
+  "ruleset_name": "visual_hook_verification_rules",
+  "version": "2026-07-21-beidou-aligned-local-multiframe-action-verification",
+  "status": "active",
+  "candidate_recall": {
+    "visual_scan_required_for_literal_physical_actions": true,
+    "audio_sfx_reverse_recall_enabled": true,
+    "audio_peak_is_recall_only_not_certification": true,
+    "subtitle_absence_must_not_suppress_audio_recalled_action_candidates": true,
+    "search_window_before_seconds": 1.5,
+    "search_window_after_seconds": 2.5,
+    "audio_peak_candidate_window_before_seconds": 1.5,
+    "audio_peak_candidate_window_after_seconds": 2.5,
+    "audio_peak_extended_context_before_seconds": 2.0,
+    "audio_peak_extended_context_after_seconds": 3.0,
+    "audio_features_to_scan": [
+      "short_time_energy_spike",
+      "steep_waveform_attack",
+      "high_peak_to_local_median_ratio",
+      "broadband_transient",
+      "fast_decay_after_peak"
+    ],
+    "target_sfx_event_types": [
+      "slap_or_hit",
+      "document_or_object_slam",
+      "coffee_or_liquid_splash",
+      "fall_or_body_impact",
+      "door_slam",
+      "glass_break",
+      "phone_or_object_drop",
+      "push_collision",
+      "throw_or_smash"
+    ],
+    "literal_action_keywords": [
+      "slap",
+      "hit",
+      "punch",
+      "kick",
+      "push",
+      "shove",
+      "grab",
+      "drag",
+      "kneel",
+      "fall",
+      "throw",
+      "tear",
+      "smash",
+      "pour",
+      "collision",
+      "physical action"
+    ],
+    "metaphorical_face_slap_terms": [
+      "face-slap reversal",
+      "status face-slap",
+      "verbal face-slap",
+      "silent face-slap",
+      "metaphorical face-slap"
+    ]
+  },
+  "frame_extraction": {
+    "coarse_scan_fps": 4,
+    "fine_scan_fps": 12,
+    "fine_scan_window_before_seconds": 0.9,
+    "fine_scan_window_after_seconds": 1.4,
+    "max_frames_per_candidate": 30,
+    "image_format": "jpeg",
+    "jpeg_quality": 88,
+    "max_image_width": 768
+  },
+  "verification_thresholds": {
+    "literal_action_min_confidence": 0.85,
+    "borderline_min_confidence": 0.65,
+    "minimum_supporting_frames": 3,
+    "minimum_detected_phase_count": 2,
+    "reaction_required_for_physical_action": true
+  },
+  "opening_timing": {
+    "high_energy_visible_by_seconds_max": 0.5,
+    "physical_contact_or_peak_action_by_seconds_max": 1.5,
+    "reaction_visible_by_seconds_max": 2.2,
+    "pre_hook_setup_seconds_max": 0,
+    "allow_windup_as_first_frame": true,
+    "allow_near_contact_as_first_frame": true
+  },
+  "action_phase_contract": {
+    "slap": [
+      "windup_or_arm_motion",
+      "contact_or_near_contact",
+      "target_head_or_body_reaction"
+    ],
+    "generic_physical_action": [
+      "action_setup_already_in_progress",
+      "contact_or_peak_motion",
+      "target_or_crowd_reaction"
+    ]
+  },
+  "local_artifact_verification": {
+    "first_pass_model": "deterministic_multiframe_artifact",
+    "first_pass_temperature": 0.0,
+    "borderline_review_model": "",
+    "borderline_review_temperature": 0.0,
+    "borderline_review_api_key_env": "",
+    "borderline_review_enabled": false,
+    "maximum_visual_retries_per_candidate": 2
+  },
+  "artifacts": {
+    "root_template": "D:/fb_shorts_automation_8Accounts/ai_assists/local_model/{drama_folder_name}/visual_hook_evidence",
+    "evidence_filename": "visual_hook_evidence.json",
+    "local_review_filename": "local_visual_review.json",
+    "audio_recall_evidence_filename": "audio_sfx_reverse_recall_evidence.json",
+    "frame_directory_name": "frames"
+  },
+  "formal_gate": {
+    "subtitle_only_literal_action_is_blocking": true,
+    "audio_peak_only_literal_action_is_blocking": true,
+    "audio_recalled_candidates_require_multiframe_visual_certification": true,
+    "missing_evidence_frames_is_blocking": true,
+    "low_confidence_literal_action_is_blocking": true,
+    "hook_boundary_missing_action_peak_is_blocking": true,
+    "action_incomplete_at_hook_end_is_blocking": true,
+    "accepted_visual_evidence_sources": [
+      "local_multiframe_verification",
+      "local_multiframe_review"
+    ]
+  }
+}

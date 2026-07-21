@@ -1,0 +1,57 @@
+{
+  "ruleset_name": "formal_script_allowlist",
+  "version": "2026-07-19-verified-opening-unique-cta-v4",
+  "status": "active",
+  "formal_entrypoints": [
+    "scripts/production_queue.py",
+    "scripts/deliver_accounts.py"
+  ],
+  "formal_modules": [
+    "scripts/delivery_registry.py",
+    "scripts/delivery_ops.py",
+    "scripts/storage_profile.py",
+    "scripts/claw_prepare_packet.py",
+    "scripts/local_model_pipeline.py",
+    "scripts/local_final_copy_reconcile.py",
+    "scripts/plan_preflight_qc.py",
+    "scripts/validate_candidate_core.py",
+    "scripts/validate_local_candidates.py",
+    "scripts/validate_publish_copy_structure.py",
+    "scripts/validate_account_angle_segments.py",
+    "scripts/validate_edit_continuity.py",
+    "scripts/final_edit_evidence.py",
+    "scripts/visual_hook_verifier.py",
+    "scripts/validate_copy_evidence.py",
+    "scripts/production_incidents.py",
+    "scripts/production_contract.py",
+    "scripts/formal_stability_gate.py",
+    "scripts/test_publish_copy_style_regression.py",
+    "scripts/test_local_model_migration_regression.py",
+    "scripts/test_drama_title_regression.py",
+    "scripts/test_hook_layout_dual_arrow_regression.py",
+    "scripts/test_visual_hook_verifier_regression.py",
+    "scripts/audit_rule_drift.py",
+    "scripts/formal_jianying_dedupe.py",
+    "scripts/validate_originality.py",
+    "scripts/validate_subtitle_cache.py"
+  ],
+  "legacy_entrypoints": [
+    "maintenance/legacy_entrypoints/final_delivery_account01.py",
+    "maintenance/legacy_entrypoints/final_delivery_account02_fresh.py",
+    "maintenance/legacy_entrypoints/deliver_viral_three.py",
+    "maintenance/legacy_entrypoints/deliver_one_video_accounts.py",
+    "maintenance/legacy_entrypoints/deliver_partial_videos.py"
+  ],
+  "forbidden_formal_paths": [
+    "maintenance/legacy_rules_quarantine/forbidden_formal_paths/repair_outputs_with_burned_elements.py",
+    "maintenance/legacy_rules_quarantine/forbidden_formal_paths/repair_new_drama_video04_candidates_and_plan.py",
+    "maintenance/experiments/generate_minimal_codex_plan.py"
+  ],
+  "non_formal_archives": [
+    "maintenance/one_off_repairs",
+    "maintenance/experiments",
+    "maintenance/tests_and_inspection",
+    "maintenance/legacy_rules_quarantine"
+  ],
+  "rule": "A formal delivery may start only from a formal_entrypoint and may import or execute only formal_modules. Legacy, experiment, one-off repair, and forbidden paths may not write formal plans, render jobs, Description files, delivery outputs, or registry completion."
+}

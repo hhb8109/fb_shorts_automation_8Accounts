@@ -1,0 +1,34 @@
+{
+  "ruleset_name": "codex_token_budget_rules",
+  "version": "2026-06-18",
+  "status": "active",
+  "goal": "Avoid repeated full Codex creative regeneration.",
+  "principles": {
+    "generate_once_then_patch": true,
+    "local_preflight_before_render_job": true,
+    "full_plan_regeneration_forbidden_by_default": true,
+    "repair_only_failed_fields": true,
+    "compact_failure_report_required": true
+  },
+  "codex_usage_policy": {
+    "first_pass": "Codex generates the full structured plan once.",
+    "local_pass": "Local scripts validate plan gates without asking Codex to rewrite.",
+    "repair_pass": "Codex only patches failed video fields or account variants.",
+    "max_repair_scope": "single_video_or_single_account_variant",
+    "regenerate_full_plan_only_if": [
+      "story_understanding_is_wrong",
+      "source_packet_is_broken",
+      "more_than_40_percent_videos_fail_core_story_gate"
+    ]
+  },
+  "compact_report_fields": [
+    "video_id",
+    "field",
+    "issue",
+    "repair_hint"
+  ]
+}
+
+
+
+

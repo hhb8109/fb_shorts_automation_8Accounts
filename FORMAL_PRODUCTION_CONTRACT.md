@@ -1,0 +1,94 @@
+# Formal Production Contract
+
+Machine source of truth:
+
+```text
+D:/fb_shorts_automation_8Accounts/configs/formal_production_contract.json
+```
+
+If this document conflicts with the JSON contract, the JSON contract wins.
+
+## Current Rule Summary
+
+This project keeps the original 8-account production format:
+
+- dynamic short IDs are `short_NNN`;
+- new dynamic shorts are 50-60 seconds including the final black CTA;
+- 04 long preview and 05 narrated highlight are on-demand only;
+- requested account/video scope must be completed unless a true external blocker exists.
+
+## Local Model Authority
+
+- Formal production uses local-model candidate artifacts under `ai_assists/local_model/`.
+- External provider routing is removed from formal story selection, visual verification, and publish-copy reconciliation.
+- Candidate-stage publish copy is disabled.
+- Final publish copy is generated after locked `final_edit_evidence.json` by `scripts/local_final_copy_reconcile.py`.
+- Certification binds the active contract, local candidate file, local subtitle evidence, and local allocation manifest.
+
+## Editorial Rules
+
+- Source truth, strong opening, continuity, comprehension, cliffhanger truth, publish-copy evidence match, requested-scope completion, account differentiation, and dedupe are the priority order.
+- A lack of eight fully exclusive raw Hooks does not by itself block an eight-account request.
+- Mechanical scrambling or timecode sliding is forbidden when it damages story comprehension.
+- A single contiguous raw source interval must not exceed 15 seconds.
+- Same-account body overlap above 8 seconds is blocking.
+
+## Dynamic Short Structure
+
+Every short must contain:
+
+```text
+future conflict preview
+-> cause/context return
+-> return beyond preview point
+-> final source-grounded cliffhanger
+-> black CTA
+```
+
+The opening preview is a hard 3-5 second unit. If a complete dialogue/action beat cannot fit, select a different Hook.
+
+The emotion cycle repeats every four shorts:
+
+```text
+humiliation_suspense
+counterattack_eve
+identity_reversal
+reckoning_aftershock
+```
+
+## Opening Evidence
+
+- The first frame must show a visually legible active conflict.
+- High energy must be visible by 0.5 seconds.
+- Neutral talking heads, walking, paperwork, black screens, logos, fades, slow setup, and narration-only openings are forbidden.
+- Physical-action Hooks require local multi-frame evidence.
+- `opening_visual_verification` must include at least three hashed frames with roles for first frame, trigger/conflict, and reaction/consequence.
+
+## Publish Copy
+
+Publish copy remains mandatory for formal delivery unless an explicit no-copy workflow is added in the contract.
+
+Each block contains:
+
+```text
+video_id
+
+## Video Description
+✅Watch👉{tracking_link}
+three evidence-grounded English sentences
+
+authorized hashtags with the fixed industry tail
+
+## Pinned Comment
+unique emoji-anchored evidence-grounded comment with tracking link
+```
+
+Copy failures are repaired as copy-only failures. Passed video exports must not be recut or re-exported just to repair copy.
+
+## Jianying
+
+- Formal delivery must use Jianying export.
+- Hook text coordinates, the `Full episode` text/arrow group, account visual packaging, B-roll overlay, and `DramaTitle` remain locked.
+- The final `Full episode` group ends before the black CTA.
+- Draft metadata and root index repair are mandatory.
+- Completion requires final QA, originality QA, publish-copy QA, and successful draft cleanup.

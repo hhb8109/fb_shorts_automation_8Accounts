@@ -1,0 +1,93 @@
+{
+  "ruleset_name": "company_subtitle_style_rules",
+  "version": "2026-06-18",
+  "status": "active",
+  "purpose": "Use clean source videos plus company-owned subtitle styling as a strong visual differentiation layer.",
+  "source_material_policy": {
+    "preferred_source": "no_hard_subtitles",
+    "hard_subtitle_source_allowed": "fallback_only",
+    "reason": "Hard subtitles from downloaded episodes make the video look identical to many competitors and cannot be styled.",
+    "if_no_hard_subtitle_source_available": "add_company_subtitles_from_drama_level_srt"
+  },
+  "subtitle_cache_policy": {
+    "use_drama_level_cache": true,
+    "source_files": [
+      "combined_story.srt",
+      "combined_story.json"
+    ],
+    "account_level_retranscription_forbidden": true,
+    "fake_subtitle_forbidden": true
+  },
+  "jianying_skill_capability": {
+    "direct_srt_import_api_found": false,
+    "supported_method": "parse_srt_or_combined_story_json_then_add_text_simple_to_Subtitles_track",
+    "text_api": "JyProject.add_text_simple",
+    "track_name": "Subtitles"
+  },
+  "company_subtitle_style": {
+    "language": "english",
+    "position": "dialogue_safe_zone",
+    "jianying_track_name": "Subtitles",
+    "font_size_baseline": 10,
+    "letter_spacing": 2,
+    "line_spacing": 4,
+    "font_color": "effect_default",
+    "border_color": "black",
+    "border_width": 30,
+    "background_enabled": false,
+    "background_color": "",
+    "background_alpha": 0.0,
+    "transform_y": -0.3385416666666667,
+    "ui_y_equivalent": -650,
+    "horizontal_alignment": "center",
+    "max_line_width": 0.82,
+    "max_lines": 2,
+    "manual_wrap_enabled": true,
+    "max_line_characters": 24,
+    "fixed_width": "disabled",
+    "force_apply_line_max_width": false,
+    "flower_text": {
+      "enabled": true,
+      "name": "闊充箰-鏉傜偣缁胯壊",
+      "author": "绂忔槦楂樼収鎴戝惂",
+      "resource_id": "7272741033979546943",
+      "effect_path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7272741033979546943/dabaa689ffdb7330788c7cb145c2e802",
+      "texture_path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7272741033979546943/dabaa689ffdb7330788c7cb145c2e802/1693312652274.png"
+    },
+    "avoid_covering": [
+      "faces",
+      "existing_important_text",
+      "bottom_cta",
+      "account_logo",
+      "brand_logo"
+    ]
+  },
+  "dedupe_value": {
+    "subtitle_font_color_size_position_are_owned_by_us": true,
+    "subtitle_flower_text_style_is_owned_by_us": true,
+    "subtitle_layout_can_vary_by_account_series": true,
+    "hard_subtitle_visual_similarity_reduced": true
+  },
+  "account_series_variation": {
+    "fixed_50_account_mapping": "D:/fb_shorts_automation_8Accounts/configs/account_dedupe_subtitle_filter_rules.json",
+    "video_horizontal_flip_enabled": false,
+    "allowed_light_variations": [
+      "subtitle_vertical_position",
+      "line_break_style",
+      "background_alpha",
+      "caption_chunking",
+      "emphasis_words"
+    ],
+    "forbidden_variations": [
+      "subtitle_audio_misalignment",
+      "subtitle_occlusion",
+      "too_small_to_read",
+      "large_color_shift",
+      "random_font_style"
+    ]
+  }
+}
+
+
+
+

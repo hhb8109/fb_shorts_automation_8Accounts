@@ -1,0 +1,20 @@
+{
+  "active_profile": "d_drive",
+  "profiles": {
+    "d_drive": {
+      "label": "Formal D-drive storage",
+      "inbox_root": "D:/inbox_8Accounts",
+      "output_root": "D:/output_8Accounts",
+      "output_matrix_root": "D:/output_8Accounts/output_matrix",
+      "account_logo_root": "D:/fb_shorts_shared/back",
+      "brand_logo_path": "D:/fb_shorts_shared/assets/鍥剧墖logo.png",
+      "shared_assets_root": "D:/fb_shorts_shared/assets",
+      "backup_root": "D:/fb_shorts_shared/back",
+      "delivery_registry_path": "D:/fb_shorts_automation_8Accounts/qa_reports/delivery_registry.json"
+    }
+  }
+}
+
+
+
+

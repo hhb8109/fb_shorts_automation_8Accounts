@@ -1,0 +1,225 @@
+{
+  "ruleset_name": "company_ui_rules",
+  "version": "2026-07-17-dynamic-short-series-v1",
+  "status": "active",
+  "company_subtitle_style_rules_path": "D:/fb_shorts_automation_8Accounts/configs/company_subtitle_style_rules.json",
+  "positioning": {
+    "company_metaphor": "Accounts are product series under one company, not unrelated random shells.",
+    "goal": "Build a recognizable company editing language across reused short-drama source material.",
+    "primary_differentiation_target": "differentiate from thousands of external accounts using the same绱犳潗",
+    "secondary_differentiation_target": "keep internal account series distinct enough for matrix distribution"
+  },
+  "company_genes": {
+    "brand_logo_required": true,
+    "account_series_logo_required": true,
+    "stable_tracks": [
+      "MainTrack",
+      "Logo",
+      "Account",
+      "Stickers",
+      "TransitionText",
+      "CoverTitle",
+      "DramaTitle",
+      "ArrowText"
+    ],
+    "signature_elements": [
+      "first_3s_conflict_stamp",
+      "evidence_style_cover_title",
+      "short_english_transition_bridge",
+      "clean_black_cta_card",
+      "full_episode_arrow_group",
+      "full_timeline_drama_title",
+      "company_owned_subtitle_style",
+      "consistent_tracking_link_format"
+    ],
+    "forbidden_company_ui": [
+      "generic_template_pack",
+      "random_sticker_style",
+      "unrelated_memes",
+      "overdecorated_borders",
+      "misleading_clickbait_text"
+    ]
+  },
+  "account_series_model": {
+    "max_supported_accounts": 8,
+    "series_count": 10,
+    "accounts_per_series": 5,
+    "series_fields_required": [
+      "series_id",
+      "series_name",
+      "series_role",
+      "company_ui_profile",
+      "retention_profile",
+      "conversion_profile"
+    ],
+    "series": [
+      {
+        "series_id": "S01",
+        "series_name": "Evidence Line",
+        "series_role": "legal truth and proof",
+        "ui_mood": "precise"
+      },
+      {
+        "series_id": "S02",
+        "series_name": "Revenge Line",
+        "series_role": "heroine counterattack",
+        "ui_mood": "sharp"
+      },
+      {
+        "series_id": "S03",
+        "series_name": "Regret Line",
+        "series_role": "male regret and relationship reversal",
+        "ui_mood": "emotional"
+      },
+      {
+        "series_id": "S04",
+        "series_name": "Villain Line",
+        "series_role": "pressure from antagonist",
+        "ui_mood": "tense"
+      },
+      {
+        "series_id": "S05",
+        "series_name": "Identity Line",
+        "series_role": "hidden identity and status reversal",
+        "ui_mood": "mysterious"
+      },
+      {
+        "series_id": "S06",
+        "series_name": "Public Slap Line",
+        "series_role": "public humiliation and comeback",
+        "ui_mood": "high-energy"
+      },
+      {
+        "series_id": "S07",
+        "series_name": "Cold Marriage Line",
+        "series_role": "marriage conflict and separation",
+        "ui_mood": "cold"
+      },
+      {
+        "series_id": "S08",
+        "series_name": "Business War Line",
+        "series_role": "company power and contract conflict",
+        "ui_mood": "corporate"
+      },
+      {
+        "series_id": "S09",
+        "series_name": "Truth Bomb Line",
+        "series_role": "fast reveal and consequence",
+        "ui_mood": "direct"
+      },
+      {
+        "series_id": "S10",
+        "series_name": "Long Story Line",
+        "series_role": "paid continuation bridge",
+        "ui_mood": "immersive"
+      }
+    ]
+  },
+  "first_3s_policy": {
+    "must_show_conflict_or_reversal": true,
+    "must_use_high_energy_visual_language": true,
+    "must_have_readable_hook_text": true,
+    "must_not_start_with_slow_context": true,
+    "minimum_hook_score": 80,
+    "hook_score_dimensions": {
+      "visual_shock": 25,
+      "relationship_conflict": 20,
+      "emotional_resonance": 20,
+      "information_gap": 20,
+      "next_second_urgency": 15
+    },
+    "required_camera_language": [
+      "visible_face_reaction",
+      "power_shift_in_frame",
+      "conflict_body_language",
+      "object_or_document_with_stakes",
+      "close_or_medium_shot_readable_on_mobile"
+    ],
+    "high_energy_visual_signals": [
+      "accusation",
+      "public_humiliation",
+      "walkaway",
+      "threat",
+      "document_reveal",
+      "slap_or_near_slap",
+      "crying_or_shock",
+      "doorway_confrontation",
+      "phone_or_contract_reveal",
+      "status_reversal"
+    ],
+    "forbidden_opening_material": [
+      "landscape_or_empty_room",
+      "slow_walking_without_conflict",
+      "generic_establishing_shot",
+      "long_context_caption",
+      "low_expression_dialogue",
+      "unclear_group_scene",
+      "cta_or_logo_before_conflict"
+    ],
+    "allowed_opening_patterns": [
+      "accusation_first",
+      "proof_first",
+      "humiliation_first",
+      "walkaway_first",
+      "threat_first",
+      "contract_reveal_first",
+      "relationship_break_first",
+      "identity_hint_first"
+    ],
+    "first_3s_qc_fields": [
+      "opening_pattern",
+      "first_3s_conflict_type",
+      "first_visible_stakes",
+      "visual_shock_score",
+      "emotional_resonance_score",
+      "information_gap",
+      "next_second_urgency",
+      "camera_language",
+      "first_line_dialogue_or_caption",
+      "hook_text"
+    ]
+  },
+  "retention_policy": {
+    "retention_beats_required": true,
+    "beat_interval_seconds": [
+      8,
+      18
+    ],
+    "minimum_beats_by_video_type": {
+      "dynamic_short_default": 4,
+      "04_long_conversion_preview": 8,
+      "05_narrated_highlight": 5
+    },
+    "beat_types": [
+      "new_information",
+      "emotional_reversal",
+      "status_shift",
+      "proof_reveal",
+      "threat_escalation",
+      "choice_point",
+      "micro_cliffhanger"
+    ],
+    "drop_risk_flags": [
+      "slow_opening",
+      "repeated_context",
+      "long_dialogue_without_status_shift",
+      "unclear_stakes",
+      "cta_before_value"
+    ]
+  },
+  "conversion_policy": {
+    "company_conversion_principle": "Earn the click by making the free reel feel valuable first.",
+    "paid_continuation_must_answer": [
+      "what happens next",
+      "who wins",
+      "what consequence lands",
+      "how the relationship or case resolves"
+    ],
+    "cta_tone": "confident_continuation",
+    "hard_sell_forbidden": true
+  }
+}
+
+
+
+

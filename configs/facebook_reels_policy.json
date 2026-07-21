@@ -1,0 +1,100 @@
+{
+  "ruleset_name": "facebook_reels_policy",
+  "version": "2026-07-15-immediate-first-frame",
+  "status": "active",
+  "company_ui_rules_path": "D:/fb_shorts_automation_8Accounts/configs/company_ui_rules.json",
+  "policy_sources_checked": [
+    "Meta Newsroom: Making it easier to create videos on Facebook, 2025-06-17",
+    "Meta Newsroom: Rewarding original creators on Facebook, 2026-03-13",
+    "Facebook Business Help: Original Content Guidelines",
+    "Facebook Business Help: Understanding limited originality",
+    "Facebook Business Help: Watchbait"
+  ],
+  "reels_delivery_policy": {
+    "all_new_facebook_videos_are_reels": true,
+    "vertical_9_16_required_for_this_project": true,
+    "target_resolution": "1080x1920",
+    "safe_zone_required": true,
+    "audio_subtitle_sync_required": true,
+    "first_frame_must_already_show_high_energy_event": true,
+    "high_energy_visible_by_seconds_max": 0.5,
+    "pre_hook_setup_seconds_max": 0,
+    "opening_black_screen_logo_fade_or_establishing_shot_forbidden": true,
+    "first_3_seconds_must_contain_clear_conflict": true,
+    "first_3_seconds_must_use_company_hook_language": true,
+    "first_10_seconds_must_not_repeat_same_drama_same_video_id_across_accounts": true
+  },
+  "limited_originality_policy": {
+    "simple_reposting_forbidden": true,
+    "caption_border_speed_change_only_forbidden": true,
+    "low_value_compilation_forbidden": true,
+    "requires_meaningful_transformation": true,
+    "meaningful_transformation_dimensions": [
+      "company_ui_signature",
+      "story_restructure",
+      "scene_selection_reason",
+      "new_context_or_explanatory_bridge",
+      "distinct_viewing_path",
+      "account_specific_hook_and_cliffhanger"
+    ],
+    "minimum_source_transform_score": 75,
+    "minimum_plot_restructure_level": 3,
+    "limited_originality_risk_max": "medium"
+  },
+  "watchbait_policy": {
+    "misleading_or_exaggerated_claims_forbidden": true,
+    "empty_curiosity_phrases_forbidden": true,
+    "engagement_bait_forbidden": true,
+    "forbidden_phrases": [
+      "you won't believe",
+      "watch till the end",
+      "shocking",
+      "this happened next",
+      "wait for it",
+      "like and share",
+      "comment yes"
+    ],
+    "title_must_match_visible_story_event": true
+  },
+  "conversion_policy": {
+    "free_preview_positioning": "The reel is a satisfying preview, not a fake full ending.",
+    "paid_continuation_positioning": "Paid continuation is framed as the next part or full story, not a hard-sell purchase.",
+    "hard_sell_forbidden": true,
+    "forbidden_words": [
+      "buy",
+      "pay",
+      "cheap",
+      "limited offer"
+    ],
+    "allowed_conversion_angles": [
+      "finish_the_case",
+      "see_the_reversal",
+      "continue_the_betrayal",
+      "unlock_the_truth",
+      "follow_the_consequence",
+      "watch_the_full_story"
+    ],
+    "required_conversion_fields": [
+      "free_value_delivered",
+      "paid_continuation_reason",
+      "conversion_angle",
+      "ending_cta_hook",
+      "tracking_link"
+    ]
+  },
+  "scale_policy": {
+    "max_supported_accounts": 8,
+    "videos_per_account_per_drama": 5,
+    "max_pairwise_checks_for_8_accounts": 140,
+    "batch_render_allowed_only_after_policy_qa_passes": true,
+    "insufficient_source_diversity_blocks_scale": true,
+    "quality_first_capacity_preflight_required": true,
+    "do_not_trade_hook_quality_for_dedupe": true,
+    "insufficient_high_energy_opening_capacity_triggers_controlled_reuse": true,
+    "requested_account_count_must_still_be_delivered": true
+  }
+}
+
+
+
+

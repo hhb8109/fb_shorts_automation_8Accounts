@@ -1,0 +1,1229 @@
+{
+  "ruleset_name": "formal_production_contract",
+  "version": "2026-07-19-verified-opening-unique-cta-v4",
+  "status": "active",
+  "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
+  "scope": {
+    "project_root": "D:/fb_shorts_automation_8Accounts",
+    "applies_to": [
+      "new_formal_plans",
+      "local_model_candidates",
+      "publish_copy_files",
+      "formal_delivery_preflight",
+      "formal_delivery_outputs"
+    ],
+    "legacy_artifacts_are_not_source_of_truth": [
+      "codex_plans",
+      "render_jobs",
+      "qa_reports",
+      "output Description files generated before this contract"
+    ]
+  },
+  "production_objectives": {
+    "requested_scope_must_be_completed": true,
+    "maximum_accounts": 8,
+    "eight_requested_accounts_are_a_production_target_not_an_advisory": true,
+    "quality_priority_order": [
+      "source_truth",
+      "complete_dialogue_and_action",
+      "evidence_grounded_cliffhanger_structure",
+      "retention_hook_strength",
+      "hook_to_body_continuity",
+      "story_comprehension",
+      "hook_promise_payoff",
+      "publish_copy_matches_final_edit",
+      "requested_account_completion",
+      "account_angle_differentiation",
+      "content_deduplication",
+      "visual_packaging_differentiation"
+    ],
+    "dedupe_must_not_damage_story_continuity": true,
+    "insufficient_fully_exclusive_hooks_alone_must_not_block_requested_eight_account_production": true,
+    "true_external_blockers_only": [
+      "missing_source_materials",
+      "missing_tracking_link",
+      "all_allowed_codex_planners_unavailable_or_repeatedly_invalid",
+      "jianying_runtime_unavailable_or_incompatible",
+      "unsafe_destructive_overwrite_risk",
+      "unresolvable_active_rule_conflict"
+    ]
+  },
+  "video_scope_contract": {
+    "primary_format": "unlimited_dynamic_50_to_60_second_monetization_reels",
+    "dynamic_short_id_pattern": "short_NNN",
+    "dynamic_short_examples": [
+      "short_001",
+      "short_002",
+      "short_125"
+    ],
+    "short_video_count_has_no_project_cap": true,
+    "requested_short_count_must_be_completed": true,
+    "new_drama_short_numbering_starts_at": 1,
+    "append_request_continues_after_highest_existing_short_number": true,
+    "legacy_short_ids_accepted_for_existing_artifacts_only": [
+      "01_part1_hook",
+      "02_part2_relationship_emotion",
+      "03_part3_truth_clue"
+    ],
+    "new_plans_must_use_dynamic_short_ids": true,
+    "optional_preserved_formats": {
+      "04_long_conversion_preview": {
+        "natural_language_aliases": [
+          "04",
+          "长视频",
+          "长预览",
+          "conversion preview"
+        ],
+        "default_included": false,
+        "only_when_explicitly_requested": true
+      },
+      "05_narrated_highlight": {
+        "natural_language_aliases": [
+          "05",
+          "旁白视频",
+          "解说视频",
+          "narrated highlight"
+        ],
+        "default_included": false,
+        "only_when_explicitly_requested": true
+      }
+    },
+    "natural_language_resolution": {
+      "剪N条": "Generate short_001 through short_NNN for a new drama unless the user explicitly names another format.",
+      "加剪N条": "Continue after the highest short_NNN already planned, delivered, or recorded in the source-usage ledger.",
+      "剪长视频或剪04": "Select only 04_long_conversion_preview unless short videos are also explicitly requested.",
+      "剪旁白视频或剪05": "Select only 05_narrated_highlight unless short videos are also explicitly requested.",
+      "no_long_or_narrated_mention": "Do not silently include 04 or 05."
+    }
+  },
+  "reel_monetization_gradient": {
+    "active": true,
+    "applies_to": "all dynamic short_NNN videos",
+    "cycle_size": 4,
+    "emotion_unit_by_cycle_position": {
+      "1": "humiliation_suspense",
+      "2": "counterattack_eve",
+      "3": "identity_reversal",
+      "4": "reckoning_aftershock"
+    },
+    "emotion_unit_priority_over_generic_template": true,
+    "same_account_joint_planning_required": true,
+    "same_account_body_source_overlap_seconds_max": 8,
+    "overlap_measurement": "intersection seconds of source_file plus episode-local intervals, excluding only the opening flash-forward preview",
+    "video_structure": {
+      "name": "flashforward_cause_return_cliffhanger",
+      "opening_flashforward_seconds": [
+        3,
+        5
+      ],
+      "cause_flashback_starts_by_seconds": 5,
+      "opening_flashforward_max_is_hard": true,
+      "complete_beat_must_fit_inside_preview_or_another_hook_must_be_selected": true,
+      "long_dialogue_must_not_extend_the_preview_past_5_seconds": true,
+      "cause_flashback_target_end_ratio": [
+        0.55,
+        0.65
+      ],
+      "return_to_hook_required": true,
+      "return_must_advance_beyond_opening_preview": true,
+      "cliffhanger_must_be_last_story_beat": true,
+      "cliffhanger_must_create_new_unresolved_question": true,
+      "answer_must_be_withheld": true,
+      "black_cta_duration_seconds": [
+        2,
+        3
+      ],
+      "cliffhanger_cut_seconds_formula": "final_duration_seconds - black_cta_duration_seconds"
+    },
+    "emotion_units": {
+      "humiliation_suspense": {
+        "body_scope": "crisis and humiliation only; no completed counterattack or rescue payoff",
+        "ending": "an evidence-grounded unknown rescuer, arrival, message, object, or new danger appears but is not explained"
+      },
+      "counterattack_eve": {
+        "body_scope": "reinforcements, protector, witness, or decisive evidence enters and destabilizes the antagonist",
+        "ending": "the decisive identity, document content, or trump card is about to be revealed"
+      },
+      "identity_reversal": {
+        "body_scope": "contrast an earlier low point with a later identity, status, transformation, or public reversal",
+        "cross_episode_contrast_required": true,
+        "ending": "identity is established but the punishment or next command is withheld"
+      },
+      "reckoning_aftershock": {
+        "body_scope": "consequences and reckoning dominate",
+        "ending": "a source-grounded remaining threat, unresolved consequence, hidden participant, or next crisis appears; fabricated sequel bait is forbidden"
+      }
+    },
+    "required_plan_object": "reel_monetization_unit",
+    "required_plan_fields": [
+      "emotion_unit",
+      "structure",
+      "flashforward_hook_segment_id",
+      "cause_flashback_segment_ids",
+      "return_to_hook_segment_id",
+      "cliffhanger_segment_id",
+      "cliffhanger_question",
+      "cliffhanger_evidence",
+      "cliffhanger_type",
+      "last_story_frame_evidence",
+      "cliffhanger_is_last_story_beat",
+      "new_unresolved_crisis",
+      "answer_withheld",
+      "source_grounded",
+      "story_end_seconds",
+      "cta_duration_seconds"
+    ],
+    "source_truth": {
+      "example_objects_or_events_are_not_facts": true,
+      "invented_vehicle_document_phone_call_identity_villain_or_sequel_forbidden": true,
+      "physical_action_hooks_still_require_multiframe_verification": true
+    },
+    "emotion_specific_cliffhanger_types": {
+      "humiliation_suspense": [
+        "unknown_arrival",
+        "unknown_message",
+        "new_danger",
+        "unexplained_object",
+        "unidentified_rescuer"
+      ],
+      "counterattack_eve": [
+        "identity_about_to_reveal",
+        "document_about_to_open",
+        "trump_card_about_to_reveal",
+        "witness_about_to_speak"
+      ],
+      "identity_reversal": [
+        "punishment_command_withheld",
+        "next_order_withheld"
+      ],
+      "reckoning_aftershock": [
+        "remaining_threat",
+        "hidden_participant",
+        "unresolved_consequence",
+        "next_crisis"
+      ]
+    },
+    "boolean_self_attestation_is_not_evidence": true
+  },
+  "ending_black_cta": {
+    "active": true,
+    "duration_seconds": [
+      2,
+      3
+    ],
+    "source": "final_cliffhanger_segment_only",
+    "required_plan_object": "ending_cta",
+    "required_fields": [
+      "line_1_text",
+      "line_2_text",
+      "evidence_segment_id",
+      "evidence_quote",
+      "claim_supported",
+      "template_reuse"
+    ],
+    "line_count": 2,
+    "must_bind_final_cliffhanger_segment": true,
+    "line_1_must_equal_cliffhanger_question_after_normalization": true,
+    "evidence_quote_must_exist_in_final_cliffhanger_evidence": true,
+    "line_2_must_include_evidence_specific_language": true,
+    "must_continue_the_exact_unresolved_question": true,
+    "unsupported_noun_action_identity_or_outcome_forbidden": true,
+    "rotating_keyword_list_forbidden": true,
+    "fixed_suffix_forbidden": true,
+    "cross_account_or_cross_video_template_reuse_forbidden": true,
+    "template_reuse_must_be_detected_by_normalized_text_comparison_not_model_boolean": true,
+    "normalized_near_duplicate_similarity_threshold": 0.82,
+    "forbidden_generic_lines": [
+      "Betrayal",
+      "Patent",
+      "Revenge",
+      "He Lied",
+      "Truth",
+      "She Left",
+      "Exposed",
+      "Deal Ends",
+      "Stolen",
+      "No Mercy",
+      "The room went silent."
+    ]
+  },
+  "delivery_artifacts": {
+    "output_filename_contract": {
+      "active": true,
+      "short_filename_format": "{drama_title_prefix} S{short_number:03d}.mp4",
+      "long_filename_format": "{drama_title_prefix} L001.mp4",
+      "narrated_filename_format": "{drama_title_prefix} N001.mp4",
+      "number_source": "video_id parsed by scripts/production_contract.py",
+      "selected_batch_index_forbidden": true,
+      "examples": {
+        "short_007": "Drama Title S007.mp4",
+        "04_long_conversion_preview": "Drama Title L001.mp4",
+        "05_narrated_highlight": "Drama Title N001.mp4"
+      },
+      "final_qa_filename_mismatch_is_blocking": true
+    },
+    "partial_account_rerun_publish_copy_contract": {
+      "active": true,
+      "partial_account_reruns_must_preserve_existing_description_file": true,
+      "upsert_granularity": "requested_account_and_requested_video_block",
+      "upsert_only_requested_account_sections": true,
+      "upsert_only_requested_video_blocks": true,
+      "unrequested_account_sections_must_be_preserved": true,
+      "unrequested_video_blocks_must_be_preserved": true,
+      "whole_description_reset_allowed_only_when_explicitly_requested": true,
+      "requested_account_section_missing_is_blocking": true
+    }
+  },
+  "publish_copy": {
+    "video_description": {
+      "sentence_count": 3,
+      "word_cap": null,
+      "word_limit_removed": true,
+      "tone": "Facebook-safe high-octane short-drama gossip/outrage; never academic movie-summary voice",
+      "watch_line_required": true,
+      "watch_line_format": "✅Watch👉{tracking_link}",
+      "watch_line_position": "first non-empty line immediately below ## Video Description",
+      "description_body_urls_forbidden": true,
+      "sentence_3_must_redirect_to_pinned_comment": true,
+      "redirect_must_be_account_cut_specific": true,
+      "fixed_redirect_template_forbidden": "Link in the pinned comment below",
+      "fixed_redirect_template_variants_forbidden": [
+        "capitalization variants",
+        "punctuation variants",
+        "trailing emoji variants"
+      ],
+      "emoji_policy": "The fixed CTA template may not be rescued by adding emoji, but natural emotional emojis are allowed elsewhere in descriptions when they fit the gossip tone."
+    },
+    "pinned_comment": {
+      "required": true,
+      "must_include_actual_tracking_link": true,
+      "unique_per_account_video": true,
+      "near_duplicate_first_120_chars_blocking": true,
+      "must_reference_selected_cut_evidence": true,
+      "tone": "real outraged short-drama viewer; emotional, specific, opinionated, Facebook-safe",
+      "emoji_allowed": true,
+      "raw_markers_forbidden": [
+        "account_01 reaction:",
+        "account_02 reaction:",
+        "account_03 reaction:",
+        "account_04 reaction:",
+        "account_05 reaction:",
+        "account_06 reaction:",
+        "account_07 reaction:",
+        "account_08 reaction:",
+        "pinned_comment:",
+        "facebook_description:",
+        "description:",
+        "hashtags:"
+      ],
+      "emoji_required": true,
+      "min_total_emoji_count": 4,
+      "visual_emoji_layout_required": {
+        "line_1_reaction": "1-2 high-octane emotional emojis matching rage/shock/satisfaction, e.g. 🤯 😡 😂 😭 😱 💅 👑 💥",
+        "line_2_story_context": "1-2 contextual story emojis matching the selected cut, e.g. 💼 📄 🚗 👑 🐺 🩰 🩸 ⚔️",
+        "line_3_4_cta_link": "directional/clicking emojis around the CTA and tracking link, e.g. 🚨 👇 🔗 👉 ✨ 🍿",
+        "duplicate_emoji_pattern_across_accounts_forbidden": true,
+        "screen_hook_inline_emoji_rule_scope": "No-inline-emoji applies only to 00_screen_hook text tracks, never to Pinned Comment."
+      },
+      "fallback_unification": "Local-model final copy must use the same emoji-anchored pinned-comment schema; plain fallback comments are blocking."
+    },
+    "hashtags": {
+      "min_count": 8,
+      "max_count": 12,
+      "authorized_only": true,
+      "genre_bucket_must_match_about_txt": true,
+      "industry_tags_required_at_end": [
+        "#ShortDrama",
+        "#MiniSeries",
+        "#BingeWatch",
+        "#PlotTwist",
+        "#MoboReels"
+      ]
+    },
+    "forbidden_viewer_phrases": [
+      "This preview follows",
+      "status reversal",
+      "character development",
+      "revenge arc",
+      "selected cut",
+      "evidence and status reversal",
+      "insult, evidence, and status reversal",
+      "narrative arc",
+      "plot progression"
+    ],
+    "generic_redirect_phrases_forbidden_as_sentence_3": [
+      "the twist everyone is waiting for",
+      "changes everything",
+      "the full story",
+      "you won't believe",
+      "watch now",
+      "find out"
+    ],
+    "local_model_copy_style_contract": {
+      "active": true,
+      "applies_to": [
+        "local_model_generated_final_copy",
+        "Codex generated plan copy",
+        "Codex fallback publish copy",
+        "final publish_copy.txt"
+      ],
+      "principle": "Local-model final copy and any deterministic repair must sound like one production voice: Facebook-safe high-octane short-drama gossip, not neutral summary.",
+      "description_body": {
+        "exactly_3_sentences": true,
+        "sentence_1_role": "outrage/gossip setup naming the visible betrayal, insult, humiliation, rescue, evidence, kiss, slap, or status reveal",
+        "sentence_2_role": "concrete cut-specific escalation/payoff with names, objects, actions, or public reaction; no vague plot summary",
+        "sentence_3_role": "unique account/cut-specific redirect to pinned comment; never fixed CTA template",
+        "min_gossip_style_signal_count": 2,
+        "forbidden_style": [
+          "neutral recap",
+          "academic summary",
+          "generic inspirational comeback",
+          "same hashtags for every account",
+          "same CTA/link anchor for every account"
+        ]
+      },
+      "pinned_comment": {
+        "line_1_reaction": "1-2 high-octane emotional emojis matching rage/shock/satisfaction, e.g. 🤯 😡 😂 😭 😱 💅 👑 💥",
+        "line_2_story_context": "1-2 contextual story emojis matching the selected cut, e.g. 💼 📄 🚗 👑 🐺 🩰 🩸 ⚔️",
+        "line_3_4_cta_link": "directional/clicking emojis around the CTA and tracking link, e.g. 🚨 👇 🔗 👉 ✨ 🍿",
+        "duplicate_emoji_pattern_across_accounts_forbidden": true,
+        "screen_hook_inline_emoji_rule_scope": "No-inline-emoji applies only to 00_screen_hook text tracks, never to Pinned Comment."
+      },
+      "local_model_fallback_rule": "If copy is absent or repaired, the local model must use the same sentence roles, slang intensity, emoji layout, CTA diversity, and account angle mapping; plain fallback copy is blocking."
+    },
+    "final_copy_reconciliation": {
+      "active": true,
+      "local_model_is_the_fixed_final_publish_copy_model": true,
+      "candidate_copy_before_codex_is_not_final_publish_copy": true,
+      "must_run_after_final_edit_job_is_locked": true,
+      "input_scope": "one_account_one_video_final_edit_evidence_only",
+      "other_accounts_and_unselected_story_events_forbidden": true,
+      "final_copy_must_record_evidence_ids": true,
+      "final_copy_must_record_exact_evidence_quotes": true,
+      "evidence_quotes_must_match_subtitle_or_verified_visual_fact": true,
+      "description_sentence_evidence_coverage_required": 1.0,
+      "pinned_comment_evidence_coverage_required": 1.0,
+      "unsupported_character_object_action_or_outcome_is_blocking": true,
+      "copy_failure_repairs_copy_only_and_must_not_trigger_video_recut": true,
+      "external_model_routing_for_final_copy_forbidden": true
+    },
+    "deterministic_hashtag_normalization": {
+      "active": true,
+      "remove_unauthorized_tags": true,
+      "remove_duplicate_tags": true,
+      "maximum_story_or_angle_tags": 7,
+      "append_exact_industry_tail": true,
+      "must_run_before_render_job_merge": true
+    }
+  },
+  "editorial_continuity": {
+    "opening_retention_unit_required": true,
+    "opening_retention_unit_fields": [
+      "hook_segment",
+      "first_frame_high_energy",
+      "first_frame_evidence",
+      "first_frame_conflict_type",
+      "first_frame_visual_evidence",
+      "first_frame_visually_legible",
+      "neutral_or_setup_frame",
+      "opening_motion_blur",
+      "dialogue_only_without_visible_trigger",
+      "high_energy_visible_by_seconds",
+      "pre_hook_setup_seconds",
+      "physical_action_hook",
+      "hook_action_type",
+      "hook_promise",
+      "hook_complete_dialogue_or_action",
+      "context_bridge_segments",
+      "bridge_explains_hook",
+      "main_conflict",
+      "hook_payoff_segment_id",
+      "payoff_type",
+      "unexplained_time_jump",
+      "unexplained_character_switch"
+    ],
+    "hook_target_duration_seconds": [
+      3,
+      5
+    ],
+    "hook_target_duration_is_hard_for_flashforward_preview": true,
+    "hook_duration_is_dynamic_only_within_3_to_5_seconds": true,
+    "if_complete_dialogue_or_action_cannot_fit_select_another_complete_hook": true,
+    "screen_hook_text_duration_does_not_define_story_hook_end": true,
+    "opening_continuous_story_seconds_min": 0,
+    "short_video_single_episode_preferred": false,
+    "short_video_single_episode_required": false,
+    "short_video_max_source_episodes": 3,
+    "short_video_cross_episode_requires_same_conflict_chain": true,
+    "short_video_cross_episode_requires_explicit_bridge_evidence": true,
+    "short_video_cross_episode_random_montage_forbidden": true,
+    "natural_forward_cross_episode_required_when_conflict_continues_into_next_episode": true,
+    "explicit_flashforward_and_flashback_time_jumps_allowed": true,
+    "short_video_adjacent_source_gap_seconds_max": null,
+    "short_video_compiled_story_clip_count_max": 8,
+    "short_video_single_episode_compiled_story_clip_count_max": 8,
+    "short_video_cross_episode_compiled_story_clip_count_max": 8,
+    "hard_cut_between_complete_information_beats_allowed": true,
+    "automatic_intersegment_black_screen_forbidden": true,
+    "single_contiguous_raw_source_clip_seconds_max": 15,
+    "semantic_dehydration_required": true,
+    "low_information_gaze_walk_greeting_hold_seconds_max": 0.5,
+    "reaction_or_tension_evidence_may_override_low_information_trim": true,
+    "segment_boundary_validation_required": [
+      "dialogue_complete",
+      "action_complete",
+      "start_on_sentence_or_action_boundary",
+      "end_on_sentence_or_action_boundary"
+    ],
+    "segment_boundary_booleans_must_be_reverified_against_exact_subtitle_evidence": true,
+    "dangling_article_preposition_conjunction_or_single_letter_fragment_is_blocking": true,
+    "source_authored_interruption_requires_explicit_evidence": true,
+    "first_frame_high_energy_required": true,
+    "opening_visual_verification_required_for_every_short": true,
+    "opening_visual_verification_object": "opening_visual_verification",
+    "opening_visual_verification_minimum_confidence": 0.85,
+    "opening_visual_verification_minimum_frames": 3,
+    "opening_visual_verification_must_bind_exact_hook_episode_and_source_file": true,
+    "opening_visual_verification_required_frame_roles": [
+      "first_frame",
+      "trigger_or_conflict",
+      "reaction_or_consequence"
+    ],
+    "opening_visual_verification_accepted_sources": [
+      "local_multiframe_verification",
+      "local_multiframe_review"
+    ],
+    "first_frame_timestamp_must_match_hook_start_within_seconds": 0.15,
+    "planner_boolean_or_score_self_attestation_is_not_visual_evidence": true,
+    "first_frame_must_show_active_conflict_not_merely_a_talking_face": true,
+    "first_frame_must_be_visually_legible": true,
+    "motion_blurred_first_frame_is_blocking": true,
+    "calm_seated_dialogue_static_reaction_paperwork_walking_or_neutral_closeup_is_not_a_strong_hook": true,
+    "allowed_first_frame_conflict_types": [
+      "physical_confrontation",
+      "public_humiliation",
+      "visible_threat",
+      "evidence_reveal",
+      "rescue_or_interruption",
+      "status_reversal",
+      "acute_emotional_collapse",
+      "antagonist_attack",
+      "high_stakes_reaction_with_visible_trigger"
+    ],
+    "high_energy_visible_by_seconds_max": 0.5,
+    "pre_hook_setup_seconds_max": 0,
+    "first_timeline_clip_must_be_hook_segment": true,
+    "opening_black_screen_logo_fade_or_establishing_shot_forbidden": true,
+    "visible_conflict_required_from_video_start": true,
+    "main_conflict_must_be_clear_by_seconds": 5,
+    "hook_may_not_extend_past_5_seconds": true,
+    "hook_must_not_end_mid_dialogue": true,
+    "hook_must_not_end_mid_action": true,
+    "context_bridge_required": true,
+    "first_20_seconds_must_establish_main_conflict": true,
+    "hook_promise_must_be_advanced_or_paid_off_in_body": true,
+    "explained_flashforward_flashback_and_cross_episode_switches_are_allowed": true,
+    "unexplained_character_location_or_time_switch_is_blocking": true,
+    "flash_forward_requires_explicit_return_structure": true,
+    "mechanical_scrambling_for_dedupe_forbidden": true,
+    "semantic_safe_timecode_sliding_is_optional_not_mandatory": true,
+    "timecode_sliding_requires_complete_dialogue_and_action": true,
+    "screen_hook_claim_contract": {
+      "required_fields": [
+        "claim_supported",
+        "evidence_segment_ids"
+      ],
+      "must_describe_the_visible_0_to_3_second_opening": true,
+      "must_include_the_flashforward_preview_segment": true,
+      "must_be_paid_off_in_the_final_video": true,
+      "unshown_character_arrival_action_or_outcome_forbidden": true
+    },
+    "default_short_segment_count_range": [
+      3,
+      8
+    ],
+    "default_short_output_duration_range_seconds": [
+      50,
+      60
+    ],
+    "segment_count_by_video_id": {
+      "01_part1_hook": [
+        3,
+        8
+      ],
+      "02_part2_relationship_emotion": [
+        3,
+        8
+      ],
+      "03_part3_truth_clue": [
+        3,
+        8
+      ],
+      "04_long_conversion_preview": [
+        1,
+        4
+      ],
+      "05_narrated_highlight": [
+        1,
+        3
+      ]
+    },
+    "output_duration_range_by_video_id": {
+      "01_part1_hook": [
+        50,
+        60
+      ],
+      "02_part2_relationship_emotion": [
+        50,
+        60
+      ],
+      "03_part3_truth_clue": [
+        50,
+        60
+      ],
+      "04_long_conversion_preview": [
+        210,
+        270
+      ],
+      "05_narrated_highlight": [
+        90,
+        120
+      ]
+    },
+    "duration_is_final_export_duration_including_only_declared_story_timeline_and_ending": true,
+    "forced_transition_padding_must_not_be_used_to_reach_duration": true,
+    "same_rules_apply_to_base_and_account_variants": true
+  },
+  "dynamic_short_originality": {
+    "selection_scope": "entire_drama",
+    "source_usage_ledger_required": true,
+    "source_usage_ledger_path": "qa_reports/{drama_folder_name}/source_usage_ledger.jsonl",
+    "every_planned_exported_or_published_video_must_record_source_intervals": true,
+    "seed_short_rules": {
+      "applies_to_first_four_dynamic_shorts": true,
+      "different_story_family_required": true,
+      "different_primary_event_required": true,
+      "different_source_episode_preferred": true,
+      "same_episode_allowed_only_for_non_overlapping_independent_scenes": true
+    },
+    "same_account_thresholds": {
+      "hook_raw_timecode_overlap_max": 0,
+      "first_5_seconds_raw_overlap_max": 0,
+      "total_raw_source_overlap_ratio_max": 0.15,
+      "subtitle_sentence_overlap_ratio_max": 0.2,
+      "same_story_family_minimum_video_gap": 4,
+      "body_source_overlap_seconds_max": 8
+    },
+    "cross_account_thresholds": {
+      "identical_base_timeline_forbidden": true,
+      "hook_raw_timecode_overlap_preferred_max": 0,
+      "total_raw_source_overlap_ratio_preferred_max": 0.35,
+      "controlled_reuse_must_be_declared": true
+    },
+    "novelty_priority": [
+      "unused_episode",
+      "unused_story_family",
+      "unused_primary_event",
+      "unused_complete_stage_of_shared_major_event",
+      "declared_controlled_reuse"
+    ],
+    "visual_packaging_alone_never_counts_as_new_story_content": true
+  },
+  "eight_account_content_allocation": {
+    "tier_a": "fully independent coherent story paths",
+    "tier_b": "shared major event with different complete high-energy entry beats and coherent bridges",
+    "tier_c": "declared controlled reuse when source evidence cannot support eight fully independent paths",
+    "tier_c_must_be_reported": true,
+    "exact_duplicate_full_video_forbidden": true,
+    "exact_duplicate_full_opening_preferred_to_avoid": true,
+    "controlled_opening_reuse_allowed_only_when_declared_and_continuity_preserving": true,
+    "lack_of_eight_fully_exclusive_hooks_is_not_by_itself_a_blocker": true
+  },
+  "codex_planner_stability": {
+    "active": true,
+    "supported_planner_classes": [
+      "codex_5_5",
+      "codex_5_6",
+      "approved_third_party_api"
+    ],
+    "same_canonical_editorial_plan_schema_for_all_models": true,
+    "same_quality_gates_for_all_models": true,
+    "model_identity_must_not_lower_quality_thresholds": true,
+    "provider_adapter_may_repair_format_but_must_not_invent_story_evidence": true,
+    "failed_scope_must_be_repaired_without_regenerating_passed_account_video_pairs": true,
+    "planner_provenance_required": [
+      "provider",
+      "model",
+      "generation_mode",
+      "prompt_contract_version",
+      "plan_schema_version",
+      "repair_attempts"
+    ]
+  },
+  "final_edit_evidence": {
+    "active": true,
+    "generated_from": "locked edit job after account variants and segment normalization",
+    "artifact_name": "final_edit_evidence.json",
+    "required_per_account_video": true,
+    "evidence_item_fields": [
+      "evidence_id",
+      "episode_id",
+      "source_file",
+      "local_start_seconds",
+      "local_end_seconds",
+      "subtitles",
+      "verified_characters",
+      "verified_objects",
+      "verified_actions",
+      "verified_reactions",
+      "visual_evidence_source"
+    ],
+    "subtitle_direct_evidence_preferred": true,
+    "visual_only_claims_require_keyframe_or_equivalent_visual_verification": true,
+    "relationship_or_identity_inference_without_evidence_forbidden": true
+  },
+  "visual_hook_verification": {
+    "active": true,
+    "rules_path": "configs/visual_hook_verification_rules.json",
+    "literal_physical_action_hooks_require_multiframe_verification": true,
+    "subtitle_only_literal_action_is_blocking": true,
+    "minimum_confidence": 0.85,
+    "minimum_supporting_frames": 3,
+    "minimum_detected_action_phases": 2,
+    "first_high_energy_frame_by_seconds": 0.5,
+    "peak_action_by_seconds": 1.5,
+    "reaction_by_seconds": 2.2,
+    "action_complete_required": true,
+    "metaphorical_face_slap_must_not_pass_as_literal_slap": true,
+    "accepted_visual_evidence_sources": [
+      "local_multiframe_verification",
+      "local_multiframe_review"
+    ],
+    "artifact_name": "visual_hook_evidence.json"
+  },
+  "audio_sfx_reverse_recall_for_physical_hooks": {
+    "active": true,
+    "purpose": "Use sharp audio impact peaks as recall signals for no-subtitle physical-action Hook candidates, then require local multiframe visual certification before any literal action claim can enter formal selection.",
+    "audio_peak_is_candidate_recall_only": true,
+    "audio_peak_alone_must_not_certify_literal_action": true,
+    "subtitle_absence_must_not_hide_physical_action_candidates": true,
+    "target_sfx_event_types": [
+      "slap_or_hit",
+      "document_or_object_slam",
+      "coffee_or_liquid_splash",
+      "fall_or_body_impact",
+      "door_slam",
+      "glass_break",
+      "phone_or_object_drop",
+      "push_collision",
+      "throw_or_smash"
+    ],
+    "audio_features_to_scan": [
+      "short_time_energy_spike",
+      "steep_waveform_attack",
+      "high_peak_to_local_median_ratio",
+      "broadband_transient",
+      "fast_decay_after_peak"
+    ],
+    "candidate_window_seconds": {
+      "before_peak": 1.5,
+      "after_peak": 2.5,
+      "extended_context_before_peak": 2.0,
+      "extended_context_after_peak": 3.0
+    },
+    "visual_certification_required_after_audio_recall": true,
+    "required_visual_phases": [
+      "pre_impact_setup_or_motion",
+      "contact_peak_or_visible_effect",
+      "reaction_or_result"
+    ],
+    "required_artifact_fields": [
+      "episode_id",
+      "source_file",
+      "audio_peak_time_seconds",
+      "candidate_start_seconds",
+      "candidate_end_seconds",
+      "audio_features",
+      "suspected_sfx_event_type",
+      "nearby_subtitle_context",
+      "evidence_frames",
+      "detected_visual_phases",
+      "visual_action_type",
+      "confidence",
+      "hook_eligible"
+    ],
+    "false_positive_controls": [
+      "music_drum_or_score_hit_must_not_certify_action_without_visual_contact_or_result",
+      "transition_sfx_must_not_certify_action_without_character_or_object_evidence",
+      "door_or_object_sfx_must_not_be_labeled_slap_without_slap_specific_visual_phases",
+      "audio_peak_candidates_without_visual_certification_remain_non_hook_recall_evidence"
+    ],
+    "formal_selection_usage": {
+      "local_model_may_use_certified_audio_recalled_visual_actions_as_hook_candidates": true,
+      "local_model_must_use_nearby_subtitles_or_visual_context_to_explain_story_conflict": true,
+      "physical_action_hook_requires_visual_hook_verification_passed": true,
+      "audio_peak_candidate_without_visual_pass_is_blocking_for_literal_physical_hook": true
+    },
+    "artifact_name": "audio_sfx_reverse_recall_evidence.json"
+  },
+  "account_angle_segments": {
+    "required_for_new_formal_plans": true,
+    "source": "configs/eight_account_experiment_rules.json::account_angles",
+    "each_account_video_must_have_evidence": true,
+    "evidence_fields": [
+      "account_angle_evidence",
+      "subtitle_or_visual_evidence",
+      "why_this_segment_matches_account_angle"
+    ],
+    "controlled_reuse_requires_declaration": true,
+    "controlled_reuse_fields": [
+      "enabled",
+      "reason",
+      "base_account_or_video",
+      "differences"
+    ],
+    "max_undeclared_overlap_ratio_of_shorter": 0.55,
+    "segment_overlap_at_or_above_threshold_requires_controlled_reuse_declaration": true,
+    "exclusive_opening_hook_required": false,
+    "opening_retention_unit_required": true,
+    "exclusive_opening_hooks_are_preferred": true,
+    "opening_hook_overlap_is_always_blocking": false,
+    "declared_controlled_opening_reuse_may_pass_when_story_continuity_and_account_differentiation_are_proven": true,
+    "exact_duplicate_full_segment_signature_is_always_blocking": true,
+    "controlled_reuse_does_not_allow_silent_duplicate_opening_hook": true,
+    "controlled_reuse_does_not_require_scrambled_body_order": true,
+    "controlled_reuse_requires_declaration_fields": [
+      "controlled_reuse.enabled",
+      "controlled_reuse.reason",
+      "controlled_reuse.base_account_or_video",
+      "controlled_reuse.differences"
+    ],
+    "cross_account_body_timecode_overlap_is_diagnostic_unless_exact_duplicate": true,
+    "same_account_body_timecode_overlap_over_8_seconds_is_blocking": true,
+    "undeclared_opening_reuse_is_blocking": true,
+    "exact_duplicate_full_segment_signature_is_blocking": true
+  },
+  "drift_audit": {
+    "active_code_and_rule_files_must_not_recommend_old_rules": true,
+    "ignore_legacy_artifacts_by_default": true,
+    "forbidden_active_rule_ids": [
+      "fixed_generic_pinned_comment_redirect",
+      "description_word_cap",
+      "legacy_hashtag_count",
+      "legacy_direct_full_episode_link_block",
+      "generic_fallback_copy",
+      "subtitle_only_candidate_fabrication",
+      "part_01_02_03_old_duration",
+      "pre_hook_setup",
+      "disabled_account_broll",
+      "removed_dynamic_neon_effect",
+      "exclusive_hook_shortage_blocks_requested_scope",
+      "mandatory_body_scrambling_or_timecode_sliding"
+    ]
+  },
+  "production_gate": {
+    "new_formal_delivery_should_run": [
+      "scripts/audit_rule_drift.py",
+      "scripts/validate_local_candidates.py",
+      "scripts/validate_publish_copy_structure.py",
+      "scripts/validate_account_angle_segments.py --strict",
+      "scripts/formal_stability_gate.py --strict-account-angle",
+      "scripts/test_publish_copy_style_regression.py",
+      "scripts/test_formal_contract_regression.py",
+      "scripts/test_local_model_pipeline_regression.py",
+      "scripts/test_visual_hook_verifier_regression.py",
+      "scripts/test_account_effect_broll_regression.py",
+      "scripts/test_local_final_copy_reconcile_regression.py"
+    ],
+    "formal_entrypoints_must_invoke_required_gates_automatically": true,
+    "formal_stability_gate_requires_plan_accounts_and_video_ids": true,
+    "empty_or_unscoped_stability_pass_forbidden": true,
+    "passed_registry_must_mean_current_contract_passed_for_new_deliveries": true,
+    "pre_export_render_job_gate": {
+      "required_before_jianying_draft_or_export": true,
+      "production_function": "scripts/deliver_accounts.py::validate_pre_export_account_batch",
+      "must_validate_exact_compiled_render_jobs": true,
+      "required_report_fields": [
+        "status",
+        "gate",
+        "drama_folder_name",
+        "account_ids",
+        "selected_video_ids",
+        "issues",
+        "advisory",
+        "editorial_continuity",
+        "render_job_paths"
+      ],
+      "editorial_continuity_required_fields": [
+        "status",
+        "validated_account_video_count",
+        "issues"
+      ],
+      "validated_pair_count_must_equal_requested_scope": true,
+      "undefined_state_or_unhandled_exception_is_blocking": true,
+      "continuity_issue_is_blocking": true,
+      "must_write_qa_report_before_jianying": true,
+      "production_time_monkey_patch_or_bypass_forbidden": true,
+      "formal_runtime_bug_repair_requires": [
+        "incident_recorded",
+        "non_production_code_repair",
+        "regression_test_added",
+        "python_compile_passed",
+        "quality_flow_guard_passed",
+        "scoped_formal_stability_passed",
+        "same_scope_pre_export_gate_passed_before_retry"
+      ]
+    }
+  },
+  "forbidden_emergency_paths": {
+    "ffmpeg_concat_or_burnin_output_repair_forbidden": true,
+    "formal_outputs_must_come_from_jianying_export": true,
+    "synthetic_hook_or_plan_repair_forbidden": true,
+    "rule": "If a formal output is visually defective, clipped, missing tracks/effects, or fails export QA, do not patch the MP4 with external stitching or burn-in. Regenerate/repair the local-model/Codex plan for the requested scope if needed, then rerun deliver_accounts.py through plan-only, Jianying execute/export, publish-copy validation, final QA, originality QA, and draft cleanup."
+  },
+  "video_edit_selection": {
+    "strategy": "evidence_grounded_four_reel_cliffhanger_gradient_with_account_variants",
+    "priority": "High-energy openings are required, but complete dialogue/action, hook-to-body continuity, story comprehension, and payoff outrank mechanical exclusivity or scrambling.",
+    "exclusive_opening_hook": {
+      "required": false,
+      "preferred": true,
+      "field": "00_3to10s_exclusive_hook_timecode",
+      "duration_seconds_min": 3,
+      "duration_seconds_max": 10,
+      "no_raw_timecode_overlap_across_requested_accounts": true,
+      "no_same_scene_or_shock_trigger_relabeling": true,
+      "copy_screen_text_filter_or_emoji_only_differentiation_is_blocking": true,
+      "insufficient_evidence_behavior": "Use tier B or declared tier C controlled reuse while preserving a complete opening retention unit; do not block solely because eight fully exclusive hooks are unavailable."
+    },
+    "immediate_opening": {
+      "first_frame_high_energy_required": true,
+      "high_energy_visible_by_seconds_max": 0.5,
+      "pre_hook_setup_seconds_max": 0,
+      "first_timeline_clip_must_be_declared_hook": true,
+      "forbidden_before_high_energy_event": [
+        "black_screen",
+        "logo_only_frame",
+        "fade",
+        "neutral_establishing_shot",
+        "narration_only_setup",
+        "slow_context_setup"
+      ],
+      "main_conflict_must_be_clear_by_seconds": 5,
+      "context_bridge_still_required_after_high_energy_opening": true
+    },
+    "video_body_scrambling": {
+      "required": false,
+      "allowed_only_when_it_improves_or_preserves_story_comprehension": true,
+      "field": "video_body_scrambled_segments",
+      "shared_climax_pool_allowed_after_hook": true,
+      "identical_body_segment_order_forbidden": false,
+      "identical_full_video_blueprint_forbidden": true,
+      "optional_semantic_safe_sliding_window_ms": [
+        3000,
+        5000
+      ],
+      "must_preserve_complete_action_and_dialogue": true,
+      "mechanical_sliding_or_reordering_for_dedupe_forbidden": true,
+      "accepted_structures": [
+        "flash_forward_inversion",
+        "insertion_juxtaposition",
+        "parallel_insertion",
+        "chronological_rebuild"
+      ]
+    },
+    "deleted_old_logic": [
+      "strongest subtitle-evidenced candidates must fill every uncertain account",
+      "quality_first_reuse_allowed turns exact duplicate account segments into advisory",
+      "medium_long_quality_priority allows high overlap to pass without structural scrambling"
+    ]
+  },
+  "incident_learning": {
+    "active": true,
+    "ledger_path": "D:/fb_shorts_automation_8Accounts/qa_reports/production_incidents.jsonl",
+    "repair_recipe_config": "D:/fb_shorts_automation_8Accounts/configs/production_repair_recipes.json",
+    "every_blocking_or_retried_failure_must_record_incident": true,
+    "stable_error_code_required": true,
+    "known_errors_may_auto_repair_with_bounded_retries": true,
+    "unknown_errors_must_generate_a_non_production_repair_proposal": true,
+    "production_time_self_modifying_code_or_monkey_patch_forbidden": true,
+    "successful_new_repairs_must_add_or_update_regression_tests": true,
+    "post_production_summary_required": true
+  },
+  "render_export_contract": {
+    "formal_delivery_must_use_jianying_export": true,
+    "ffmpeg_emergency_concat_allowed_for_formal_delivery": false,
+    "finalize_existing_allowed_for_formal_delivery": false,
+    "qa_must_not_pass_without_current_jianying_export_provenance": true,
+    "stale_target_output_must_be_quarantined_before_export": true
+  },
+  "copy_only_repair_contract": {
+    "active": true,
+    "formal_entrypoint": "scripts/deliver_accounts.py --copy-only-repair",
+    "allowed_only_when_current_jianying_export_video_qa_passed": true,
+    "allowed_blockers": [
+      "publish_copy_structure_failed"
+    ],
+    "must_verify_current_final_delivery_qa_report": true,
+    "video_recut_forbidden": true,
+    "video_reexport_forbidden": true,
+    "must_rerun_publish_copy_and_final_qa": true,
+    "must_cleanup_remaining_drafts": true,
+    "registry_completion_allowed_only_after_all_requested_accounts_pass": true
+  },
+  "jianying_hook_layout": {
+    "active": true,
+    "coordinate_basis": {
+      "vertical_canvas_units": 1920,
+      "user_calibrated_shift_y_units": -2402
+    },
+    "screen_hook_duration_seconds": 3,
+    "screen_hook_is_visual_overlay_only": true,
+    "screen_hook_end_must_not_force_story_cut": true,
+    "line_1_yellow_transform_y": -0.6710416667,
+    "line_2_white_transform_y": -0.78125,
+    "line_2_white_jianying_ui_y": -1500,
+    "fire_transform_y": -0.6710416667,
+    "stale_plan_coordinates_must_be_overridden": true,
+    "arrow_groups": {
+      "required_count": 1,
+      "required_group_ids": [
+        "pre_ending"
+      ],
+      "group_id_is_stable_legacy_name": true,
+      "start_rule": "screen_hook_end_seconds",
+      "start_seconds": 3,
+      "end_rule": "final_story_end_seconds_before_black_cta",
+      "continuous_until_video_end": false,
+      "text": "Full episode",
+      "sticker_resource_id": "7317924709851516223",
+      "both_text_and_sticker_required_per_group": true
+    }
+  },
+  "jianying_drama_title": {
+    "active": true,
+    "track_name": "DramaTitle",
+    "source_priority": [
+      "drama.title",
+      "drama.drama_name",
+      "drama.drama_folder_name"
+    ],
+    "folder_name_cleanup": {
+      "strip_path_and_extension": true,
+      "strip_leading_numeric_sequence_prefix": true,
+      "supported_prefix_examples": [
+        "4.",
+        "003 -",
+        "[12]",
+        "No. 8:"
+      ],
+      "collapse_whitespace": true,
+      "fallback": "Untitled Drama"
+    },
+    "timing": {
+      "start_seconds": 0,
+      "end_rule": "final_timeline_end_seconds",
+      "full_timeline_coverage_required": true
+    },
+    "calibrated_style": {
+      "transform_x": 0,
+      "transform_y": 0.9,
+      "font_size": 6,
+      "minimum_font_size_for_extreme_titles": 4.2,
+      "text_color": "#FE5252",
+      "alignment": "center",
+      "text_alpha": 1,
+      "stroke_color": "#000000",
+      "jianying_border_width_input": 40,
+      "background_color": "#000000",
+      "background_alpha": 0.05,
+      "line_max_width": 0.76,
+      "letter_spacing": 0,
+      "line_spacing": 0.02
+    },
+    "overflow_policy": {
+      "auto_wrap_required": true,
+      "display_width_is_cjk_aware": true,
+      "base_max_display_units_per_line": 24,
+      "maximum_lines": 3,
+      "unbreakable_long_tokens_must_be_split": true,
+      "extreme_titles_may_reduce_font_size": true,
+      "horizontal_screen_overflow_is_blocking": true
+    },
+    "all_other_jianying_elements_unchanged": true
+  },
+  "jianying_visual_dedupe": {
+    "active": true,
+    "shared_effect_bundle": {
+      "required_for_every_account": true,
+      "effect_resource_ids": [
+        "7156203771352060424",
+        "6925292438391099912",
+        "6719661667447214605"
+      ],
+      "removed_resource_ids": [
+        "6755761739242934798"
+      ]
+    },
+    "account_border_effect_source": "configs/account_dedupe_subtitle_filter_rules.json::account_groups[].border_effect",
+    "account_border_effect_mapping": {
+      "account_01": {
+        "name": "魔法边框 II",
+        "resource_id": "7021795690149843463",
+        "effect_id": "1408090"
+      },
+      "account_02": {
+        "name": "秋日暖黄",
+        "resource_id": "7005090271696261640",
+        "effect_id": "1352364"
+      },
+      "account_03": {
+        "name": "粉黄渐变",
+        "resource_id": "7008413208721494559",
+        "effect_id": "1365502"
+      },
+      "account_04": {
+        "name": "怀旧边框 II",
+        "resource_id": "7039331384183230989",
+        "effect_id": "1475190"
+      },
+      "account_05": {
+        "name": "魔法边框",
+        "resource_id": "7020407234798555655",
+        "effect_id": "1401520"
+      },
+      "account_06": {
+        "name": "白色边框",
+        "resource_id": "6974602583411266079",
+        "effect_id": "1164159"
+      },
+      "account_07": {
+        "name": "美漫",
+        "resource_id": "6981339244547543560",
+        "effect_id": "1181360"
+      },
+      "account_08": {
+        "name": "黄蓝星芒",
+        "resource_id": "7000312634574639653",
+        "effect_id": "1232996"
+      }
+    },
+    "exactly_one_account_border_effect_required": true,
+    "all_effect_tracks_must_cover_full_timeline": true,
+    "b_roll_overlay": {
+      "enabled": true,
+      "mapping_source": "configs/eight_account_experiment_rules.json::b_roll_mapping",
+      "one_stable_video_per_account": true,
+      "track_name": "DedupeOverlay",
+      "full_timeline_coverage_required": true,
+      "loop_short_source_until_timeline_end": true,
+      "audio_volume": 0.0,
+      "opacity_source": "scripts/formal_jianying_dedupe.py::BASE_OVERLAY_OPACITY",
+      "uniform_opacity": 0.015,
+      "opacity_percent": 1.5,
+      "all_accounts_must_use_same_opacity": true
+    },
+    "visual_packaging_must_not_replace_story_differentiation": true
+  },
+  "local_model_prompt_contract": {
+    "active": true,
+    "version": "2026-07-19-verified-opening-unique-cta-v4",
+    "principle": "Send the rules and reference template ONCE. Do not repeat the same instruction block per account/video pair.",
+    "template_strategy": {
+      "viral_copy_reference_template": "Exactly one copy of the viral copy template is embedded in the prompt.",
+      "account_video_scenarios": "Compact per-pair objects containing only account_id, video_id, and clip_scenario.",
+      "forbidden": [
+        "repeating the full viral copy template 24 times (once per account/video pair)",
+        "embedding rendered_prompt_template fields in per-pair objects"
+      ]
+    },
+    "timecode_contract": {
+      "active": true,
+      "srt_timeline_is_global": true,
+      "global_timeline_spans_all_episodes_cumulatively": true,
+      "episode_local_timecode_rule": "Each episode's local_start_seconds begins at 0 within that episode.",
+      "local_model_should_use_local_timecodes": true,
+      "codex_must_normalize_timecodes_before_final_plan": true,
+      "normalization_formula": "local = global - episode.global_start_seconds",
+      "subtitle_segments_in_combined_story_json_have_null_start_seconds": true,
+      "srt_contains_accurate_global_timestamps": true
+    },
+    "complete_subtitles_only_in_story_index_phase": true,
+    "allocation_prompts_use_cached_story_index_and_selective_evidence_only": true,
+    "allocation_grouping": "one_video_id_all_requested_accounts",
+    "candidate_publish_copy_forbidden": true,
+    "final_copy_uses_locked_final_edit_evidence_only": true
+  },
+  "local_model_selection_pipeline_contract": {
+    "active": true,
+    "version": "2026-07-19-verified-opening-unique-cta-v4",
+    "formal_entrypoint": "scripts/local_model_pipeline.py",
+    "principle": "The complete mechanical subtitle timeline is the local-model selection input per immutable source fingerprint. Allocation and final-copy artifacts stay under ai_assists/local_model.",
+    "raw_subtitle_retention": "Raw subtitles remain local and authoritative for deterministic verification; they are not deleted and are not reinjected into downstream model prompts.",
+    "phases": [
+      "deterministic_subtitle_evidence",
+      "one_time_story_scene_index",
+      "per_video_id_all_account_allocation",
+      "codex_editorial_compilation",
+      "locked_final_edit_evidence",
+      "evidence_only_final_copy"
+    ],
+    "project_specific_selection_contract_must_remain_unchanged": true,
+    "candidate_stage_publish_copy_disabled": true,
+    "all_requested_video_full_plan_single_response_forbidden": true,
+    "allocation_grouping": "one video_id across all requested accounts",
+    "final_copy_input": "locked final_edit_evidence only",
+    "required_artifacts": [
+      "drama_source_manifest.json",
+      "subtitle_evidence.jsonl",
+      "story_scene_index.json",
+      "story_scene_index_validation.json",
+      "allocation_manifest.json"
+    ],
+    "regression_test": "scripts/test_local_model_pipeline_regression.py"
+  },
+  "formal_editorial_plan_certification": {
+    "active": true,
+    "canonical_topology": "one top-level base video per requested video_id; account_01 uses the base and account_02-account_08 use approved_account_variants",
+    "top_level_account_video_matrix_forbidden": true,
+    "model_self_declared_ready_status_has_no_authority": true,
+    "formal_delivery_eligible_must_be_signed_by_deterministic_local_gates": true,
+    "required_certification_field": "gate_certification",
+    "certification_version": "2026-07-18-cliffhanger-gradient-certification-v2",
+    "certification_invalidated_when_any_input_fingerprint_changes": true,
+    "fingerprinted_inputs": [
+      "formal_production_contract.json",
+      "story_publish_candidates.json",
+      "subtitle_evidence.jsonl",
+      "allocation_manifest.json"
+    ],
+    "delivery_entrypoint_must_reject_missing_stale_or_scope_mismatched_certification": true,
+    "certification_entrypoint": "scripts/certify_formal_plan.py",
+    "schema_module": "scripts/formal_plan_schema.py",
+    "regression_test": "scripts/test_formal_plan_schema_regression.py"
+  },
+  "staged_index_integrity": {
+    "active": true,
+    "local_selection_episode_and_source_must_match_subtitle_evidence": true,
+    "local_selection_timecodes_must_be_inside_episode_bounds": true,
+    "local_selection_must_overlap_exact_subtitle_evidence": true,
+    "saved_validation_status_alone_is_not_trusted": true,
+    "index_is_revalidated_on_every_downstream_use": true,
+    "allocation_and_candidate_artifacts_must_bind_selection_input_sha256": true,
+    "deterministic_subtitle_evidence_fallback_allowed_when_model_index_is_missing_or_invalid": true,
+    "fallback_must_not_certify_physical_actions": true,
+    "fallback_entrypoint": "scripts/local_model_pipeline.py"
+  },
+  "local_model_routing_contract": {
+    "active": true,
+    "selection_env_var": "",
+    "allowed_modes": [
+      "local_model"
+    ],
+    "default_mode": "local_model",
+    "external_provider_protocol": "forbidden_in_formal_production",
+    "same_schema_evidence_requirements_certification_and_gates_for_every_provider": true,
+    "provider_change_must_not_reduce_quality_thresholds": true,
+    "provider_adapter_may_repair_format_but_must_not_invent_story_evidence_or_timecodes": true,
+    "legacy_external_model_named_paths_and_fields_forbidden_in_new_formal_production": true
+  }
+}

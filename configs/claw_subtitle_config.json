@@ -1,0 +1,24 @@
+{
+  "engine": "faster_whisper",
+  "model_size": "base",
+  "device": "cpu",
+  "compute_type": "int8",
+  "language": "en",
+  "purpose": "claw_subtitle_preparation",
+  "word_timestamps": true,
+  "condition_on_previous_text": false,
+  "vad_filter": true,
+  "subtitle_segmentation": {
+    "enabled": true,
+    "soft_word_gap_seconds": 0.55,
+    "hard_sentence_gap_seconds": 0.8,
+    "transition_gap_seconds": 1.2,
+    "max_segment_duration_seconds": 2.6,
+    "max_words_per_segment": 10,
+    "min_segment_duration_seconds": 0.35
+  }
+}
+
+
+
+

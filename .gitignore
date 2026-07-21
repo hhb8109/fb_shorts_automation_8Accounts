@@ -1,0 +1,48 @@
+# Local editor / Codex state
+.codex/
+.agents/
+
+# Generated production artifacts
+ai_assists/
+claw_packets/
+codex_plans/
+dedupe_assets/
+logs/
+maintenance/
+qa_reports/
+render_jobs/
+reset_reports/
+rollback_snapshots/
+temp/
+workdir/
+
+# Temporary root files
+temp_*
+tmp_*
+*.tmp
+*.bak
+*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Media and large binary artifacts
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Local environment files
+.env
+.env.*
+*.key
+*.pem

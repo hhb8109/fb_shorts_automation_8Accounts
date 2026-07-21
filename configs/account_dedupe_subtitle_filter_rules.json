@@ -1,0 +1,343 @@
+{
+  "ruleset_name": "account_dedupe_subtitle_filter_rules",
+  "version": "2026-07-15-immediate-hook-account-border-broll-restored",
+  "status": "active",
+  "source": {
+    "sampling_draft": "EIGHT_ACCOUNT_ASSET_SAMPLING",
+    "test_report": "D:/fb_shorts_automation_8Accounts/qa_reports/dedupe50_temp_param_draft_test_summary.json",
+    "extracted_assets_report": "D:/fb_shorts_automation_8Accounts/qa_reports/dedupe50_extracted_jianying_assets.json",
+    "repair_note": "Rewritten as valid UTF-8 JSON after mojibake string corruption made the previous file unparsable."
+  },
+  "scope": {
+    "max_accounts": 8,
+    "applies_to_track": "Subtitles",
+    "applies_to_final_delivery": true,
+    "do_not_modify_existing_template_tracks": true,
+    "video_horizontal_flip": false,
+    "video_horizontal_flip_reason": "8-account experiment keeps horizontal flip disabled for viewer-quality and text-safety reasons.",
+    "account_border_effect_required": true,
+    "removed_legacy_video_effect_resource_ids": [
+      "6755761739242934798"
+    ]
+  },
+  "base_subtitle_style": {
+    "font_size": 10,
+    "letter_spacing": 2,
+    "line_spacing": 4,
+    "border_width": 30,
+    "background_enabled": false,
+    "transform_y": -0.3385416666666667,
+    "ui_y_equivalent": -650,
+    "horizontal_alignment": "center",
+    "max_line_width": 0.82,
+    "manual_wrap_enabled": true,
+    "max_line_characters": 24
+  },
+  "account_groups": [
+    {
+      "accounts": [
+        1
+      ],
+      "subtitle_font": {
+        "name": "DEFAULT_SYSTEM",
+        "path": "D:/剪映5.9Windows/JianyingPro/5.9.0.11632/Resources/Font/SystemFont/zh-hans.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_01",
+        "author": "jianying",
+        "resource_id": "7272741033979546943",
+        "effect_id": "7272741033979546943",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7272741033979546943/dabaa689ffdb7330788c7cb145c2e802",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_01",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7612279295481761050",
+        "effect_id": "7612279295481761050",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7612279295481761050/94e49018d858da4eeed71af2dd392845",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "魔法边框 II",
+        "resource_id": "7021795690149843463",
+        "effect_id": "1408090",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1408090/6f23fdea097c9e547d934e0c134cd0c9",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        2
+      ],
+      "subtitle_font": {
+        "name": "Arial Italic",
+        "path": "C:/Windows/Fonts/ariali.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_02",
+        "author": "jianying",
+        "resource_id": "7127676414962224421",
+        "effect_id": "7127676414962224421",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7127676414962224421/75d60ad982a49a34088c6da701e2c150",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_02",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7575414079188208920",
+        "effect_id": "7575414079188208920",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7575414079188208920/8ff72b8f9c5a2ac66ed14507c48a7b7c",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "秋日暖黄",
+        "resource_id": "7005090271696261640",
+        "effect_id": "1352364",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1352364/962a7be1764e7dcdb8ab54198a6bde14",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        3
+      ],
+      "subtitle_font": {
+        "name": "Arial Bold Italic",
+        "path": "C:/Windows/Fonts/arialbi.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_03",
+        "author": "jianying",
+        "resource_id": "7127681015732096270",
+        "effect_id": "7127681015732096270",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7127681015732096270/04e54c28cc6f3c4c886dd9ca1e674ec9",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_03",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7536947281329753394",
+        "effect_id": "7536947281329753394",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7536947281329753394/ea71bfffb032455c7413c30ff2786db2",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "粉黄渐变",
+        "resource_id": "7008413208721494559",
+        "effect_id": "1365502",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1365502/36f666ce547c61a8bbe9fc634cb79b69",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        4
+      ],
+      "subtitle_font": {
+        "name": "Calibri Italic",
+        "path": "C:/Windows/Fonts/calibrii.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_04",
+        "author": "jianying",
+        "resource_id": "7212892034623950141",
+        "effect_id": "7212892034623950141",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7212892034623950141/7ab9c356894dbcb3b4a9235fb3435d9b",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_04",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7095636318851484958",
+        "effect_id": "7095636318851484958",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7095636318851484958/780817a05aaaa64be07b07a15a1479fc",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "怀旧边框 II",
+        "resource_id": "7039331384183230989",
+        "effect_id": "1475190",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1475190/97076a8938d8f45a233d97fd240951c3",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        5
+      ],
+      "subtitle_font": {
+        "name": "Cambria Italic",
+        "path": "C:/Windows/Fonts/cambriai.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_05",
+        "author": "jianying",
+        "resource_id": "7127678663583157517",
+        "effect_id": "7127678663583157517",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7127678663583157517/4ffac144164f9df091b1942ae973e29f",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_05",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7579512017929948440",
+        "effect_id": "7579512017929948440",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7579512017929948440/666e18fc7a07d2ecaa0b5e23ccde2354",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "魔法边框",
+        "resource_id": "7020407234798555655",
+        "effect_id": "1401520",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1401520/f995faa8d65405b92637e54d90d4d9a9",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        6
+      ],
+      "subtitle_font": {
+        "name": "Candara Italic",
+        "path": "C:/Windows/Fonts/Candarai.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_06",
+        "author": "jianying",
+        "resource_id": "6927160144421784832",
+        "effect_id": "6927160144421784832",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/6927160144421784832/d0bd03a2b6daf1983f0de6e5e25c76ae",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_06",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7611947068638170409",
+        "effect_id": "7611947068638170409",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7611947068638170409/ec5232a6fbc68b277049e69ac2f27624",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "白色边框",
+        "resource_id": "6974602583411266079",
+        "effect_id": "1164159",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1164159/799ac5c78fddad12e395047e180f4328",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": []
+      }
+    },
+    {
+      "accounts": [
+        7
+      ],
+      "subtitle_font": {
+        "name": "Constantia Bold Italic",
+        "path": "C:/Windows/Fonts/constanz.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_07",
+        "author": "jianying",
+        "resource_id": "7273026280830946572",
+        "effect_id": "7273026280830946572",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7273026280830946572/494c1bb282965be4207ac8d12ee5c847",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_07",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7480196167372999973",
+        "effect_id": "7480196167372999973",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7480196167372999973/418873710a7304cc284104bd32eed187",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "美漫",
+        "resource_id": "6981339244547543560",
+        "effect_id": "1181360",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1181360/d17c9fedb83124be5b0f758d90eea0be",
+        "type": "video_effect",
+        "category_id": "39654",
+        "adjust_params": [
+          {
+            "default_value": 0.5,
+            "name": "effects_adjust_speed",
+            "value": 0.5
+          },
+          {
+            "default_value": 0.5,
+            "name": "effects_adjust_blur",
+            "value": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "accounts": [
+        8
+      ],
+      "subtitle_font": {
+        "name": "Corbel Bold",
+        "path": "C:/Windows/Fonts/corbelb.ttf"
+      },
+      "flower_text": {
+        "name": "flower_text_account_08",
+        "author": "jianying",
+        "resource_id": "7252680796429897021",
+        "effect_id": "7252680796429897021",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7252680796429897021/7e9b0db85d04ca8c3b426a5ddaa96478",
+        "type": "text_effect"
+      },
+      "filter": {
+        "name": "filter_account_08",
+        "author": "jianying",
+        "intensity": 0.1,
+        "resource_id": "7549964929948863784",
+        "effect_id": "7549964929948863784",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/artistEffect/7549964929948863784/5ae70a01b8b279912a3d7ded43420904",
+        "type": "filter"
+      },
+      "border_effect": {
+        "name": "黄蓝星芒",
+        "resource_id": "7000312634574639653",
+        "effect_id": "1232996",
+        "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1232996/290f59cb09438e3b8681f055a9b4a967",
+        "type": "video_effect",
+        "category_id": "heycan_search_special_effect",
+        "adjust_params": [
+          {
+            "default_value": 1.0,
+            "name": "effects_adjust_background_animation",
+            "value": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "latest_test_draft_count": 8,
+    "latest_test_status": "passed",
+    "flower_text_applied_to_all_8": true,
+    "filters_applied_to_all_8": true,
+    "video_exported": false,
+    "sampling_draft_kept": true
+  }
+}

@@ -1,0 +1,66 @@
+# AGENTS - 8 Account Experiment Project
+
+Project root: `D:/fb_shorts_automation_8Accounts`
+
+## Authority
+
+1. The only machine source of production rules is `configs/formal_production_contract.json`.
+2. `START_HERE.md`, `FORMAL_PRODUCTION_CONTRACT.md`, and `CODEX_STORY_PLANNING_PROMPT.md` are human-facing summaries only.
+3. Historical plans, old render jobs, old QA reports, old Description files, rollback snapshots, and files under `maintenance/legacy_rules_quarantine/` are evidence only. They are not production rules or prompt templates.
+4. Superseded model-routing scripts, provider configs, and external-model fallback paths must not be used by formal production.
+
+## Local Model Boundary
+
+1. Formal story selection, plan compilation, validation, and publish-copy reconciliation use the local model path.
+2. External provider routing is removed from formal production. Do not use cloud model modes, provider-switch scripts, or third-party API fallbacks for selection, visual verification, or publish copy.
+3. Local candidates live under `ai_assists/local_model/{drama_folder_name}/`.
+4. The formal candidate file is `story_publish_candidates.json`; certification binds it together with `subtitle_evidence.jsonl`, `allocation_manifest.json`, and the active contract.
+5. Candidate-stage publish copy remains disabled. Final publish copy is generated only after locked `final_edit_evidence.json` exists.
+
+## Formal Production Format
+
+1. This project keeps its existing 8-account format and must not inherit Beidou's `reel_NNN` or 30-40 second duration.
+2. New short videos use `short_NNN`.
+3. Dynamic shorts must be 50-60 seconds including the final black CTA.
+4. Every four shorts cycle through `humiliation_suspense`, `counterattack_eve`, `identity_reversal`, and `reckoning_aftershock`.
+5. Every short uses the current flash-forward, cause flashback, return-beyond-preview, and source-grounded cliffhanger structure.
+6. Each short uses 3-8 complete story beats. A single contiguous raw source clip must not exceed 15 seconds.
+7. Same-account body source overlap above 8 seconds is blocking.
+8. Long and narrated formats are on-demand only and are never added implicitly.
+
+## Evidence And Gates
+
+1. Models produce candidates only. `scripts/certify_formal_plan.py` is the only readiness-signing entrypoint.
+2. The first timeline frame must already show a visually legible active conflict. Neutral setup, black screens, logos, slow establishing shots, and narration-only openings are forbidden.
+3. Physical-action Hooks require local multi-frame evidence artifacts. Subtitle-only claims cannot certify a slap, push, fall, grab, kick, kneel, document tear, or similar action.
+4. `opening_visual_verification` must contain at least three hashed evidence frames with roles covering first frame, trigger/conflict, and reaction/consequence.
+5. Boundary booleans are never trusted alone. Gates recheck exact subtitle ranges, sentence/action boundaries, continuity, CTA evidence binding, account coverage, and source overlap.
+6. Before any Jianying draft/export, `validate_pre_export_account_batch()` must validate the exact compiled render jobs for the requested account/video matrix.
+
+## Publish Copy
+
+1. Publish copy is retained.
+2. Final copy is generated or repaired by `scripts/local_final_copy_reconcile.py` from locked `final_edit_evidence.json` only.
+3. Description format remains:
+   - `video_id`
+   - `## Video Description`
+   - exact `✅Watch👉{tracking_link}` line
+   - exactly 3 evidence-grounded English sentences
+   - 8-12 authorized hashtags ending with `#ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels`
+   - `## Pinned Comment`
+   - unique emoji-anchored evidence-grounded pinned comment with the actual tracking link
+4. Description and pinned-comment claims require 100% final evidence coverage.
+5. Copy-only failures must repair copy only; do not recut or re-export videos when current Jianying export QA already passed.
+
+## Jianying
+
+1. Formal outputs must come from Jianying export.
+2. New drafts keep the existing calibrated Hook text, fire, `Full episode` arrow/text group, account border/effects, B-roll overlay, and full-timeline `DramaTitle`.
+3. Hook text uses the locked coordinates: yellow line and fire `transform_y=-0.6710416667`; white line `transform_y=-0.78125`.
+4. `Full episode` starts at second 3 and ends on the final story frame before the black CTA.
+5. `DramaTitle` uses the locked red title style from the contract.
+6. Successful completion requires final QA, originality QA, publish-copy QA, and Jianying draft cleanup with zero failed draft deletions.
+
+## Natural-Language Operation
+
+The user gives delivery goals in natural language. The agent performs queueing, validation, bounded repair, retry, QA, and reporting internally. Ask the user only for true external blockers.

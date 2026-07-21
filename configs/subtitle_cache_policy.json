@@ -1,0 +1,40 @@
+{
+  "ruleset_name": "subtitle_cache_policy",
+  "version": "2026-06-18",
+  "status": "active",
+  "scope": "drama_level_cache",
+  "required_files": [
+    "combined_story.srt",
+    "combined_story.json",
+    "codex_input_packet.json"
+  ],
+  "episode_srt_pattern": "EPxx.srt",
+  "source_video_policy": {
+    "preferred_source": "no_hard_subtitles",
+    "hard_subtitle_source_allowed": "fallback_only",
+    "final_delivery_requires_company_dialogue_subtitle_track": true,
+    "dialogue_subtitle_track_name": "Subtitles"
+  },
+  "account_level_regeneration_forbidden": true,
+  "allowed_regeneration_conditions": [
+    "source_mp4_changed",
+    "combined_story_srt_missing",
+    "combined_story_json_missing",
+    "codex_input_packet_missing",
+    "force_transcribe_flag",
+    "subtitle_validation_failed"
+  ],
+  "report_values": [
+    "skipped_existing_cache",
+    "generated_once_for_drama"
+  ],
+  "forbidden": [
+    "run_faster_whisper_per_account",
+    "use_about_txt_as_subtitle_replacement",
+    "generate_fake_subtitles"
+  ]
+}
+
+
+
+

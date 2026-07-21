@@ -1,0 +1,610 @@
+{
+  "ruleset_name": "eight_account_experiment_rules",
+  "version": "2026-07-19-verified-opening-unique-cta-v4",
+  "status": "active",
+  "scope": {
+    "project_root": "D:/fb_shorts_automation_8Accounts",
+    "source_formal_project": "D:/fb_shorts_automation",
+    "inbox_root": "D:/inbox_8Accounts",
+    "output_root": "D:/output_8Accounts",
+    "output_matrix_root": "D:/output_8Accounts/output_matrix",
+    "max_accounts": 8,
+    "explicit_account_subset_allowed": true,
+    "always_process_exact_requested_accounts": true,
+    "random_account_subset_allowed": true,
+    "do_not_autofill_to_all_8": true,
+    "allowed_accounts": [
+      "account_01",
+      "account_02",
+      "account_03",
+      "account_04",
+      "account_05",
+      "account_06",
+      "account_07",
+      "account_08"
+    ],
+    "formal_project_writes_forbidden": true
+  },
+  "inherited_formal_account_dedupe": {
+    "source_project": "D:/fb_shorts_automation",
+    "local_rules_path": "D:/fb_shorts_automation_8Accounts/configs/account_dedupe_subtitle_filter_rules.json",
+    "status": "active",
+    "applies_to_random_subsets": true,
+    "required_per_account_materials": [
+      "dialogue_subtitle_font",
+      "dialogue_subtitle_flower_text_effect",
+      "account_filter_track_when_configured",
+      "account_logo",
+      "fixed_b_roll_overlay",
+      "account_specific_border_effect"
+    ],
+    "ui_subtitle_filter_only_dedupe_forbidden": true,
+    "story_variant_still_required": true,
+    "rule": "Account-level Jianying material variants are inherited from the formal project and narrowed to account_01..account_08. They must be applied for any requested subset, but they are auxiliary to story-angle and first-10-second differentiation."
+  },
+  "b_roll_mapping": {
+    "account_01": "dedupe_assets/video_b_pool/1.mp4",
+    "account_02": "dedupe_assets/video_b_pool/2.mp4",
+    "account_03": "dedupe_assets/video_b_pool/3.mp4",
+    "account_04": "dedupe_assets/video_b_pool/4.mp4",
+    "account_05": "dedupe_assets/video_b_pool/5.mp4",
+    "account_06": "dedupe_assets/video_b_pool/6.mp4",
+    "account_07": "dedupe_assets/video_b_pool/7.mp4",
+    "account_08": "dedupe_assets/video_b_pool/8.mp4"
+  },
+  "shared_asset_paths": {
+    "b_roll_source_of_truth_read_only": "D:/fb_shorts_automation/dedupe_assets/video_b_pool",
+    "experiment_b_roll_target": "D:/fb_shorts_automation_8Accounts/dedupe_assets/video_b_pool",
+    "shared_logo_and_account_assets_root": "D:/fb_shorts_shared",
+    "jianying_ffmpeg_path": "D:/鍓槧5.9Windows/JianyingPro/5.9.0.11632/ffmpeg.exe",
+    "rule": "For this isolated 8-account project, read B-roll originals from the source_of_truth path when the experiment pool is missing or corrupt, but never write to D:/fb_shorts_automation."
+  },
+  "account_angles": {
+    "account_01": "heroine_humiliation_counterattack",
+    "account_02": "male_regret_truth_discovery",
+    "account_03": "hidden_identity_reveal",
+    "account_04": "antagonist_public_face_slap",
+    "account_05": "evidence_document_clue",
+    "account_06": "family_power_order_pressure",
+    "account_07": "betrayal_emotional_pain",
+    "account_08": "high_energy_reversal_montage"
+  },
+  "requested_account_completion_policy": {
+    "status": "active",
+    "maximum_accounts": 8,
+    "requested_accounts_are_a_formal_completion_target": true,
+    "do_not_reduce_requested_account_count_only_because_eight_fully_exclusive_hooks_are_unavailable": true,
+    "content_allocation_tiers": {
+      "tier_a": "fully independent coherent story paths",
+      "tier_b": "different complete high-energy entry beats from the same major event with coherent bridges",
+      "tier_c": "declared controlled reuse with different bridge, body emphasis, account angle, ending, and publish copy"
+    },
+    "exact_duplicate_full_video_forbidden": true,
+    "silent_opening_reuse_forbidden": true,
+    "controlled_reuse_must_be_visible_in_qa": true,
+    "quality_and_continuity_must_not_be_sacrificed_for_dedupe": true
+  },
+  "editorial_continuity_policy": {
+    "status": "active",
+    "opening_retention_unit_required": true,
+    "hook_target_duration_seconds": [
+      3,
+      5
+    ],
+    "hook_target_duration_is_hard_for_flashforward_preview": true,
+    "hook_duration_is_dynamic_only_within_3_to_5_seconds": true,
+    "select_another_complete_hook_instead_of_clipping_or_overrunning": true,
+    "screen_hook_text_duration_does_not_define_story_hook_end": true,
+    "opening_continuous_story_seconds_min": 0,
+    "short_video_single_episode_preferred": false,
+    "short_video_single_episode_required": false,
+    "short_video_max_source_episodes": 3,
+    "cross_episode_requires_same_conflict_chain": true,
+    "cross_episode_requires_explicit_bridge_evidence": true,
+    "random_cross_episode_montage_forbidden": true,
+    "explained_flashforward_flashback_and_return_allowed": true,
+    "short_video_compiled_story_clip_count_max": 8,
+    "single_contiguous_raw_source_clip_seconds_max": 15,
+    "same_account_body_overlap_seconds_max": 8,
+    "hard_cut_between_complete_information_beats_allowed": true,
+    "automatic_intersegment_black_screen_forbidden": true,
+    "first_frame_high_energy_required": true,
+    "high_energy_visible_by_seconds_max": 0.5,
+    "pre_hook_setup_seconds_max": 0,
+    "first_timeline_clip_must_be_hook_segment": true,
+    "opening_black_screen_logo_fade_or_establishing_shot_forbidden": true,
+    "main_conflict_must_be_clear_by_seconds": 5,
+    "hook_may_extend_to_finish_dialogue_or_action": true,
+    "context_bridge_required": true,
+    "hook_must_not_be_an_unrelated_trailer_fragment": true,
+    "first_20_seconds_must_establish_the_main_conflict": true,
+    "hook_promise_must_be_advanced_or_paid_off": true,
+    "complete_dialogue_required": true,
+    "complete_action_required": true,
+    "unexplained_character_location_or_time_switch_forbidden": true,
+    "mechanical_body_scrambling_for_dedupe_forbidden": true,
+    "timecode_sliding_is_optional_and_must_preserve_semantics": true,
+    "default_short_segment_count_range": [
+      3,
+      8
+    ],
+    "default_short_output_duration_range_seconds": [
+      50,
+      60
+    ],
+    "segment_count_by_video_id": {
+      "01_part1_hook": [
+        3,
+        8
+      ],
+      "02_part2_relationship_emotion": [
+        3,
+        8
+      ],
+      "03_part3_truth_clue": [
+        3,
+        8
+      ],
+      "04_long_conversion_preview": [
+        1,
+        4
+      ],
+      "05_narrated_highlight": [
+        1,
+        3
+      ]
+    },
+    "output_duration_range_by_video_id": {
+      "01_part1_hook": [
+        50,
+        60
+      ],
+      "02_part2_relationship_emotion": [
+        50,
+        60
+      ],
+      "03_part3_truth_clue": [
+        50,
+        60
+      ],
+      "04_long_conversion_preview": [
+        210,
+        270
+      ],
+      "05_narrated_highlight": [
+        90,
+        120
+      ]
+    }
+  },
+  "first_3_seconds": {
+    "required": true,
+    "first_frame_must_already_show_high_energy_event": true,
+    "high_energy_visible_by_seconds_max": 0.5,
+    "pre_hook_setup_seconds_max": 0,
+    "opening_establishing_shot_forbidden": true,
+    "must_show_one_of": [
+      "visible_conflict",
+      "public_humiliation",
+      "slap_or_physical_reaction",
+      "identity_reveal",
+      "evidence_or_document",
+      "shocked_crowd",
+      "bodyguards_or_power_signal",
+      "male_regret",
+      "heroine_counterattack",
+      "antagonist_face_slap"
+    ],
+    "generic_opening_forbidden": true,
+    "slow_context_opening_forbidden": true,
+    "title_must_match_visible_event": true
+  },
+  "test_groups": {
+    "A_strong_hook": [
+      "account_01",
+      "account_02"
+    ],
+    "B_visual_packaging": [
+      "account_03",
+      "account_04"
+    ],
+    "C_clean_low_effect": [
+      "account_05",
+      "account_06"
+    ],
+    "D_story_restructure": [
+      "account_07",
+      "account_08"
+    ]
+  },
+  "visual_treatment_profiles": {
+    "account_01": "strong_hook_light_overlay",
+    "account_02": "strong_hook_medium_overlay",
+    "account_03": "enhanced_packaging_overlay",
+    "account_04": "enhanced_packaging_stronger_overlay",
+    "account_05": "clean_low_effect_overlay",
+    "account_06": "clean_low_effect_medium_overlay",
+    "account_07": "story_restructure_light_overlay",
+    "account_08": "story_restructure_medium_overlay"
+  },
+  "publish_copy_policy": {
+    "description_word_limit_removed": true,
+    "required_order": [
+      "video_id",
+      "Video Description",
+      "Watch CTA Line",
+      "hashtags",
+      "Pinned Comment",
+      "Comment Interaction",
+      "Full Story Link",
+      "about.txt promo copy if present"
+    ],
+    "local_model_must_use_subtitles_and_about_txt": true,
+    "codex_must_show_complete_user_report_after_delivery": true,
+    "video_description_watch_line_required": true,
+    "video_description_watch_line_format": "✅Watch👉{tracking_link}",
+    "video_description_watch_line_position": "immediately_below_## Video Description",
+    "video_description_watch_line_contains_actual_tracking_link": true,
+    "other_publish_copy_fields_unchanged": true,
+    "local_model_candidate_copy_is_not_final": true,
+    "local_final_copy_reconciliation_required_after_edit_job_lock": true,
+    "final_copy_evidence_coverage_required": 1.0,
+    "final_copy_must_use_only_current_account_video_evidence": true,
+    "description_update_granularity": "account_and_video_block",
+    "unrequested_account_and_video_blocks_must_be_preserved": true
+  },
+  "cover_image_policy": {
+    "cover_image_role": "delivery_thumbnail_only",
+    "cover_image_as_video_background_forbidden": true
+  },
+  "first_round_test": {
+    "duration_days": 3,
+    "videos_per_account_per_day": 1,
+    "total_expected_videos": 24,
+    "same_hot_drama_eight_angles_allowed": true,
+    "duplicate_first_10_seconds_forbidden": false,
+    "fully_exclusive_first_10_seconds_preferred": true,
+    "declared_controlled_reuse_allowed_when_required_for_requested_account_completion": true
+  },
+  "metrics_required": [
+    "plays_2h",
+    "plays_24h",
+    "three_second_retention",
+    "average_watch_time",
+    "completion_rate",
+    "shares",
+    "saves",
+    "negative_feedback",
+    "restriction_notice",
+    "drama",
+    "account_id",
+    "angle",
+    "hook_title",
+    "first_frame_description",
+    "b_roll_id",
+    "visual_treatment"
+  ],
+  "scale_up_rule": {
+    "start_accounts": 8,
+    "next_accounts": 15,
+    "scale_only_after_data_win": true,
+    "do_not_expand_failed_patterns": true,
+    "winning_pattern_requires_retention_and_playback": true
+  },
+  "screen_hook_layout_policy": {
+    "status": "active",
+    "applies_to": "all_new_jianying_drafts_in_this_8_account_project",
+    "track_structure": [
+      "ScreenHookLine1",
+      "ScreenHookFire",
+      "ScreenHookLine2"
+    ],
+    "line_1": {
+      "source": "top_title or explicit 00_screen_hook.line_1_text",
+      "emoji_inline_forbidden": true,
+      "color": "#FFD700",
+      "transform_x": 0.0,
+      "transform_y": -0.6710416667,
+      "font_size_target": 7.7,
+      "line_max_width": 0.96,
+      "max_lines": 1
+    },
+    "fire_emoji": {
+      "rendering": "separate_small_text_track_not_inline",
+      "text": "🔥",
+      "transform_x": "dynamic_by_line_1_text_width",
+      "transform_y": -0.6710416667,
+      "font_size_target": 7.0,
+      "line_max_width": 0.12,
+      "reason": "Standalone fire emoji is positioned dynamically near the visual end of ScreenHookLine1; inline emoji is forbidden because Jianying renders it too large and disrupts text layout.",
+      "transform_x_rule": "clamp(0.20 + len(line_1_text_without_emoji) * 0.020, 0.44, 0.72)"
+    },
+    "line_2": {
+      "source": "cover_text or explicit 00_screen_hook.line_2_text",
+      "emoji_inline_forbidden": true,
+      "color": "#FFFFFF",
+      "transform_x": 0.0,
+      "transform_y": -0.78125,
+      "font_size_target": 8.6,
+      "line_max_width": 0.9,
+      "max_lines": 1
+    },
+    "dialogue_subtitle_separation": {
+      "dialogue_subtitle_transform_y_approx": -0.3385416666666667,
+      "rule": "Use the user-calibrated Jianying hook positions; the white line destination is UI Y=-1500 and the yellow line plus fire use the same -2402 UI-unit displacement."
+    },
+    "arrow_group_policy": {
+      "required_groups": [
+        "pre_ending"
+      ],
+      "post_hook_forbidden": true,
+      "start_rule": "screen_hook_end_seconds",
+      "start_seconds": 3,
+      "end_rule": "final_story_end_seconds_before_black_cta",
+      "continuous_until_video_end": false,
+      "text": "Full episode",
+      "sticker_resource_id": "7317924709851516223"
+    },
+    "drama_title_policy": {
+      "required": true,
+      "track_name": "DramaTitle",
+      "source_priority": [
+        "drama.title",
+        "drama.drama_name",
+        "drama.drama_folder_name"
+      ],
+      "strip_leading_numeric_sequence_prefix": true,
+      "fallback": "Untitled Drama",
+      "target_start_seconds": 0,
+      "duration_rule": "full_final_timeline",
+      "transform_x": 0,
+      "transform_y": 0.9,
+      "font_size": 6,
+      "minimum_font_size": 4.2,
+      "text_color": "#FE5252",
+      "stroke_color": "#000000",
+      "stroke_width": 40,
+      "background_color": "#000000",
+      "background_alpha": 0.05,
+      "line_max_width": 0.76,
+      "maximum_lines": 3,
+      "cjk_aware_auto_wrap_required": true,
+      "horizontal_overflow_is_blocking": true
+    }
+  },
+  "dedupe_pool_enabled": true,
+  "natural_language_delivery_policy": {
+    "status": "active",
+    "user_interface": "natural_language_goals_only",
+    "do_not_ask_user_to_run_commands": true,
+    "agent_must_execute_internal_scripts": true,
+    "agent_must_repair_recoverable_errors": true,
+    "ask_user_only_for_external_blockers": [
+      "missing_source_materials",
+      "jianying_or_runtime_unavailable",
+      "required_api_unavailable_with_no_allowed_fallback",
+      "destructive_or_overwrite_action_outside_rules",
+      "unresolvable_rule_conflict"
+    ],
+    "default_goal_scope": {
+      "dramas": "registry_new_dramas",
+      "accounts": [
+        "account_01",
+        "account_02",
+        "account_03",
+        "account_04",
+        "account_05",
+        "account_06",
+        "account_07",
+        "account_08"
+      ],
+      "video_scope": "explicit_short_count_required_from_natural_language",
+      "long_and_narrated_default_included": false
+    },
+    "selected_goal_scope_rule": "When the user says 剪N条, generate exactly N dynamic short_NNN videos. When the user says 加剪N条, continue after the highest existing short number. Include 04 long or 05 narrated only when explicitly requested."
+  },
+  "production_queue_policy": {
+    "status": "active",
+    "orchestrator": "D:/fb_shorts_automation_8Accounts/scripts/production_queue.py",
+    "state_path": "D:/fb_shorts_automation_8Accounts/qa_reports/production_queue_state.json",
+    "internal_task_unit": "one_drama_one_video_id_requested_accounts",
+    "default_internal_video_order": "short_NNN ascending, then explicit 04, then explicit 05",
+    "resume_skips_passed": true,
+    "retry_failed_only_supported": true,
+    "continue_unrelated_tasks_after_failure": true,
+    "selected_video_delivery_is_formal": true,
+    "selected_video_delivery_must_not_claim_full_playlist5": true,
+    "mandatory_preflight_gates_must_run_automatically": true,
+    "failed_account_video_pairs_must_retry_without_regenerating_passed_pairs": true,
+    "incident_record_required_for_every_blocking_or_retried_failure": true
+  },
+  "scope_aware_validation_policy": {
+    "status": "active",
+    "validators": [
+      "validate_local_candidates.py",
+      "plan_preflight_qc.py",
+      "deliver_accounts.py",
+      "project_health_check.py"
+    ],
+    "selected_video_ids_are_authoritative": true,
+    "missing_unrequested_video_ids_not_blocking": true,
+    "missing_requested_video_ids_blocking": true,
+    "plan_only_with_nested_blocking_must_fail_top_level": true,
+    "health_check_must_fail_on_nested_blocking": true,
+    "requested_accounts_are_authoritative_at_every_gate": true,
+    "unrequested_account_variants_must_not_block": true,
+    "plan_preflight_must_receive_requested_accounts_and_requested_video_ids": true
+  },
+  "codex_model_switching_policy": {
+    "status": "active",
+    "codex_models_may_change_between_runs": true,
+    "expected_model_classes": [
+      "codex_5_5",
+      "codex_5_6",
+      "approved_third_party_api"
+    ],
+    "all_models_must_output_the_same_editorial_plan_schema": true,
+    "all_models_use_the_same_quality_gates": true,
+    "provider_adapter_may_normalize_format_only": true,
+    "provider_adapter_must_not_invent_story_or_timecode_evidence": true,
+    "model_switch_after_bounded_failed_repairs": true,
+    "model_provenance_and_quality_statistics_required": true
+  },
+  "incident_learning_policy": {
+    "status": "active",
+    "ledger_path": "D:/fb_shorts_automation_8Accounts/qa_reports/production_incidents.jsonl",
+    "repair_recipe_path": "D:/fb_shorts_automation_8Accounts/configs/production_repair_recipes.json",
+    "stable_error_codes_required": true,
+    "known_errors_may_auto_repair": true,
+    "unknown_errors_must_be_recorded_and_tested_outside_formal_production": true,
+    "production_time_monkey_patch_forbidden": true,
+    "successful_repairs_must_become_regression_tests": true
+  },
+  "pre_export_account_batch_policy": {
+    "status": "active",
+    "must_run_before_any_jianying_draft_or_export": true,
+    "must_validate_all_requested_account_video_render_jobs": true,
+    "editorial_continuity_report_required": true,
+    "validated_account_video_count_must_equal_requested_pair_count": true,
+    "undefined_state_unhandled_exception_or_continuity_issue_is_blocking": true,
+    "qa_report_required_before_jianying": true,
+    "production_time_monkey_patch_or_bypass_forbidden": true,
+    "same_failed_scope_must_pass_after_non_production_repair": true
+  },
+  "b_roll_overlay_enabled": true,
+  "account_border_effect_mapping": {
+    "account_01": {
+      "name": "魔法边框 II",
+      "resource_id": "7021795690149843463",
+      "effect_id": "1408090",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1408090/6f23fdea097c9e547d934e0c134cd0c9",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_02": {
+      "name": "秋日暖黄",
+      "resource_id": "7005090271696261640",
+      "effect_id": "1352364",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1352364/962a7be1764e7dcdb8ab54198a6bde14",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_03": {
+      "name": "粉黄渐变",
+      "resource_id": "7008413208721494559",
+      "effect_id": "1365502",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1365502/36f666ce547c61a8bbe9fc634cb79b69",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_04": {
+      "name": "怀旧边框 II",
+      "resource_id": "7039331384183230989",
+      "effect_id": "1475190",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1475190/97076a8938d8f45a233d97fd240951c3",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_05": {
+      "name": "魔法边框",
+      "resource_id": "7020407234798555655",
+      "effect_id": "1401520",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1401520/f995faa8d65405b92637e54d90d4d9a9",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_06": {
+      "name": "白色边框",
+      "resource_id": "6974602583411266079",
+      "effect_id": "1164159",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1164159/799ac5c78fddad12e395047e180f4328",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": []
+    },
+    "account_07": {
+      "name": "美漫",
+      "resource_id": "6981339244547543560",
+      "effect_id": "1181360",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1181360/d17c9fedb83124be5b0f758d90eea0be",
+      "type": "video_effect",
+      "category_id": "39654",
+      "adjust_params": [
+        {
+          "default_value": 0.5,
+          "name": "effects_adjust_speed",
+          "value": 0.5
+        },
+        {
+          "default_value": 0.5,
+          "name": "effects_adjust_blur",
+          "value": 0.5
+        }
+      ]
+    },
+    "account_08": {
+      "name": "黄蓝星芒",
+      "resource_id": "7000312634574639653",
+      "effect_id": "1232996",
+      "path": "C:/Users/39066/AppData/Local/JianyingPro/User Data/Cache/effect/1232996/290f59cb09438e3b8681f055a9b4a967",
+      "type": "video_effect",
+      "category_id": "heycan_search_special_effect",
+      "adjust_params": [
+        {
+          "default_value": 1.0,
+          "name": "effects_adjust_background_animation",
+          "value": 1.0
+        }
+      ]
+    }
+  },
+  "account_effect_bundle_enabled": true,
+  "b_roll_overlay_parameters": {
+    "track_name": "DedupeOverlay",
+    "audio_volume": 0.0,
+    "coverage": "full_timeline_loop_source_as_needed",
+    "stable_file_per_account": true,
+    "account_profiles": {
+      "account_01": {
+        "video": "dedupe_assets/video_b_pool/1.mp4",
+        "opacity": 0.015
+      },
+      "account_02": {
+        "video": "dedupe_assets/video_b_pool/2.mp4",
+        "opacity": 0.015
+      },
+      "account_03": {
+        "video": "dedupe_assets/video_b_pool/3.mp4",
+        "opacity": 0.015
+      },
+      "account_04": {
+        "video": "dedupe_assets/video_b_pool/4.mp4",
+        "opacity": 0.015
+      },
+      "account_05": {
+        "video": "dedupe_assets/video_b_pool/5.mp4",
+        "opacity": 0.015
+      },
+      "account_06": {
+        "video": "dedupe_assets/video_b_pool/6.mp4",
+        "opacity": 0.015
+      },
+      "account_07": {
+        "video": "dedupe_assets/video_b_pool/7.mp4",
+        "opacity": 0.015
+      },
+      "account_08": {
+        "video": "dedupe_assets/video_b_pool/8.mp4",
+        "opacity": 0.015
+      }
+    },
+    "uniform_opacity": 0.015,
+    "opacity_percent": 1.5,
+    "rule": "All eight accounts use the same Jianying clip.alpha value 0.015."
+  }
+}
