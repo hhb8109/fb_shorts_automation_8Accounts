@@ -3423,33 +3423,52 @@ def recover_misdirected_export(
     export_started_at: float,
     existing_pool_files: set[str],
 ) -> tuple[bool, str]:
-    """Recover Jianying exports saved into the last-used dedupe pool directory."""
+    """Recover Jianying exports saved outside the requested output path."""
     pool = ROOT / "dedupe_assets" / "video_b_pool"
     if output_path.is_file() and output_path.stat().st_size > 1_000_000:
         return True, "target_output_exists"
-    if not pool.is_dir():
-        return False, "dedupe_pool_missing"
-    prefix = re.sub(r"[^A-Za-z0-9_]+", "_", draft_name)[:48].lower()
+    normalized_draft = re.sub(r"[^A-Za-z0-9_]+", "_", draft_name).lower()
+    prefix = normalized_draft[:40]
     candidates: list[Path] = []
-    for path in pool.glob("*.mp4"):
-        if path.name in existing_pool_files:
+    search_roots = [pool, Path("D:/")]
+    for root in search_roots:
+        if not root.is_dir():
             continue
-        if re.fullmatch(r"[1-8]\.mp4", path.name, flags=re.IGNORECASE):
-            continue
-        try:
-            if path.stat().st_mtime < export_started_at - 2 or path.stat().st_size <= 1_000_000:
+        paths = list(root.glob("*.mp4"))
+        if root == Path("D:/"):
+            paths.extend(root.glob("fb_shorts_*/*.mp4"))
+        for path in paths:
+            if path.name in existing_pool_files:
                 continue
-        except OSError:
-            continue
-        normalized_stem = re.sub(r"[^A-Za-z0-9_]+", "_", path.stem).lower()
-        if normalized_stem.startswith(prefix) or prefix.startswith(normalized_stem):
-            candidates.append(path)
+            if re.fullmatch(r"[1-8]\.mp4", path.name, flags=re.IGNORECASE):
+                continue
+            try:
+                if path.stat().st_mtime < export_started_at - 2 or path.stat().st_size <= 1_000_000:
+                    continue
+            except OSError:
+                continue
+            normalized_stem = re.sub(r"[^A-Za-z0-9_]+", "_", path.stem).lower()
+            normalized_parent = re.sub(r"[^A-Za-z0-9_]+", "_", path.parent.name).lower()
+            if (
+                normalized_stem.startswith(prefix)
+                or prefix.startswith(normalized_stem)
+                or normalized_parent.startswith(prefix)
+                or prefix.startswith(normalized_parent)
+                or normalized_parent[:40] == prefix
+                or normalized_stem[:40] == prefix
+            ):
+                candidates.append(path)
     if len(candidates) != 1:
         return False, f"misdirected_export_candidates_{len(candidates)}"
     source = candidates[0]
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(source), str(output_path))
-    return True, f"recovered_misdirected_export:{source}"
+    try:
+        shutil.move(str(source), str(output_path))
+        return True, f"recovered_misdirected_export:{source}"
+    except PermissionError as exc:
+        if output_path.is_file() and output_path.stat().st_size > 1_000_000:
+            return True, f"recovered_misdirected_export_copy_exists_source_locked:{source}:{exc}"
+        raise
 
 
 def export_draft(
@@ -3487,18 +3506,45 @@ def export_draft(
     log_parts = [f"export_timeout_seconds={timeout_seconds}"]
     returncode: int | None = None
     try:
-        proc = subprocess.run(
+        proc = subprocess.Popen(
             cmd,
             cwd=str(SKILL_ROOT),
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
             encoding="utf-8",
             errors="replace",
             env=env,
-            timeout=timeout_seconds,
         )
+        deadline = time.time() + timeout_seconds
+        recovered_during_run = False
+        while time.time() < deadline:
+            returncode = proc.poll()
+            recovered, recovery_log = recover_misdirected_export(
+                draft_name,
+                output_path,
+                export_started_at,
+                existing_pool_files,
+            )
+            if recovered:
+                log_parts.append(f"live_recovery:{recovery_log}")
+                recovered_during_run = True
+                if returncode is None:
+                    proc.terminate()
+                break
+            if returncode is not None:
+                break
+            time.sleep(5)
+        if returncode is None and not recovered_during_run:
+            log_parts.append(f"exporter_timeout:{timeout_seconds}s")
+            proc.kill()
+        try:
+            stdout, stderr = proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            stdout, stderr = proc.communicate()
         returncode = proc.returncode
-        log_parts.extend([proc.stdout, proc.stderr])
+        log_parts.extend([stdout, stderr])
     except subprocess.TimeoutExpired as exc:
         log_parts.append(f"exporter_timeout:{timeout_seconds}s")
         if exc.stdout:
@@ -4881,6 +4927,65 @@ def repair_publish_copy_only_delivery(
     }
 
 
+def repair_cleanup_only_delivery(
+    drama: DramaContext,
+    account: AccountContext,
+    selected_video_ids: list[str],
+) -> dict[str, Any] | None:
+    qa_dir = ROOT / "qa_reports" / drama.drama_folder_name / account.account_id
+    previous_path = qa_dir / "final_delivery_qa_report.json"
+    if not previous_path.exists():
+        return None
+    previous = read_json(previous_path)
+    previous_videos = [
+        item for item in previous.get("videos", []) or []
+        if isinstance(item, dict) and str(item.get("video_id", "")) in selected_video_ids
+    ]
+    previous_blocking = [str(item) for item in previous.get("blocking_issues", []) or []]
+    cleanup_only_blockers = {
+        "jianying_draft_cleanup_failed",
+        "delivery_status_partial",
+        "draft_cleanup_failed",
+    }
+    if (
+        len(previous_videos) != len(selected_video_ids)
+        or any(item.get("status") != "passed" for item in previous_videos)
+        or not previous_blocking
+        or any(item not in cleanup_only_blockers for item in previous_blocking)
+    ):
+        return None
+    drafts = {
+        item["video_id"]: {
+            "draft_name": item.get("draft_name", ""),
+            "draft_path": str(DRAFTS_ROOT / str(item.get("draft_name", ""))),
+        }
+        for item in previous_videos
+        if str(item.get("draft_name", "")).strip()
+    }
+    cleanup_report = cleanup_completed_drafts(drafts)
+    repaired = dict(previous)
+    repaired["jianying_draft_cleanup"] = cleanup_report
+    repaired["blocking_issues"] = []
+    if cleanup_report.get("failed_draft_count", 0):
+        repaired["status"] = "partial"
+        repaired["blocking_issues"] = ["jianying_draft_cleanup_failed"]
+    else:
+        repaired["status"] = "passed"
+    write_json(previous_path, repaired)
+    write_json(qa_dir / "jianying_draft_cleanup_report.json", cleanup_report)
+    originality_path = qa_dir / "originality_qa_report.json"
+    originality = read_json(originality_path) if originality_path.exists() else {}
+    return {
+        "status": repaired["status"],
+        "account_id": account.account_id,
+        "delivery_report": repaired,
+        "originality_report": originality,
+        "render_job_path": account.render_job_path,
+        "jianying_draft_cleanup": cleanup_report,
+        "repair_cleanup_only": {"status": "passed" if repaired["status"] == "passed" else "failed"},
+    }
+
+
 def pre_export_gate_result(
     *,
     drama_folder_name: str,
@@ -5121,11 +5226,20 @@ def main() -> int:
             reset_publish_copy_for_task(drama)
         for account_id in accounts:
             account = resolve_account_context(drama, account_id)
-            account_result = (
-                repair_publish_copy_only_delivery(drama, account, selected_video_ids)
-                if args.copy_only_repair
-                else deliver_one(drama, account, plan_only, selected_video_ids, draft_only=args.draft_only)
-            )
+            if args.copy_only_repair:
+                account_result = repair_publish_copy_only_delivery(drama, account, selected_video_ids)
+            else:
+                account_result = None
+                if request_payload.get("request_type") == "repair" and not plan_only:
+                    account_result = repair_cleanup_only_delivery(drama, account, selected_video_ids)
+                if account_result is None:
+                    account_result = deliver_one(
+                        drama,
+                        account,
+                        plan_only,
+                        selected_video_ids,
+                        draft_only=args.draft_only,
+                    )
             results.append(account_result)
             if args.quiet and account_result.get("status") not in {"passed", "planned", "draft_created"}:
                 print(f"account_failed drama={drama_folder} account={account_id} status={account_result.get('status')}", flush=True)

@@ -360,8 +360,11 @@ Before each export:
 
 - rerun draft metadata/root-index repair;
 - quarantine stale target output;
+- ensure `draft_cover.jpg` exists independently of publish-copy generation;
 - verify the expected output name;
 - verify the draft belongs to the current drama/account/video.
+- treat exporter path errors as recoverable when the current Jianying attempt already produced a valid MP4 in a known misdirected location;
+- accept a valid target MP4 when the temporary misdirected source remains locked, and record that as cleanup work rather than export failure.
 
 Formal outputs must come from Jianying export.
 
@@ -372,6 +375,8 @@ Forbidden:
 - copying stale MP4s;
 - `--finalize-existing`;
 - treating an old output as a current export.
+
+The exporter must poll for current output while Jianying is running. If the output is recovered or appears before the controller exits, stop waiting on the controller and continue to QA.
 
 ## 17. Phase 13 — final QA
 
@@ -395,6 +400,7 @@ Validate:
 
 After successful formal delivery:
 
+- close or release Jianying before deleting generated drafts when the previous run left locked draft files;
 - delete every Jianying draft created for the delivery;
 - prune invalid root metadata;
 - verify root entries no longer point to deleted drafts;
@@ -408,6 +414,8 @@ failed_draft_count: 0
 ```
 
 Draft-only review is the only exception.
+
+If all requested MP4s already passed current Jianying export QA and the only remaining blocker is draft cleanup, run cleanup-only repair. Cleanup-only repair must not create new Jianying drafts, must not call the exporter, must preserve passed MP4s, must delete only the exact generated draft names, and must prune `root_meta_info.json`.
 
 ## 19. Phase 15 — registry and reporting
 

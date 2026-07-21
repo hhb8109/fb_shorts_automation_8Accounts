@@ -103,6 +103,8 @@ Copy-only failures repair copy only and must not trigger a recut or re-export wh
 - Formal outputs must come from Jianying export.
 - Hook text coordinates, `Full episode`, account borders/effects, B-roll overlay, and `DramaTitle` remain locked by the contract.
 - Draft metadata and root index repair are mandatory before export and after cleanup.
+- Export recovery follows the Beidou-aligned rule: recover valid current MP4s from known misdirected locations, stop waiting when live recovery succeeds, and do not fail export only because a temporary source file remains locked after the target MP4 is valid.
+- If all requested MP4s passed current QA and only draft cleanup failed, run cleanup-only repair. Do not create new drafts or re-export passed videos.
 - Completion is not safe unless final QA, originality QA, publish-copy QA, and draft cleanup pass.
 
 ## Operation

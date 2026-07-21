@@ -59,7 +59,9 @@ Project root: `D:/fb_shorts_automation_8Accounts`
 3. Hook text uses the locked coordinates: yellow line and fire `transform_y=-0.6710416667`; white line `transform_y=-0.78125`.
 4. `Full episode` starts at second 3 and ends on the final story frame before the black CTA.
 5. `DramaTitle` uses the locked red title style from the contract.
-6. Successful completion requires final QA, originality QA, publish-copy QA, and Jianying draft cleanup with zero failed draft deletions.
+6. Export recovery follows the Beidou-aligned rule: recover valid current MP4s from known misdirected locations, stop waiting when live recovery succeeds, and treat locked temporary source cleanup after a valid target MP4 as cleanup work rather than export failure.
+7. If all requested MP4s passed current QA and only draft cleanup failed, run cleanup-only repair. Do not create new drafts or re-export passed videos.
+8. Successful completion requires final QA, originality QA, publish-copy QA, and Jianying draft cleanup with zero failed draft deletions.
 
 ## Natural-Language Operation
 

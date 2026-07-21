@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-19-verified-opening-unique-cta-v4",
+  "version": "2026-07-21-local-jianying-export-blocking-v16",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -833,6 +833,7 @@
       "scripts/test_local_model_pipeline_regression.py",
       "scripts/test_visual_hook_verifier_regression.py",
       "scripts/test_account_effect_broll_regression.py",
+      "scripts/test_jianying_export_blocking_regression.py",
       "scripts/test_local_final_copy_reconcile_regression.py"
     ],
     "formal_entrypoints_must_invoke_required_gates_automatically": true,
@@ -980,7 +981,21 @@
     "ffmpeg_emergency_concat_allowed_for_formal_delivery": false,
     "finalize_existing_allowed_for_formal_delivery": false,
     "qa_must_not_pass_without_current_jianying_export_provenance": true,
-    "stale_target_output_must_be_quarantined_before_export": true
+    "stale_target_output_must_be_quarantined_before_export": true,
+    "delivery_cover_jpeg_required_before_export": true,
+    "delivery_cover_jpeg_generation_independent_of_publish_copy": true,
+    "png_webp_or_jpeg_source_cover_must_be_converted_to_source_image_jpeg": true,
+    "misdirected_export_recovery_must_accept_valid_target_when_temp_source_is_locked": true,
+    "locked_temp_source_cleanup_failure_after_valid_target_is_non_export_blocking": true,
+    "successful_exports_plus_cleanup_only_failure_requires_cleanup_repair_not_reexport": true,
+    "pre_export_must_verify_single_controllable_jianying_session": true,
+    "jianying_window_missing_is_current_pair_export_failure_not_reason_to_retry_passed_pairs": true,
+    "close_jianying_after_successful_exports_before_draft_cleanup": true,
+    "cleanup_only_repair_must_not_create_new_jianying_drafts": true,
+    "cleanup_only_repair_must_not_call_jianying_exporter": true,
+    "cleanup_only_repair_allowed_when_all_requested_mp4s_pass_current_qa": true,
+    "cleanup_only_repair_must_delete_exact_generated_draft_names_and_prune_root_metadata": true,
+    "passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair": true
   },
   "copy_only_repair_contract": {
     "active": true,
