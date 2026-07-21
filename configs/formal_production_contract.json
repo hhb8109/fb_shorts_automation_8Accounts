@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-21-hot-five-publish-copy-v17",
+  "version": "2026-07-21-jianying-export-watchdog-v18",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -998,7 +998,11 @@
     "cleanup_only_repair_must_not_call_jianying_exporter": true,
     "cleanup_only_repair_allowed_when_all_requested_mp4s_pass_current_qa": true,
     "cleanup_only_repair_must_delete_exact_generated_draft_names_and_prune_root_metadata": true,
-    "passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair": true
+    "passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair": true,
+    "routine_export_recovery_must_not_depend_on_computer_use": true,
+    "export_controller_must_probe_jianying_ui_state_when_output_is_missing": true,
+    "export_controller_must_close_success_popup_after_live_recovery": true,
+    "lost_export_window_must_fail_fast_with_log_instead_of_waiting_full_timeout": true
   },
   "copy_only_repair_contract": {
     "active": true,

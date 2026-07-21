@@ -3496,6 +3496,95 @@ def cleanup_misdirected_export_parent(parent: Path, draft_name: str) -> str:
         return f"misdirected_export_dir_cleanup_failed:{resolved}:{type(exc).__name__}:{exc}"
 
 
+def jianying_export_ui_probe() -> dict[str, Any]:
+    """Best-effort UIA probe for export recovery diagnostics."""
+    if not SKILL_PYTHON.exists():
+        return {"status": "unavailable", "reason": "skill_python_missing"}
+    code = r"""
+import json
+import sys
+root = r"C:/Users/39066/.openclaw/skills/jianying-editor-skill"
+sys.path[:0] = [root + "/scripts", root + "/scripts/vendor"]
+try:
+    import pyJianYingDraft as draft
+    from pyJianYingDraft.jianying_controller import ControlFinder
+    ctrl = draft.JianyingController(keep_topmost=False)
+    ctrl.get_window(topmost=False)
+    close_btn = ctrl.app.TextControl(searchDepth=2, Compare=ControlFinder.desc_matcher("ExportSucceedCloseBtn"))
+    ok_btn = ctrl.app.TextControl(searchDepth=2, Compare=ControlFinder.desc_matcher("ExportOkBtn", exact=True))
+    print(json.dumps({
+        "status": "ok",
+        "app_status": getattr(ctrl, "app_status", ""),
+        "window_name": str(getattr(ctrl.app, "Name", "")),
+        "class_name": str(getattr(ctrl.app, "ClassName", "")),
+        "success_close_exists": bool(close_btn.Exists(0)),
+        "export_ok_exists": bool(ok_btn.Exists(0)),
+    }, ensure_ascii=False))
+except Exception as exc:
+    print(json.dumps({"status": "error", "error": f"{type(exc).__name__}:{exc}"}, ensure_ascii=False))
+"""
+    try:
+        proc = subprocess.run(
+            [str(SKILL_PYTHON), "-c", code],
+            cwd=str(ROOT),
+            text=True,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=12,
+        )
+    except Exception as exc:
+        return {"status": "error", "error": f"{type(exc).__name__}:{exc}"}
+    for line in reversed(proc.stdout.splitlines()):
+        try:
+            value = json.loads(line)
+            if isinstance(value, dict):
+                value["returncode"] = proc.returncode
+                return value
+        except json.JSONDecodeError:
+            continue
+    return {"status": "error", "returncode": proc.returncode, "stdout": proc.stdout[-500:], "stderr": proc.stderr[-500:]}
+
+
+def close_jianying_export_success_popup() -> str:
+    """Close Jianying's export-success popup without using Computer Use."""
+    if not SKILL_PYTHON.exists():
+        return "close_success_popup_skipped:skill_python_missing"
+    code = r"""
+import sys
+import time
+root = r"C:/Users/39066/.openclaw/skills/jianying-editor-skill"
+sys.path[:0] = [root + "/scripts", root + "/scripts/vendor"]
+import pyJianYingDraft as draft
+from pyJianYingDraft.jianying_controller import ControlFinder
+ctrl = draft.JianyingController(keep_topmost=False)
+ctrl.get_window(topmost=False)
+close_btn = ctrl.app.TextControl(searchDepth=2, Compare=ControlFinder.desc_matcher("ExportSucceedCloseBtn"))
+if close_btn.Exists(0):
+    close_btn.Click(simulateMove=False)
+    time.sleep(2)
+    ctrl.get_window(topmost=False)
+    ctrl.switch_to_home()
+    print("closed_success_popup")
+else:
+    print("success_popup_not_present")
+"""
+    try:
+        proc = subprocess.run(
+            [str(SKILL_PYTHON), "-c", code],
+            cwd=str(ROOT),
+            text=True,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=20,
+        )
+        detail = (proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else proc.stderr.strip()[-300:])
+        return f"close_success_popup_returncode={proc.returncode}:{detail}"
+    except Exception as exc:
+        return f"close_success_popup_failed:{type(exc).__name__}:{exc}"
+
+
 def export_draft(
     draft_name: str,
     output_path: Path,
@@ -3543,6 +3632,8 @@ def export_draft(
         )
         deadline = time.time() + timeout_seconds
         recovered_during_run = False
+        lost_export_window_since: float | None = None
+        last_ui_probe_at = 0.0
         while time.time() < deadline:
             returncode = proc.poll()
             recovered, recovery_log = recover_misdirected_export(
@@ -3555,13 +3646,43 @@ def export_draft(
                 log_parts.append(f"live_recovery:{recovery_log}")
                 recovered_during_run = True
                 if returncode is None:
-                    proc.terminate()
+                    graceful_deadline = time.time() + 25
+                    while time.time() < graceful_deadline and proc.poll() is None:
+                        probe = jianying_export_ui_probe()
+                        log_parts.append("post_recovery_ui_probe:" + json.dumps(probe, ensure_ascii=False))
+                        if probe.get("success_close_exists"):
+                            log_parts.append(close_jianying_export_success_popup())
+                        time.sleep(2)
+                    returncode = proc.poll()
+                    if returncode is None:
+                        log_parts.append("post_recovery_exporter_still_running_terminated")
+                        proc.terminate()
                 break
             if returncode is not None:
                 break
+            elapsed = time.time() - export_started_at
+            if elapsed >= 90 and time.time() - last_ui_probe_at >= 30:
+                last_ui_probe_at = time.time()
+                probe = jianying_export_ui_probe()
+                log_parts.append("export_ui_probe:" + json.dumps(probe, ensure_ascii=False))
+                app_status = str(probe.get("app_status", ""))
+                if (
+                    probe.get("status") == "ok"
+                    and app_status in {"home", "edit"}
+                    and not probe.get("success_close_exists")
+                    and not probe.get("export_ok_exists")
+                ):
+                    lost_export_window_since = lost_export_window_since or time.time()
+                    if time.time() - lost_export_window_since >= 60:
+                        log_parts.append(f"exporter_lost_export_window:{app_status}")
+                        proc.kill()
+                        break
+                else:
+                    lost_export_window_since = None
             time.sleep(5)
         if returncode is None and not recovered_during_run:
             log_parts.append(f"exporter_timeout:{timeout_seconds}s")
+            log_parts.append(close_jianying_export_success_popup())
             proc.kill()
         try:
             stdout, stderr = proc.communicate(timeout=10)

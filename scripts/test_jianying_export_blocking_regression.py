@@ -33,14 +33,21 @@ def main() -> int:
             and render["cleanup_only_repair_must_not_create_new_jianying_drafts"]
             and render["cleanup_only_repair_must_not_call_jianying_exporter"]
             and render["cleanup_only_repair_allowed_when_all_requested_mp4s_pass_current_qa"]
-            and render["passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair"],
+            and render["passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair"]
+            and render["routine_export_recovery_must_not_depend_on_computer_use"]
+            and render["export_controller_must_probe_jianying_ui_state_when_output_is_missing"]
+            and render["export_controller_must_close_success_popup_after_live_recovery"]
+            and render["lost_export_window_must_fail_fast_with_log_instead_of_waiting_full_timeout"],
         },
         {
             "name": "export_uses_live_polling_not_blocking_run_only",
             "ok": source_has_function_call("export_draft", "subprocess.Popen")
             and source_has_function_call("export_draft", "proc.poll()")
             and source_has_function_call("export_draft", "live_recovery:")
-            and source_has_function_call("export_draft", "proc.terminate()"),
+            and source_has_function_call("export_draft", "proc.terminate()")
+            and source_has_function_call("export_draft", "jianying_export_ui_probe")
+            and source_has_function_call("export_draft", "close_jianying_export_success_popup")
+            and source_has_function_call("export_draft", "exporter_lost_export_window"),
         },
         {
             "name": "misdirected_locked_source_is_non_export_blocking",
