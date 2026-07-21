@@ -260,13 +260,23 @@ def build_description_sentences(
     if dimension == "protagonist_crisis":
         s1 = f"The toxic audacity of {villain} pushing this betrayal while {lead} is stuck in {first_text} makes the whole cut feel personal."
     elif dimension == "counterattack_reversal":
-        s1 = f"{lead} turns {first_text} into a full-blown counterattack, and by {middle_text}, the old power game is already cracking."
+        s1 = f"{lead} turns {first_text} into a full-blown revenge counterattack, and by {middle_text}, the old power game is already cracking."
     elif dimension == "powerful_protector":
-        s1 = f"When {ally} steps into {middle_text} to protect {lead_object}, the entire room realizes the game is officially over."
+        s1 = f"When {ally} steps into {middle_text} to protect {lead_object}, the entire room realizes that power move just ended the game."
     else:
-        s1 = f"{villain} thought the damage was buried for good, but who survives when {last_text} hits the final second?"
-    s2 = f"The cut escalates through {middle_text}, then swerves into {last_text} without handing the audience a clean answer."
-    s3 = f"The pinned comment breaks down why {last_text} is the cliffhanger everyone should be arguing about."
+        s1 = f"{villain} thought the secret damage was buried for good, but who survives when {last_text} hits the final second?"
+    redirect_focus = {
+        1: "the toxic pain-point receipt",
+        2: "the betrayal crisis receipt",
+        3: "the revenge payoff question",
+        4: "the counterattack pressure point",
+        5: "the protector power-move receipt",
+        6: "the backer-dominance receipt",
+        7: "the final-second secret question",
+        8: "the reversal cliffhanger receipt",
+    }.get(account_number, "the final cliffhanger receipt")
+    s2 = f"The messy escalation through {middle_text} turns the betrayal into a revenge pressure cooker before {last_text} lands like instant karma."
+    s3 = f"The pinned comment turns {last_text} into {redirect_focus} everyone should be arguing about."
     return sentence_text(s1, "This cut turns a verified betrayal into a full short-drama crisis."), sentence_text(s2, "The same fight keeps escalating from the selected evidence."), sentence_text(s3, "The pinned comment has the final cliffhanger receipt."), dimension
 
 
