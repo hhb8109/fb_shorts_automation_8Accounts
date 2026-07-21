@@ -90,6 +90,8 @@ Copy failures are repaired as copy-only failures. Passed video exports must not 
 - Formal delivery must use Jianying export.
 - Hook text coordinates, the `Full episode` text/arrow group, account visual packaging, B-roll overlay, and `DramaTitle` remain locked.
 - The final `Full episode` group ends before the black CTA.
+- Routine Jianying export recovery must not depend on Computer Use. The project exporter must use UIA state probing, bounded retries, stable error codes, popup closing, and cleanup repair.
+- Computer Use is reserved for user-visible diagnosis or true external blockers, not ordinary production export clicking.
 - Draft metadata and root index repair are mandatory.
 - Completion requires final QA, originality QA, publish-copy QA, and successful draft cleanup.
 

@@ -60,8 +60,10 @@ Project root: `D:/fb_shorts_automation_8Accounts`
 4. `Full episode` starts at second 3 and ends on the final story frame before the black CTA.
 5. `DramaTitle` uses the locked red title style from the contract.
 6. Export recovery follows the Beidou-aligned rule: recover valid current MP4s from known misdirected locations, stop waiting when live recovery succeeds, and treat locked temporary source cleanup after a valid target MP4 as cleanup work rather than export failure.
-7. If all requested MP4s passed current QA and only draft cleanup failed, run cleanup-only repair. Do not create new drafts or re-export passed videos.
-8. Successful completion requires final QA, originality QA, publish-copy QA, and Jianying draft cleanup with zero failed draft deletions.
+7. Routine Jianying export recovery must not depend on Computer Use. Use project exporter recovery, UIA state probing, stable error codes, bounded retries, popup closing, and cleanup repair first.
+8. Computer Use is allowed only for user-visible diagnosis or a true external blocker such as a missing/uncontrollable Jianying window, not as the normal way to click through production exports.
+9. If all requested MP4s passed current QA and only draft cleanup failed, run cleanup-only repair. Do not create new drafts or re-export passed videos.
+10. Successful completion requires final QA, originality QA, publish-copy QA, and Jianying draft cleanup with zero failed draft deletions.
 
 ## Natural-Language Operation
 

@@ -35,9 +35,15 @@ def main() -> int:
             and render["cleanup_only_repair_allowed_when_all_requested_mp4s_pass_current_qa"]
             and render["passed_current_qa_mp4s_must_be_preserved_during_cleanup_repair"]
             and render["routine_export_recovery_must_not_depend_on_computer_use"]
+            and render["computer_use_for_routine_jianying_export_forbidden"]
+            and render["computer_use_allowed_only_for_user_visible_diagnosis_or_true_external_blocker"]
             and render["export_controller_must_probe_jianying_ui_state_when_output_is_missing"]
             and render["export_controller_must_close_success_popup_after_live_recovery"]
-            and render["lost_export_window_must_fail_fast_with_log_instead_of_waiting_full_timeout"],
+            and render["lost_export_window_must_fail_fast_with_log_instead_of_waiting_full_timeout"]
+            and render["valid_misdirected_mp4_recovery_must_wait_briefly_for_exporter_to_release_ui_before_termination"]
+            and render["export_success_popup_or_locked_temp_after_valid_mp4_is_cleanup_work_not_manual_export_work"]
+            and render["jianying_export_hang_must_record_stable_error_code_before_retry_or_repair"]
+            and render["residual_temp_export_directories_must_be_removed_after_valid_target_mp4_is_secured"],
         },
         {
             "name": "export_uses_live_polling_not_blocking_run_only",
