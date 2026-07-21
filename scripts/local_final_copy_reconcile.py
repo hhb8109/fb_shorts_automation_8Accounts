@@ -56,12 +56,35 @@ DESCRIPTION_FRAMES = [
 ]
 
 PINNED_FRAMES = [
-    "{emotion} I am stuck on this part: {last}\n{context} After {first}, that does not feel random at all.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} If the cut ends on {last}, what is {lead_subject} supposed to do next?\n{context} After {first}, that does not feel random at all.\n{cta} {verb} the full episode here: {link}",
     "{emotion} Be serious, how was anyone supposed to ignore {last}?\n{context} The setup already started with {first}, so the ending feels personal.\n{cta} {verb} the full episode here: {link}",
-    "{emotion} My vote changed the second {last} hit the screen.\n{context} {first} was the warning sign, and nobody treated it like one.\n{cta} {verb} the full episode here: {link}",
-    "{emotion} This is the scene I would argue about in the comments: {last}\n{context} You can trace the whole mess back to {first}.\n{cta} {verb} the full episode here: {link}",
-    "{emotion} That ending is not small, it is the receipt: {last}\n{context} The earlier beat, {first}, makes the whole thing look worse.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} When {last} lands in the final second, who still thinks this is over?\n{context} {first} was the warning sign, and nobody treated it like one.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} If {last} is the cliffhanger, which side is about to lose control?\n{context} You can trace the whole mess back to {first}.\n{cta} {verb} the full episode here: {link}",
+    "{emotion} After that final-second hit, does {last} expose the lie or start the payback?\n{context} The earlier beat, {first}, makes the whole thing look worse.\n{cta} {verb} the full episode here: {link}",
 ]
+
+MALE_OR_BL_PERSONA_PATTERN = re.compile(
+    r"(?i)\b(bl|boys'? love|boy\s+love|male\s+luna|first\s+male\s+luna|"
+    r"male\s+lead|male\s+protagonist|gay\s+romance|omega|alpha\s+king)\b"
+)
+FEMALE_LEAD_PERSONA_PATTERN = re.compile(r"(?i)\b(heroine|female\s+lead|female\s+protagonist|big\s+female\s+lead)\b")
+
+
+def infer_publish_persona(drama_name: str, about_text: str) -> str:
+    source = " ".join([str(drama_name or ""), str(about_text or "")])
+    if MALE_OR_BL_PERSONA_PATTERN.search(source):
+        return "male_or_bl_lead"
+    if FEMALE_LEAD_PERSONA_PATTERN.search(source):
+        return "female_lead"
+    return "unknown"
+
+
+def persona_terms(persona: str) -> dict[str, str]:
+    if persona == "male_or_bl_lead":
+        return {"lead_subject": "he", "lead_object": "him", "lead_label": "male lead"}
+    if persona == "female_lead":
+        return {"lead_subject": "she", "lead_object": "her", "lead_label": "heroine"}
+    return {"lead_subject": "the protagonist", "lead_object": "the protagonist", "lead_label": "protagonist"}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -168,7 +191,7 @@ def choose_story_tags(video: dict[str, Any], account_id: str = "") -> list[str]:
     return [tag for tag in candidates[:2] if tag not in tail] + tail
 
 
-def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[str, Any]:
+def build_copy_item(video: dict[str, Any], account_id: str, link: str, persona: str = "unknown") -> dict[str, Any]:
     items = evidence_items(video)
     if not items:
         raise ValueError(f"{account_id}:{video.get('video_id')}:final_edit_evidence_empty")
@@ -188,7 +211,7 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[s
     account_number = int(re.search(r"(\d+)$", account_id).group(1)) if re.search(r"(\d+)$", account_id) else 1
     frame_index = (account_number + video_number(video_id)) % len(DESCRIPTION_FRAMES)
     frame = DESCRIPTION_FRAMES[frame_index]
-    format_values = {"first": first_text, "middle": middle_text, "last": last_text}
+    format_values = {"first": first_text, "middle": middle_text, "last": last_text, **persona_terms(persona)}
     sentence_1 = sentence_text(frame[0].format(**format_values), "This cut opens on a verified confrontation.")
     sentence_2 = sentence_text(frame[1].format(**format_values), "The same fight keeps escalating from the selected evidence.")
     sentence_3 = sentence_text(frame[2].format(**format_values), "The pinned comment has the final cliffhanger receipt.")
@@ -201,6 +224,7 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[s
         link=link,
         first=first_text,
         last=last_text,
+        **persona_terms(persona),
     )
     return {
         "account_id": account_id,
@@ -224,7 +248,7 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str) -> dict[s
         "hashtags": choose_story_tags(video, account_id),
         "comment_interaction_pack": {
             "debate_question": f"Was {last_quote} the moment everything turned?",
-            "team_comment": "Team her or team payback?",
+            "team_comment": "Team protagonist or team payback?",
             "reaction_comment": "That last look did not feel over.",
             "prediction_comment": "The next scene has to answer who pays first.",
             "character_stance_comment": "I am not forgiving that public humiliation.",
@@ -297,8 +321,9 @@ def main() -> int:
     link = tracking_link(about_text)
     if not link:
         raise RuntimeError("Missing actual tracking link in about.txt")
+    persona = infer_publish_persona(args.drama, about_text)
     copy_items = [
-        build_copy_item(video, args.account, link)
+        build_copy_item(video, args.account, link, persona)
         for video in evidence.get("videos", []) or []
         if isinstance(video, dict) and str(video.get("account_id")) == args.account
     ]
@@ -317,6 +342,7 @@ def main() -> int:
             "attempt_count": 1,
             "evidence_path": str(evidence_path).replace("\\", "/"),
             "evidence_sha256": evidence_sha256,
+            "persona": persona,
         },
     }
     write_json(output_path, final_payload)

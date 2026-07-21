@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-21-jianying-export-no-computer-use-v19",
+  "version": "2026-07-21-publish-copy-persona-guard-v20",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -280,6 +280,28 @@
       "word_cap": null,
       "word_limit_removed": true,
       "tone": "Facebook-safe high-octane short-drama gossip/outrage; never academic movie-summary voice",
+      "dynamic_gender_and_persona_adaptation_required": true,
+      "persona_source_must_be_checked_before_copy_generation": [
+        "step_1_drama_outline",
+        "about_txt",
+        "source_title",
+        "locked_final_edit_evidence"
+      ],
+      "heroine_she_her_allowed_only_when_source_persona_is_female_lead": true,
+      "male_lead_or_bl_copy_must_use": [
+        "hero",
+        "protagonist",
+        "male lead",
+        "he",
+        "him"
+      ],
+      "male_lead_or_bl_copy_forbids_female_persona_terms": [
+        "heroine",
+        "she",
+        "her",
+        "hers"
+      ],
+      "rigid_template_copy_forbidden": true,
       "watch_line_required": true,
       "watch_line_format": "✅Watch👉{tracking_link}",
       "watch_line_position": "first non-empty line immediately below ## Video Description",
@@ -300,6 +322,14 @@
       "unique_per_account_video": true,
       "near_duplicate_first_120_chars_blocking": true,
       "must_reference_selected_cut_evidence": true,
+      "first_sentence_must_be_final_second_cliffhanger_question": true,
+      "mechanical_opening_fragments_forbidden": [
+        "That last beat is nasty:",
+        "I am stuck on this part:",
+        "My vote changed the second",
+        "This is the scene I would argue about in the comments:",
+        "That ending is not small, it is the receipt:"
+      ],
       "tone": "real outraged short-drama viewer; emotional, specific, opinionated, Facebook-safe",
       "emoji_allowed": true,
       "raw_markers_forbidden": [
@@ -1014,6 +1044,8 @@
     "active": true,
     "formal_entrypoint": "scripts/deliver_accounts.py --copy-only-repair",
     "allowed_only_when_current_jianying_export_video_qa_passed": true,
+    "must_revalidate_current_publish_copy_against_active_contract_even_when_previous_video_qa_passed": true,
+    "previous_passed_video_qa_must_not_skip_copy_repair_when_active_publish_copy_rules_fail": true,
     "allowed_blockers": [
       "publish_copy_structure_failed"
     ],

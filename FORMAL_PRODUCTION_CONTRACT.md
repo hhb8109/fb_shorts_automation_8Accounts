@@ -83,6 +83,9 @@ authorized hashtags with the fixed industry tail
 unique emoji-anchored evidence-grounded comment with tracking link
 ```
 
+- Before any publish copy is generated, the drama outline/about/title/final evidence must be checked for persona and genre. Female terms such as `heroine`, `she`, and `her` are allowed only for source-confirmed female-lead dramas; male-lead and BL dramas must use `hero`, `protagonist`, `male lead`, `he`, or `him`.
+- Rigid publish-copy templates are blocking. Pinned Comment may not start with fragments such as `That last beat is nasty:` and its first sentence must be a question aimed at the final-second cliffhanger.
+
 Copy failures are repaired as copy-only failures. Passed video exports must not be recut or re-exported just to repair copy.
 
 ## Jianying

@@ -50,7 +50,9 @@ Project root: `D:/fb_shorts_automation_8Accounts`
    - `## Pinned Comment`
    - unique emoji-anchored evidence-grounded pinned comment with the actual tracking link
 4. Description and pinned-comment claims require 100% final evidence coverage.
-5. Copy-only failures must repair copy only; do not recut or re-export videos when current Jianying export QA already passed.
+5. Before generating copy, inspect the step-1 drama outline/about/title/final evidence for gender and persona. Female terms such as `heroine`, `she`, and `her` are allowed only for source-confirmed female-lead dramas; male-lead and BL dramas must use `hero`, `protagonist`, `male lead`, `he`, or `him`.
+6. Rigid publish-copy templates are forbidden. Pinned Comment must open with a final-second cliffhanger question, never a mechanical fragment such as `That last beat is nasty:`.
+7. Copy-only failures must repair copy only; do not recut or re-export videos when current Jianying export QA already passed.
 
 ## Jianying
 

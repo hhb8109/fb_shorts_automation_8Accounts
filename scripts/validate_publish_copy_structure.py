@@ -90,8 +90,53 @@ GENERIC_TEMPLATE_PATTERNS = (
     r"\bthen\s+.+?\s+pushes\s+the\s+same\s+fight\s+toward\b",
     r"^drop\s+your\s+verdict\s+in\s+the\s+pinned\s+comment\b",
     r"^that\s+last\s+beat\s+is\s+nasty\b",
+    r"\bi\s+am\s+stuck\s+on\s+this\s+part\b",
+    r"\bmy\s+vote\s+changed\s+the\s+second\b",
+    r"\bthis\s+is\s+the\s+scene\s+i\s+would\s+argue\s+about\b",
+    r"\bthat\s+ending\s+is\s+not\s+small\b",
     r"\bthe\s+earlier\s+evidence\s+already\s+made\s+this\s+conflict\s+impossible\s+to\s+ignore\b",
 )
+
+PINNED_OPENING_TEMPLATE_PATTERNS = (
+    r"(?i)\bthat\s+last\s+beat\s+is\s+nasty\b",
+    r"(?i)\bi\s+am\s+stuck\s+on\s+this\s+part\b",
+    r"(?i)\bmy\s+vote\s+changed\s+the\s+second\b",
+    r"(?i)\bthis\s+is\s+the\s+scene\s+i\s+would\s+argue\s+about\b",
+    r"(?i)\bthat\s+ending\s+is\s+not\s+small\b",
+)
+
+MALE_OR_BL_PERSONA_PATTERN = re.compile(
+    r"(?i)\b(bl|boys'? love|boy\s+love|male\s+luna|first\s+male\s+luna|"
+    r"male\s+lead|male\s+protagonist|gay\s+romance|omega|alpha\s+king)\b"
+)
+FEMALE_LEAD_PERSONA_PATTERN = re.compile(r"(?i)\b(heroine|female\s+lead|female\s+protagonist|big\s+female\s+lead)\b")
+FEMALE_PRONOUN_PERSONA_PATTERN = re.compile(r"(?i)\b(heroine|she|her|hers)\b")
+
+
+def infer_publish_persona(drama_title: str = "", outline: str = "") -> str:
+    source = " ".join([str(drama_title or ""), str(outline or "")])
+    if MALE_OR_BL_PERSONA_PATTERN.search(source):
+        return "male_or_bl_lead"
+    if FEMALE_LEAD_PERSONA_PATTERN.search(source):
+        return "female_lead"
+    return "unknown"
+
+
+def persona_adaptation_issues(video_id: str, viewer_text: str, drama_title: str = "", outline: str = "") -> list[str]:
+    persona = infer_publish_persona(drama_title, outline)
+    if persona != "male_or_bl_lead":
+        return []
+    forbidden = sorted({match.group(1).lower() for match in FEMALE_PRONOUN_PERSONA_PATTERN.finditer(viewer_text)})
+    if not forbidden:
+        return []
+    return [f"{video_id}:persona_gender_mismatch_for_male_or_bl_lead:{','.join(forbidden)}"]
+
+
+def pinned_first_sentence(text: str) -> str:
+    first_line = next((line.strip() for line in str(text or "").splitlines() if line.strip()), "")
+    if not first_line:
+        return ""
+    return re.split(r"(?<=[.!?])\s+", first_line, maxsplit=1)[0].strip()
 
 
 def complete_viral_outline(text: str) -> bool:
@@ -213,7 +258,18 @@ def validate_new_block(video_id: str, block: list[str], tracking_link: str, dram
         issues.append(f"{video_id}:pinned_comment_missing_visual_emoji_layout")
     if pinned and not DIRECTIONAL_CTA_EMOJI_PATTERN.search(pinned):
         issues.append(f"{video_id}:pinned_comment_missing_directional_cta_emoji")
+    pinned_opening = pinned_first_sentence(pinned)
+    if pinned and not pinned_opening:
+        issues.append(f"{video_id}:pinned_comment_first_sentence_missing")
+    if pinned_opening and "?" not in pinned_opening:
+        issues.append(f"{video_id}:pinned_comment_first_sentence_must_be_final_second_question")
+    if pinned_opening:
+        for pattern in PINNED_OPENING_TEMPLATE_PATTERNS:
+            if re.search(pattern, pinned_opening):
+                issues.append(f"{video_id}:pinned_comment_mechanical_opening_forbidden")
+                break
     viewer_text = "\n".join([desc, pinned])
+    issues.extend(persona_adaptation_issues(video_id, viewer_text, drama_title, outline))
     if generic_template_signal_count(viewer_text) >= 2:
         issues.append(f"{video_id}:publish_copy_template_too_repetitive")
     if RAW_MARKER_PATTERN.search(viewer_text):

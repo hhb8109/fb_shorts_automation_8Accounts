@@ -48,6 +48,10 @@ from validate_edit_continuity import (
     validate_video as validate_editorial_video,
 )
 from validate_publish_copy_structure import (
+    PINNED_OPENING_TEMPLATE_PATTERNS,
+    infer_publish_persona,
+    persona_adaptation_issues,
+    pinned_first_sentence,
     validate as validate_publish_copy_structure,
     validate_selected_scope as validate_selected_publish_copy_structure,
 )
@@ -510,7 +514,7 @@ FIXED_PINNED_REDIRECT_PATTERN = re.compile(
 PINNED_REDIRECT_HINTS = {
     # Last-resort fallback only. Local final-copy descriptions should provide
     # a stronger cut-specific 3rd sentence whenever possible.
-    "account_01": "The pinned comment has the payoff tied to her worst humiliation.",
+    "account_01": "The pinned comment has the payoff tied to the protagonist's worst humiliation.",
     "account_02": "The pinned comment has the regret scene that makes his excuses look pathetic.",
     "account_03": "The pinned comment has the hidden-identity receipt everyone missed.",
     "account_04": "The pinned comment has the face-slap moment that exposes the villain.",
@@ -2346,6 +2350,12 @@ def build_render_job(drama: DramaContext, account: AccountContext, selected_vide
                     if isinstance(final_copy, dict)
                     else []
                 )
+                drama_title_for_copy = drama_publish_title(job.get("drama", {}))
+                outline_for_copy = str(job.get("drama", {}).get("outline", "") or "")
+                expected_persona = infer_publish_persona(drama_title_for_copy, outline_for_copy)
+                recorded_persona = str(provenance.get("persona", "") or "").strip()
+                if expected_persona != "unknown" and recorded_persona != expected_persona:
+                    final_copy_issues.append(f"final_copy_persona_stale:{recorded_persona or 'missing'}_expected_{expected_persona}")
                 by_video = {
                     str(item.get("video_id", "")): item
                     for item in normalized_items
@@ -2357,6 +2367,21 @@ def build_render_job(drama: DramaContext, account: AccountContext, selected_vide
                     if not item:
                         final_copy_issues.append(f"{video.get('video_id')}:final_copy_missing")
                         continue
+                    desc_text = str(item.get("facebook_description_text", "")).strip()
+                    pinned_text = str(item.get("pinned_comment_text", "")).strip()
+                    opening = pinned_first_sentence(pinned_text)
+                    if not opening or "?" not in opening:
+                        final_copy_issues.append(f"{video.get('video_id')}:final_copy_pinned_opening_not_question")
+                    elif any(re.search(pattern, opening) for pattern in PINNED_OPENING_TEMPLATE_PATTERNS):
+                        final_copy_issues.append(f"{video.get('video_id')}:final_copy_pinned_opening_template_forbidden")
+                    final_copy_issues.extend(
+                        persona_adaptation_issues(
+                            str(video.get("video_id", "")),
+                            "\n".join([desc_text, pinned_text]),
+                            drama_title_for_copy,
+                            outline_for_copy,
+                        )
+                    )
                     video["facebook_description"] = str(item.get("facebook_description_text", "")).strip()
                     video["pinned_comment"] = str(item.get("pinned_comment_text", "")).strip()
                     video["hashtags"] = list(item.get("hashtags", []) or [])
@@ -5010,6 +5035,33 @@ def repair_publish_copy_only_delivery(
         return {"status": "blocked", "account_id": account.account_id, "blocking_issues": ["copy_only_repair_missing_current_export_qa_report"]}
     previous = read_json(previous_path)
     previous_blocking = [str(item) for item in previous.get("blocking_issues", []) or []]
+    if previous.get("status") == "passed":
+        current_publish_validation = validate_selected_publish_copy_structure(
+            publish_copy_path_for_drama(drama.drama_folder_name),
+            drama.tracking_link,
+            selected_video_ids,
+            account.account_id,
+        )
+        if current_publish_validation.get("status") != "passed":
+            previous_blocking = [
+                "publish_copy_structure_failed:"
+                + ",".join(current_publish_validation.get("issues", []) or ["unknown"])
+            ]
+        else:
+            cleanup_path = qa_dir / "jianying_draft_cleanup_report.json"
+            originality_path = qa_dir / "originality_qa_report.json"
+            cleanup = read_json(cleanup_path) if cleanup_path.exists() else previous.get("jianying_draft_cleanup", {})
+            originality = read_json(originality_path) if originality_path.exists() else {}
+            return {
+                "status": "passed",
+                "account_id": account.account_id,
+                "delivery_report": previous,
+                "originality_report": originality,
+                "jianying_draft_cleanup": cleanup,
+                "copy_only_repair": {"status": "skipped_already_passed"},
+            }
+    if previous.get("status") == "passed" and previous_blocking:
+        previous = {**previous, "status": "failed", "blocking_issues": previous_blocking}
     if previous.get("status") == "passed":
         cleanup_path = qa_dir / "jianying_draft_cleanup_report.json"
         originality_path = qa_dir / "originality_qa_report.json"
