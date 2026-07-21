@@ -5160,6 +5160,7 @@ def main() -> int:
     dramas = new_drama_names() if args.all_new_dramas else [args.drama]
     if not dramas or not dramas[0]:
         raise SystemExit("Provide --drama or --all-new-dramas. No new inbox dramas were found.")
+    request_payload: dict[str, Any] = {}
     selected_modes = [args.execute, args.draft_only, args.copy_only_repair]
     if sum(1 for item in selected_modes if item) > 1:
         raise SystemExit("Choose only one of --execute, --draft-only, or --copy-only-repair.")
