@@ -87,6 +87,34 @@ def persona_terms(persona: str) -> dict[str, str]:
     return {"lead_subject": "the protagonist", "lead_object": "the protagonist", "lead_label": "protagonist"}
 
 
+DESCRIPTION_DIMENSIONS = {
+    1: "protagonist_crisis",
+    2: "protagonist_crisis",
+    3: "counterattack_reversal",
+    4: "counterattack_reversal",
+    5: "powerful_protector",
+    6: "powerful_protector",
+    7: "suspense_question",
+    8: "suspense_question",
+}
+
+DANGLING_FRAGMENT_ENDINGS = {
+    "a", "an", "and", "are", "as", "at", "be", "because", "before", "but", "by",
+    "for", "from", "had", "has", "have", "he", "her", "him", "his", "i", "if",
+    "in", "into", "is", "it", "me", "my", "of", "on", "or", "our", "she",
+    "that", "the", "their", "then", "they", "this", "to", "was", "we", "were",
+    "what", "when", "while", "who", "with", "you", "your",
+}
+
+UNIVERSAL_LAST_BEATS = [
+    "the jaw-dropping moment when the table completely turned",
+    "the exact second the ultimate trap was sprung",
+    "the final-second reveal that made every lie feel dangerous",
+    "the point where the whole room realized payback had already started",
+    "the cliffhanger moment that turns the betrayal into a full power shift",
+]
+
+
 def load_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(value, dict):
@@ -134,6 +162,122 @@ def quote_fragment(value: str, max_words: int = 12) -> str:
     if len(words) > max_words:
         text = " ".join(words[:max_words]).strip(" ,;:")
     return text or "the verified scene"
+
+
+def phrase_is_complete(value: str) -> bool:
+    words = re.findall(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)?", str(value or ""))
+    if len(words) < 5:
+        return False
+    if words[-1].lower() in DANGLING_FRAGMENT_ENDINGS:
+        return False
+    return bool(re.search(r"[A-Za-z]", str(value or "")))
+
+
+def semantic_scene_phrase(value: str, video_id: str, account_id: str, role: str) -> str:
+    text = quote_fragment(value, 14)
+    if phrase_is_complete(text):
+        return text
+    seed = video_number(video_id) + int(re.search(r"(\d+)$", account_id).group(1))
+    if role == "last":
+        return UNIVERSAL_LAST_BEATS[seed % len(UNIVERSAL_LAST_BEATS)]
+    if role == "first":
+        return [
+            "a public humiliation that nobody in the room tried to stop",
+            "the toxic setup that pushed the protagonist into survival mode",
+            "a betrayal so blatant it practically begged for payback",
+            "the moment the old power game started turning cruel",
+        ][seed % 4]
+    return [
+        "the pressure point where the lies started cracking",
+        "the confrontation that made the whole room choose sides",
+        "the power move that dragged every secret into the open",
+        "the messy escalation that made forgiveness feel impossible",
+    ][seed % 4]
+
+
+def character_profile(about_text: str, persona: str) -> dict[str, Any]:
+    synopsis_match = re.search(r"(?:剧情大纲|outline|synopsis|story)[：:]\s*(.+?)(?:\n\S|$)", about_text, re.I | re.S)
+    source = synopsis_match.group(1) if synopsis_match else about_text
+    names = []
+    for name in re.findall(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\b", source):
+        if name in {"Download", "MoboReels", "Watch", "Continue", "Heartbroken", "Through", "With", "This", "But"}:
+            continue
+        if any(part in {"With", "But", "Through", "Heartbroken"} for part in name.split()):
+            continue
+        if name not in names:
+            names.append(name)
+    terms = persona_terms(persona)
+    lead_name = names[0] if names else terms["lead_label"]
+    ally_candidates = []
+    for pattern in (
+        r"\b(?:boss|billionaire boss|billionaire|prince|lycan prince|elusive|alpha)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b",
+        r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+(?:stepped in|crashed|protect(?:ed|s)?|pins? a|dropped to one knee)\b",
+    ):
+        for match in re.finditer(pattern, source, re.I):
+            candidate = match.group(1).strip()
+            if candidate in names and candidate != lead_name and candidate not in ally_candidates:
+                ally_candidates.append(candidate)
+    villain_candidates = []
+    for preferred in ("Dan", "Liam", "Kael", "Sebastian"):
+        if preferred in names and re.search(rf"\b{re.escape(preferred)}\b", source):
+            if re.search(rf"\b{re.escape(preferred)}\b(?:\s+in\s+bed|\s+soaked|\s+rejected|\s+wouldn't\s+stop\s+begging|\s+gave)", source, re.I):
+                villain_candidates.append(preferred)
+                break
+    for pattern in (
+        r"\b(?:husband|fianc\S*|mate|ex|cousin|mistress)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b",
+        r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+in\s+bed\b",
+        r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+(?:wouldn't stop begging|soaked|rejected|staged|blackmailing|circled back)\b",
+    ):
+        for match in re.finditer(pattern, source, re.I):
+            candidate = match.group(1).strip()
+            if candidate in names and candidate != lead_name and candidate not in villain_candidates:
+                villain_candidates.append(candidate)
+    ally_name = ally_candidates[0] if ally_candidates else ("the powerful protector" if persona != "unknown" else "the mysterious ally")
+    villain_name = villain_candidates[0] if villain_candidates else (names[1] if len(names) > 1 else "the villain")
+    return {
+        "allowed_names": names,
+        "lead_name": lead_name,
+        "ally_name": ally_name,
+        "villain_name": villain_name,
+        **terms,
+    }
+
+
+def build_description_sentences(
+    account_id: str,
+    video_id: str,
+    first_text: str,
+    middle_text: str,
+    last_text: str,
+    profile: dict[str, Any],
+) -> tuple[str, str, str, str]:
+    account_number = int(re.search(r"(\d+)$", account_id).group(1)) if re.search(r"(\d+)$", account_id) else 1
+    dimension = DESCRIPTION_DIMENSIONS.get(account_number, "suspense_question")
+    lead = profile["lead_name"]
+    villain = profile["villain_name"]
+    ally = profile["ally_name"]
+    lead_object = profile["lead_object"]
+    if dimension == "protagonist_crisis":
+        s1 = f"The toxic audacity of {villain} pushing this betrayal while {lead} is stuck in {first_text} makes the whole cut feel personal."
+    elif dimension == "counterattack_reversal":
+        s1 = f"{lead} turns {first_text} into a full-blown counterattack, and by {middle_text}, the old power game is already cracking."
+    elif dimension == "powerful_protector":
+        s1 = f"When {ally} steps into {middle_text} to protect {lead_object}, the entire room realizes the game is officially over."
+    else:
+        s1 = f"{villain} thought the damage was buried for good, but who survives when {last_text} hits the final second?"
+    s2 = f"The cut escalates through {middle_text}, then swerves into {last_text} without handing the audience a clean answer."
+    s3 = f"The pinned comment breaks down why {last_text} is the cliffhanger everyone should be arguing about."
+    return sentence_text(s1, "This cut turns a verified betrayal into a full short-drama crisis."), sentence_text(s2, "The same fight keeps escalating from the selected evidence."), sentence_text(s3, "The pinned comment has the final cliffhanger receipt."), dimension
+
+
+def build_pinned_comment(first_text: str, last_text: str, link: str, profile: dict[str, Any]) -> str:
+    lead = profile["lead_name"]
+    ally = profile["ally_name"]
+    return "\n".join([
+        f"😭🔥 {lead} being dragged through {first_text} is exactly the kind of betrayal that makes the payback feel earned.",
+        f"💅👑 Can {lead} really survive {last_text}, or is {ally} about to double down on the revenge?",
+        f"🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {link}",
+    ])
 
 
 def video_number(video_id: str) -> int:
@@ -191,7 +335,13 @@ def choose_story_tags(video: dict[str, Any], account_id: str = "") -> list[str]:
     return [tag for tag in candidates[:2] if tag not in tail] + tail
 
 
-def build_copy_item(video: dict[str, Any], account_id: str, link: str, persona: str = "unknown") -> dict[str, Any]:
+def build_copy_item(
+    video: dict[str, Any],
+    account_id: str,
+    link: str,
+    persona: str = "unknown",
+    profile: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     items = evidence_items(video)
     if not items:
         raise ValueError(f"{account_id}:{video.get('video_id')}:final_edit_evidence_empty")
@@ -201,31 +351,23 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str, persona: 
     first_quote = evidence_quote(first)
     middle_quote = evidence_quote(middle)
     last_quote = evidence_quote(last)
-    first_text = quote_fragment(first_quote)
-    middle_text = quote_fragment(middle_quote)
-    last_text = quote_fragment(last_quote)
+    first_text = semantic_scene_phrase(first_quote, str(video.get("video_id") or ""), account_id, "first")
+    middle_text = semantic_scene_phrase(middle_quote, str(video.get("video_id") or ""), account_id, "middle")
+    last_text = semantic_scene_phrase(last_quote, str(video.get("video_id") or ""), account_id, "last")
     first_id = str(first["evidence_id"])
     middle_id = str(middle["evidence_id"])
     last_id = str(last["evidence_id"])
     video_id = str(video.get("video_id") or "")
-    account_number = int(re.search(r"(\d+)$", account_id).group(1)) if re.search(r"(\d+)$", account_id) else 1
-    frame_index = (account_number + video_number(video_id)) % len(DESCRIPTION_FRAMES)
-    frame = DESCRIPTION_FRAMES[frame_index]
-    format_values = {"first": first_text, "middle": middle_text, "last": last_text, **persona_terms(persona)}
-    sentence_1 = sentence_text(frame[0].format(**format_values), "This cut opens on a verified confrontation.")
-    sentence_2 = sentence_text(frame[1].format(**format_values), "The same fight keeps escalating from the selected evidence.")
-    sentence_3 = sentence_text(frame[2].format(**format_values), "The pinned comment has the final cliffhanger receipt.")
-    emotion, context, cta, verb = EMOTION_BY_ACCOUNT.get(account_id, EMOTION_BY_ACCOUNT["account_01"])
-    pinned_text = PINNED_FRAMES[frame_index].format(
-        emotion=emotion,
-        context=context,
-        cta=cta,
-        verb=verb,
-        link=link,
-        first=first_text,
-        last=last_text,
-        **persona_terms(persona),
+    profile = profile or {**persona_terms(persona), "lead_name": persona_terms(persona)["lead_label"], "ally_name": "the powerful ally", "villain_name": "the villain", "allowed_names": []}
+    sentence_1, sentence_2, sentence_3, dimension = build_description_sentences(
+        account_id,
+        video_id,
+        first_text,
+        middle_text,
+        last_text,
+        profile,
     )
+    pinned_text = build_pinned_comment(first_text, last_text, link, profile)
     return {
         "account_id": account_id,
         "video_id": video_id,
@@ -248,11 +390,18 @@ def build_copy_item(video: dict[str, Any], account_id: str, link: str, persona: 
         "hashtags": choose_story_tags(video, account_id),
         "comment_interaction_pack": {
             "debate_question": f"Was {last_quote} the moment everything turned?",
-            "team_comment": "Team protagonist or team payback?",
+            "team_comment": f"Team {profile['lead_name']} or team payback?",
             "reaction_comment": "That last look did not feel over.",
             "prediction_comment": "The next scene has to answer who pays first.",
             "character_stance_comment": "I am not forgiving that public humiliation.",
             "reply_seed": "The evidence in this cut says the fight is not finished.",
+        },
+        "copy_generation_dimension": dimension,
+        "copy_character_alignment": {
+            "allowed_names": profile.get("allowed_names", []),
+            "lead_name": profile.get("lead_name", ""),
+            "ally_name": profile.get("ally_name", ""),
+            "villain_name": profile.get("villain_name", ""),
         },
     }
 
@@ -322,8 +471,9 @@ def main() -> int:
     if not link:
         raise RuntimeError("Missing actual tracking link in about.txt")
     persona = infer_publish_persona(args.drama, about_text)
+    profile = character_profile(about_text, persona)
     copy_items = [
-        build_copy_item(video, args.account, link, persona)
+        build_copy_item(video, args.account, link, persona, profile)
         for video in evidence.get("videos", []) or []
         if isinstance(video, dict) and str(video.get("account_id")) == args.account
     ]
@@ -343,6 +493,7 @@ def main() -> int:
             "evidence_path": str(evidence_path).replace("\\", "/"),
             "evidence_sha256": evidence_sha256,
             "persona": persona,
+            "character_alignment": profile,
         },
     }
     write_json(output_path, final_payload)

@@ -48,10 +48,9 @@ from validate_edit_continuity import (
     validate_video as validate_editorial_video,
 )
 from validate_publish_copy_structure import (
-    PINNED_OPENING_TEMPLATE_PATTERNS,
     infer_publish_persona,
     persona_adaptation_issues,
-    pinned_first_sentence,
+    pinned_comment_protocol_issues,
     validate as validate_publish_copy_structure,
     validate_selected_scope as validate_selected_publish_copy_structure,
 )
@@ -2369,11 +2368,13 @@ def build_render_job(drama: DramaContext, account: AccountContext, selected_vide
                         continue
                     desc_text = str(item.get("facebook_description_text", "")).strip()
                     pinned_text = str(item.get("pinned_comment_text", "")).strip()
-                    opening = pinned_first_sentence(pinned_text)
-                    if not opening or "?" not in opening:
-                        final_copy_issues.append(f"{video.get('video_id')}:final_copy_pinned_opening_not_question")
-                    elif any(re.search(pattern, opening) for pattern in PINNED_OPENING_TEMPLATE_PATTERNS):
-                        final_copy_issues.append(f"{video.get('video_id')}:final_copy_pinned_opening_template_forbidden")
+                    final_copy_issues.extend(
+                        pinned_comment_protocol_issues(
+                            str(video.get("video_id", "")),
+                            pinned_text,
+                            str(job.get("tracking_link", "")),
+                        )
+                    )
                     final_copy_issues.extend(
                         persona_adaptation_issues(
                             str(video.get("video_id", "")),

@@ -87,6 +87,11 @@ AUTHORIZED_HASHTAGS = frozenset({
 
 GENERIC_TEMPLATE_PATTERNS = (
     r"^this\s+.+?\s+cut\s+opens\s+on\b",
+    r"^this\s+cut\s+throws\s+the\s+first\s+toxic\s+receipt\s+fast\b",
+    r"^nobody\s+in\s+this\s+toxic\s+scene\s+gets\s+to\s+look\s+innocent\b",
+    r"^the\s+opening\s+humiliation\s+makes\s+the\s+whole\s+cut\s+feel\s+personal\b",
+    r"^this\s+account'?s\s+cut\s+puts\s+toxic\s+audacity\s+on\s+screen\b",
+    r"^the\s+drama\s+opens\s+like\s+a\s+toxic\s+receipt\b",
     r"\bthen\s+.+?\s+pushes\s+the\s+same\s+fight\s+toward\b",
     r"^drop\s+your\s+verdict\s+in\s+the\s+pinned\s+comment\b",
     r"^that\s+last\s+beat\s+is\s+nasty\b",
@@ -95,6 +100,12 @@ GENERIC_TEMPLATE_PATTERNS = (
     r"\bthis\s+is\s+the\s+scene\s+i\s+would\s+argue\s+about\b",
     r"\bthat\s+ending\s+is\s+not\s+small\b",
     r"\bthe\s+earlier\s+evidence\s+already\s+made\s+this\s+conflict\s+impossible\s+to\s+ignore\b",
+)
+
+BROKEN_DIALOGUE_FINGERPRINT_PATTERNS = (
+    r"(?i)\bi\s+didn'?t\s+know\b",
+    r"(?i)\bmake\s+(?:her|him|them)\s+do\s+it\b",
+    r"(?i):\s*(?:[A-Za-z']+\s+){0,3}(?:a|an|and|are|as|at|be|but|by|for|from|had|has|have|he|her|him|his|i|if|in|into|is|it|me|my|of|on|or|she|that|the|their|then|they|this|to|was|we|were|what|when|while|who|with|you|your)[.!?]?$",
 )
 
 PINNED_OPENING_TEMPLATE_PATTERNS = (
@@ -137,6 +148,54 @@ def pinned_first_sentence(text: str) -> str:
     if not first_line:
         return ""
     return re.split(r"(?<=[.!?])\s+", first_line, maxsplit=1)[0].strip()
+
+
+def pinned_comment_protocol_issues(video_id: str, pinned: str, tracking_link: str = "") -> list[str]:
+    issues: list[str] = []
+    lines = [line.strip() for line in str(pinned or "").splitlines() if line.strip()]
+    if len(lines) != 3:
+        issues.append(f"{video_id}:pinned_comment_must_be_exact_3_part_conversion_loop")
+        return issues
+    if not lines[0].startswith("😭🔥"):
+        issues.append(f"{video_id}:pinned_comment_part1_must_start_pain_emoji")
+    if "?" in lines[0]:
+        issues.append(f"{video_id}:pinned_comment_part1_must_be_pain_recap_not_question")
+    if not lines[1].startswith("💅👑"):
+        issues.append(f"{video_id}:pinned_comment_part2_must_start_contrast_emoji")
+    if "?" not in lines[1]:
+        issues.append(f"{video_id}:pinned_comment_part2_must_be_final_second_fomo_question")
+    if not lines[2].startswith("🚨👇✨"):
+        issues.append(f"{video_id}:pinned_comment_part3_must_start_cta_arrow_emoji")
+    if tracking_link and tracking_link not in lines[2]:
+        issues.append(f"{video_id}:pinned_comment_part3_missing_tracking_link")
+    return issues
+
+
+def account_number_from_id(account_id: str = "") -> int:
+    match = re.search(r"(\d+)$", str(account_id or ""))
+    return int(match.group(1)) if match else 0
+
+
+def description_dimension_issues(video_id: str, first_sentence: str, account_id: str = "") -> list[str]:
+    account_number = account_number_from_id(account_id)
+    if account_number in {1, 2} and not re.search(r"(?i)\btoxic\s+audacity\b|\btrapped\b|\bsuffers?\b|\bbetrayal\b", first_sentence):
+        return [f"{video_id}:description_first_sentence_wrong_account_dimension_protagonist_crisis"]
+    if account_number in {3, 4} and not re.search(r"(?i)\bturns?\b.*\b(counterattack|revenge|power|cracking)\b|\bripped\b|\bclaim\b", first_sentence):
+        return [f"{video_id}:description_first_sentence_wrong_account_dimension_counterattack"]
+    if account_number in {5, 6} and not re.search(r"(?i)\bwhen\b.*\bsteps?\b.*\bprotect\b|\bprotect(?:s|ed|ing)?\b.*\bover\b", first_sentence):
+        return [f"{video_id}:description_first_sentence_wrong_account_dimension_powerful_protector"]
+    if account_number in {7, 8} and "?" not in first_sentence:
+        return [f"{video_id}:description_first_sentence_wrong_account_dimension_suspense_question"]
+    return []
+
+
+def broken_dialogue_fingerprint_issues(video_id: str, viewer_text: str) -> list[str]:
+    issues = []
+    for pattern in BROKEN_DIALOGUE_FINGERPRINT_PATTERNS:
+        if re.search(pattern, viewer_text):
+            issues.append(f"{video_id}:broken_dialogue_fingerprint_forbidden")
+            break
+    return issues
 
 
 def complete_viral_outline(text: str) -> bool:
@@ -201,7 +260,14 @@ def _section_lines(block: list[str], heading: str, next_headings: tuple[str, ...
     return [line.strip() for line in block[start:end] if line.strip()]
 
 
-def validate_new_block(video_id: str, block: list[str], tracking_link: str, drama_title: str = "", outline: str = "") -> tuple[list[str], str]:
+def validate_new_block(
+    video_id: str,
+    block: list[str],
+    tracking_link: str,
+    drama_title: str = "",
+    outline: str = "",
+    account_id: str = "",
+) -> tuple[list[str], str]:
     issues: list[str] = []
     if not block or block[0].strip().rstrip(":") != video_id:
         issues.append(f"{video_id}:line1_video_id_failed")
@@ -236,6 +302,7 @@ def validate_new_block(video_id: str, block: list[str], tracking_link: str, dram
     if len(description_sentences) != 3:
         issues.append(f"{video_id}:video_description_not_3_sentences")
     if description_sentences:
+        issues.extend(description_dimension_issues(video_id, description_sentences[0], account_id))
         last_sentence = description_sentences[-1].lower()
         for phrase in GENERIC_REDIRECT_PHRASES:
             if phrase in last_sentence:
@@ -261,15 +328,15 @@ def validate_new_block(video_id: str, block: list[str], tracking_link: str, dram
     pinned_opening = pinned_first_sentence(pinned)
     if pinned and not pinned_opening:
         issues.append(f"{video_id}:pinned_comment_first_sentence_missing")
-    if pinned_opening and "?" not in pinned_opening:
-        issues.append(f"{video_id}:pinned_comment_first_sentence_must_be_final_second_question")
     if pinned_opening:
         for pattern in PINNED_OPENING_TEMPLATE_PATTERNS:
             if re.search(pattern, pinned_opening):
                 issues.append(f"{video_id}:pinned_comment_mechanical_opening_forbidden")
                 break
+    issues.extend(pinned_comment_protocol_issues(video_id, pinned, tracking_link))
     viewer_text = "\n".join([desc, pinned])
     issues.extend(persona_adaptation_issues(video_id, viewer_text, drama_title, outline))
+    issues.extend(broken_dialogue_fingerprint_issues(video_id, viewer_text))
     if generic_template_signal_count(viewer_text) >= 2:
         issues.append(f"{video_id}:publish_copy_template_too_repetitive")
     if RAW_MARKER_PATTERN.search(viewer_text):
@@ -324,7 +391,7 @@ def validate_selected_scope(path: Path, tracking_link: str, expected_video_ids: 
         if video_id not in expected_video_ids:
             continue
         if "## Video Description" in block:
-            block_issues, copy = validate_new_block(video_id, block, tracking_link)
+            block_issues, copy = validate_new_block(video_id, block, tracking_link, account_id=account_id)
             issues.extend(f"{account_id}:{item}" for item in block_issues)
             current_copies[video_id] = copy
             continue
@@ -343,7 +410,7 @@ def validate_selected_scope(path: Path, tracking_link: str, expected_video_ids: 
         other_copies = {}
         for other_video_id, other_block in split_video_blocks(other_section, video_ids):
             if "## Video Description" in other_block:
-                _, other_copy = validate_new_block(other_video_id, other_block, tracking_link)
+                _, other_copy = validate_new_block(other_video_id, other_block, tracking_link, account_id=other_account)
                 other_copies[other_video_id] = other_copy
             elif len(other_block) >= 3:
                 other_copies[other_video_id] = other_block[2].strip()
@@ -361,7 +428,7 @@ def validate_selected_scope(path: Path, tracking_link: str, expected_video_ids: 
         for other_video_id, other_block in split_video_blocks(other_section, video_ids):
             other_copy = ""
             if "## Video Description" in other_block:
-                _, other_copy = validate_new_block(other_video_id, other_block, tracking_link)
+                _, other_copy = validate_new_block(other_video_id, other_block, tracking_link, account_id=other_account)
             elif len(other_block) >= 3:
                 other_copy = other_block[2].strip()
             other_sig = pinned_redirect_signature(other_copy)
@@ -408,7 +475,8 @@ def validate(path: Path, tracking_link: str, video_ids: list[str] | None = None)
             issues.append(f"missing_block:{video_id}")
             continue
         if "## Video Description" in block:
-            block_issues, copy = validate_new_block(video_id, block, tracking_link, drama_title, outline)
+            account_id = f"account_{index // len(video_ids) + 1:02d}"
+            block_issues, copy = validate_new_block(video_id, block, tracking_link, drama_title, outline, account_id=account_id)
             issues.extend(block_issues)
             tag_sig = hashtag_signature_from_block(block)
             if tag_sig:

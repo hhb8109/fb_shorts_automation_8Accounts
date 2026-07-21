@@ -16,18 +16,16 @@ GOOD_BLOCK = f"""{VIDEO_ID}
 
 ## Video Description
 ✅Watch👉{TRACKING}
-Sebastian really carried Violet out like a hero while Olivia was still bleeding under that church rubble 😡!
+When Alistair steps into the ruined church to protect Olivia, the entire Miller room realizes the game is officially over 😡!
 Then this ignored wife stopped begging, exposed the fake-saint mistress, and made the whole Miller room choke on the truth.
 The pinned comment has the church-collapse betrayal that made everyone pick sides.
 
 #ToxicHusband #FaceSlap #ShortDrama #DramaReels #MiniSeries
 
 ## Pinned Comment
-After that final-second rescue, who still thinks Sebastian can talk his way out of choosing Violet? 😭🔥
-That was not love, that was public humiliation with dust and blood on top. 🩸💥
-
-🚨 Binge the full uncut betrayal here 👇✨
-🔗 {TRACKING}
+😭🔥 Olivia getting left under that church rubble is exactly why this betrayal feels unforgivable.
+💅👑 Can Olivia survive the final-second rescue, or is Sebastian about to make the fallout even worse?
+🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {TRACKING}
 """.splitlines()
 
 BAD_FIXED_CTA = f"""{VIDEO_ID}
@@ -111,6 +109,38 @@ That public chain scene already made the betrayal impossible to dodge. 🐺💥
 🔗 {TRACKING}
 """.splitlines()
 
+BAD_BROKEN_DIALOGUE = f"""short_001
+
+## Video Description
+✅Watch👉{TRACKING}
+The toxic audacity of Dan pushing betrayal while Blair is trapped in I didn't know makes the whole cut feel personal.
+The cut escalates through the confrontation that made the whole room choose sides, then swerves into the final-second reveal that made every lie feel dangerous.
+The pinned comment breaks down why the final-second reveal is the cliffhanger everyone should be arguing about.
+
+#BetrayalDrama #HiddenIdentity #ShortDrama #DramaReels #MiniSeries
+
+## Pinned Comment
+😭🔥 Blair getting dragged through I didn't know is exactly why this betrayal feels unforgivable.
+💅👑 Can Blair survive the final-second reveal, or is Roman about to double down on revenge?
+🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {TRACKING}
+""".splitlines()
+
+BAD_ACCOUNT_DIMENSION = f"""short_001
+
+## Video Description
+✅Watch👉{TRACKING}
+The toxic audacity of Dan pushing betrayal while Blair is trapped in public humiliation makes the whole cut feel personal.
+The cut escalates through the confrontation that made the whole room choose sides, then swerves into the final-second reveal that made every lie feel dangerous.
+The pinned comment breaks down why the final-second reveal is the cliffhanger everyone should be arguing about.
+
+#BetrayalDrama #HiddenIdentity #ShortDrama #DramaReels #MiniSeries
+
+## Pinned Comment
+😭🔥 Blair getting dragged through public humiliation is exactly why this betrayal feels unforgivable.
+💅👑 Can Blair survive the final-second reveal, or is Roman about to double down on revenge?
+🚨👇✨ Binge the full episodes 4-100 here to find out! Watch now ➔ {TRACKING}
+""".splitlines()
+
 
 def check_case(
     name: str,
@@ -120,8 +150,9 @@ def check_case(
     video_id: str = VIDEO_ID,
     drama_title: str = "",
     outline: str = "",
+    account_id: str = "",
 ) -> dict:
-    issues, _copy = validate_new_block(video_id, block, TRACKING, drama_title, outline)
+    issues, _copy = validate_new_block(video_id, block, TRACKING, drama_title, outline, account_id=account_id)
     passed = not issues
     ok = passed == should_pass and (not expected_issue_fragment or any(expected_issue_fragment in issue for issue in issues))
     return {"name": name, "ok": ok, "passed": passed, "issues": issues}
@@ -131,7 +162,7 @@ def run() -> dict:
     contract = json.loads((ROOT / "configs" / "formal_production_contract.json").read_text(encoding="utf-8"))
     deliver_source = (ROOT / "scripts" / "deliver_accounts.py").read_text(encoding="utf-8-sig")
     cases = [
-        check_case("good_emoji_gossip_copy_passes", GOOD_BLOCK, True),
+        check_case("good_emoji_gossip_copy_passes", GOOD_BLOCK, True, account_id="account_05"),
         check_case("fixed_cta_template_fails", BAD_FIXED_CTA, False, "fixed_pinned_comment_redirect_template_forbidden"),
         check_case("raw_marker_fails", BAD_RAW_MARKER, False, "raw_internal_marker"),
         check_case("generic_redirect_fails", BAD_GENERIC, False, "generic_pinned_comment_redirect_forbidden"),
@@ -143,6 +174,7 @@ def run() -> dict:
             video_id="short_001",
             drama_title="The First Male Luna Rose From Chains",
             outline="A BL werewolf drama about a first male luna who rises from chains.",
+            account_id="account_03",
         ),
         check_case(
             "mechanical_pinned_opening_fails",
@@ -152,6 +184,27 @@ def run() -> dict:
             video_id="short_001",
             drama_title="The First Male Luna Rose From Chains",
             outline="A BL werewolf drama about a first male luna who rises from chains.",
+            account_id="account_07",
+        ),
+        check_case(
+            "broken_dialogue_fingerprint_fails",
+            BAD_BROKEN_DIALOGUE,
+            False,
+            "broken_dialogue_fingerprint_forbidden",
+            video_id="short_001",
+            drama_title="His Secretary By Day, His Secret By Night",
+            outline="Blair discovers Dan and Laura before Roman protects her from the office scandal.",
+            account_id="account_01",
+        ),
+        check_case(
+            "account_dimension_mismatch_fails",
+            BAD_ACCOUNT_DIMENSION,
+            False,
+            "description_first_sentence_wrong_account_dimension_counterattack",
+            video_id="short_001",
+            drama_title="His Secretary By Day, His Secret By Night",
+            outline="Blair discovers Dan and Laura before Roman protects her from the office scandal.",
+            account_id="account_03",
         ),
         {
             "name": "copy_only_repair_revalidates_previous_passed_description",
@@ -159,7 +212,7 @@ def run() -> dict:
             and contract["copy_only_repair_contract"]["previous_passed_video_qa_must_not_skip_copy_repair_when_active_publish_copy_rules_fail"]
             and "current_publish_validation = validate_selected_publish_copy_structure" in deliver_source
             and "final_copy_persona_stale" in deliver_source
-            and "final_copy_pinned_opening_not_question" in deliver_source
+            and "pinned_comment_protocol_issues" in deliver_source
             and "copy_only_repair\": {\"status\": \"skipped_already_passed\"}" in deliver_source,
             "passed": True,
             "issues": [],

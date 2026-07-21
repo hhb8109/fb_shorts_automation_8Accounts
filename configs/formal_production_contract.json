@@ -1,6 +1,6 @@
 {
   "ruleset_name": "formal_production_contract",
-  "version": "2026-07-21-publish-copy-persona-guard-v20",
+  "version": "2026-07-22-universal-copy-matrix-v21",
   "status": "active",
   "priority": "This contract is the production source of truth when it conflicts with legacy Markdown, old plans, old render jobs, or fallback prompt strings.",
   "scope": {
@@ -302,6 +302,28 @@
         "hers"
       ],
       "rigid_template_copy_forbidden": true,
+      "eight_account_first_sentence_randomized_dimension_matrix_required": true,
+      "account_first_sentence_dimensions": {
+        "account_01": "protagonist_crisis_or_pain_accusation",
+        "account_02": "protagonist_crisis_or_pain_accusation",
+        "account_03": "counterattack_reversal_or_transformation",
+        "account_04": "counterattack_reversal_or_transformation",
+        "account_05": "powerful_protector_or_backer_enters",
+        "account_06": "powerful_protector_or_backer_enters",
+        "account_07": "suspense_reversal_or_viewer_question",
+        "account_08": "suspense_reversal_or_viewer_question"
+      },
+      "fixed_first_sentence_frames_forbidden": [
+        "The opening humiliation makes the whole cut feel personal",
+        "This account's cut puts toxic audacity on screen immediately",
+        "The drama opens like a toxic receipt",
+        "This cut throws the first toxic receipt fast",
+        "Nobody in this toxic scene gets to look innocent"
+      ],
+      "broken_dialogue_fingerprint_forbidden": true,
+      "incomplete_last_second_quote_must_be_rewritten_as_emotional_context": true,
+      "character_name_alignment_must_use_about_txt_name_database": true,
+      "unknown_or_misheard_character_names_are_blocking": true,
       "watch_line_required": true,
       "watch_line_format": "✅Watch👉{tracking_link}",
       "watch_line_position": "first non-empty line immediately below ## Video Description",
@@ -322,7 +344,14 @@
       "unique_per_account_video": true,
       "near_duplicate_first_120_chars_blocking": true,
       "must_reference_selected_cut_evidence": true,
-      "first_sentence_must_be_final_second_cliffhanger_question": true,
+      "three_part_conversion_loop_required": true,
+      "part_1_must_start_with": "😭🔥",
+      "part_1_role": "core story pain recap that reopens the viewer's sense of injustice",
+      "part_2_must_start_with": "💅👑",
+      "part_2_role": "final-second FOMO cliffhanger question",
+      "part_3_must_start_with": "🚨👇✨",
+      "part_3_role": "native short-drama CTA with actual tracking link",
+      "first_sentence_must_be_final_second_cliffhanger_question": false,
       "mechanical_opening_fragments_forbidden": [
         "That last beat is nasty:",
         "I am stuck on this part:",

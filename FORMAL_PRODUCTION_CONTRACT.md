@@ -84,7 +84,9 @@ unique emoji-anchored evidence-grounded comment with tracking link
 ```
 
 - Before any publish copy is generated, the drama outline/about/title/final evidence must be checked for persona and genre. Female terms such as `heroine`, `she`, and `her` are allowed only for source-confirmed female-lead dramas; male-lead and BL dramas must use `hero`, `protagonist`, `male lead`, `he`, or `him`.
-- Rigid publish-copy templates are blocking. Pinned Comment may not start with fragments such as `That last beat is nasty:` and its first sentence must be a question aimed at the final-second cliffhanger.
+- Rigid publish-copy templates are blocking. Same-video account descriptions must use the 8-account first-sentence dimension matrix: accounts 1-2 protagonist crisis, 3-4 counterattack/reversal, 5-6 powerful protector/backer, 7-8 suspense question.
+- Broken subtitle fragments or incomplete last-second quotes must be rewritten into complete emotional context; unknown or misheard names outside about.txt are blocking.
+- Pinned Comment must be the three-part conversion loop: `😭🔥` pain recap, `💅👑` final-second FOMO question, and `🚨👇✨` CTA with the actual tracking link.
 
 Copy failures are repaired as copy-only failures. Passed video exports must not be recut or re-exported just to repair copy.
 
