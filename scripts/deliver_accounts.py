@@ -3467,11 +3467,33 @@ def recover_misdirected_export(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         shutil.move(str(source), str(output_path))
-        return True, f"recovered_misdirected_export:{source}"
+        cleanup_note = cleanup_misdirected_export_parent(source.parent, draft_name)
+        suffix = f";{cleanup_note}" if cleanup_note else ""
+        return True, f"recovered_misdirected_export:{source}{suffix}"
     except PermissionError as exc:
         if output_path.is_file() and output_path.stat().st_size > 1_000_000:
             return True, f"recovered_misdirected_export_copy_exists_source_locked:{source}:{exc}"
         raise
+
+
+def cleanup_misdirected_export_parent(parent: Path, draft_name: str) -> str:
+    """Remove Jianying 5.9's mistaken one-off export folder after recovery."""
+    try:
+        resolved = parent.resolve()
+    except OSError:
+        return ""
+    d_root = Path("D:/").resolve()
+    if resolved.parent != d_root:
+        return ""
+    normalized_parent = re.sub(r"[^A-Za-z0-9_]+", "_", resolved.name).lower()
+    normalized_draft = re.sub(r"[^A-Za-z0-9_]+", "_", draft_name).lower()
+    if not normalized_parent.startswith(normalized_draft[:40]):
+        return ""
+    try:
+        shutil.rmtree(resolved)
+        return f"cleaned_misdirected_export_dir:{resolved}"
+    except Exception as exc:
+        return f"misdirected_export_dir_cleanup_failed:{resolved}:{type(exc).__name__}:{exc}"
 
 
 def export_draft(
