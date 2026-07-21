@@ -92,3 +92,10 @@ Copy failures are repaired as copy-only failures. Passed video exports must not 
 - The final `Full episode` group ends before the black CTA.
 - Draft metadata and root index repair are mandatory.
 - Completion requires final QA, originality QA, publish-copy QA, and successful draft cleanup.
+
+## Repository Maintenance
+
+- Active project root: `D:/fb_shorts_automation_8Accounts`.
+- Private GitHub remote: `https://github.com/hhb8109/fb_shorts_automation_8Accounts.git`.
+- Other repositories must not be modified while maintaining this project.
+- Routine stability and optimization changes must be scoped, validated, committed, and pushed by the agent unless a true external blocker requires user action.

@@ -64,3 +64,10 @@ Project root: `D:/fb_shorts_automation_8Accounts`
 ## Natural-Language Operation
 
 The user gives delivery goals in natural language. The agent performs queueing, validation, bounded repair, retry, QA, and reporting internally. Ask the user only for true external blockers.
+
+## Repository Maintenance
+
+1. Maintain only `D:/fb_shorts_automation_8Accounts` for this project. Do not modify sibling or source repositories.
+2. The configured private remote is `https://github.com/hhb8109/fb_shorts_automation_8Accounts.git`.
+3. Routine stability and optimization work is agent-owned: inspect scope, read relevant rules, make focused edits, run targeted validation, review git status, commit, and push.
+4. Ask the user only for true external blockers: expired GitHub authentication, missing source media or account assets, Jianying login requirements, unavailable local-model runtime, or ambiguous/conflicting delivery scope.

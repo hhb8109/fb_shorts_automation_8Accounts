@@ -108,3 +108,11 @@ Copy-only failures repair copy only and must not trigger a recut or re-export wh
 ## Operation
 
 The user gives natural-language delivery goals. The agent performs scheduling, validation, bounded repair, retry, QA, and reporting internally. Ask only for true external blockers.
+
+## Repository Maintenance
+
+- Active repository root: `D:/fb_shorts_automation_8Accounts`.
+- Private GitHub remote: `https://github.com/hhb8109/fb_shorts_automation_8Accounts.git`.
+- Do not modify other repositories while maintaining this project.
+- Routine stability work is handled by the agent: inspect scope, edit only relevant files, run targeted validation, review git status, commit, and push to the configured private remote.
+- Ask the user only for external blockers such as expired GitHub auth, missing source media/assets, Jianying login requirements, unavailable local-model runtime, or conflicting delivery scope.

@@ -875,6 +875,32 @@
       ]
     }
   },
+  "repository_maintenance": {
+    "active_repository_root": "D:/fb_shorts_automation_8Accounts",
+    "github_remote": "https://github.com/hhb8109/fb_shorts_automation_8Accounts.git",
+    "visibility": "private",
+    "do_not_modify_other_repositories": true,
+    "agent_owns_routine_stability_maintenance": true,
+    "user_must_not_be_asked_to_run_commands_for_routine_maintenance": true,
+    "maintenance_change_requires": [
+      "scope_checked_against_active_repository_root",
+      "relevant_rules_read_before_editing",
+      "focused_code_or_rule_change_only",
+      "python_compile_or_relevant_static_validation",
+      "targeted_regression_tests_for_changed_behavior",
+      "rule_drift_or_quality_gate_when_production_rules_changed",
+      "git_status_review_before_commit",
+      "commit_to_local_main_or_task_branch",
+      "push_to_configured_private_remote"
+    ],
+    "external_blockers_requiring_user_input": [
+      "github_authentication_expired",
+      "missing_source_media_or_account_asset",
+      "jianying_interactive_login_required",
+      "local_model_runtime_unavailable",
+      "ambiguous_or_conflicting_delivery_scope"
+    ]
+  },
   "forbidden_emergency_paths": {
     "ffmpeg_concat_or_burnin_output_repair_forbidden": true,
     "formal_outputs_must_come_from_jianying_export": true,

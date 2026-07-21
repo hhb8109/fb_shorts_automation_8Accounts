@@ -42,11 +42,11 @@ The task must be idempotent and resumable. Passed account/video pairs are preser
 ```text
 pending
 preparing
-gemini_candidates_ready
+local_candidates_ready
 editorial_plan_ready
 edit_job_validated
 final_edit_evidence_ready
-gemini_final_copy_ready
+local_final_copy_ready
 final_render_job_ready
 draft_created
 exported
@@ -62,7 +62,7 @@ A later stage may not be marked complete when an earlier required stage failed.
 Automatically validate:
 
 - current machine contract parses;
-- Gemini and eight-account configs parse;
+- local-model and eight-account configs parse;
 - repair recipes parse;
 - active rule values are semantically consistent;
 - requested accounts and video IDs are valid;
@@ -96,9 +96,9 @@ For each drama:
 
 Retranscribe only when the source changed or the required subtitle cache is missing.
 
-## 6. Phase 2 — Gemini candidate generation
+## 6. Phase 2 - local-model candidate generation
 
-Gemini remains fixed for story allocation and final evidence-grounded publish copy; candidate-stage copy is disabled.
+Formal production uses local-model artifacts for story allocation and final evidence-grounded publish copy. External provider routing is forbidden for selection, visual verification, and publish copy.
 
 Generate candidates for exactly the requested account/video scope. Small shards are preferred.
 
@@ -108,13 +108,13 @@ Candidate output includes:
 - high-energy segments;
 - account-angle candidates;
 - opening candidates;
-- candidate Description;
-- candidate Pinned Comment;
-- authorized hashtags.
+- subtitle evidence references;
+- allocation manifest entries;
+- model provenance for the local model path.
 
 Candidate-stage publish copy is disabled. Final copy is generated only from locked final-edit evidence.
 
-If Gemini JSON fails:
+If local-model JSON fails:
 
 1. repair JSON formatting without inventing content;
 2. retry the same scope once;
@@ -122,13 +122,11 @@ If Gemini JSON fails:
 4. retry one account/video;
 5. record an incident if retries were required.
 
-Do not silently replace Gemini candidate output with generic copy.
+Do not silently replace local-model candidate output with generic copy or synthetic story facts.
 
-## 7. Phase 3 — Codex Editorial Plan
+## 7. Phase 3 - deterministic Editorial Plan
 
-The planner may be Codex 5.5, 5.6, or an approved third-party API.
-
-All planners use `CODEX_STORY_PLANNING_PROMPT.md` and the same Editorial Plan schema.
+The planner projects and repairs local-model candidates into the shared Editorial Plan schema. Models produce candidates only; deterministic gates sign readiness.
 
 The plan must contain every requested account/video pair and no requirement for unrequested pairs.
 
@@ -144,7 +142,7 @@ The plan must define:
 - ending;
 - screen hook;
 - narration where required;
-- real model provenance.
+- real local-model provenance.
 
 ## 8. Phase 4 — editorial continuity gate
 
@@ -194,7 +192,7 @@ The Edit Job must retain:
 - allocation tier;
 - controlled reuse declaration;
 - continuity assessment;
-- planner provenance.
+- local-model provenance.
 
 Do not finalize publish copy yet.
 
@@ -227,11 +225,11 @@ Rules:
 - Visual-only facts require keyframe or equivalent verification.
 - About text alone cannot prove an event appears in the video.
 
-## 11. Phase 7 — Gemini final copy reconciliation
+## 11. Phase 7 - local final copy reconciliation
 
-Send one account/video evidence package at a time to Gemini.
+Send one account/video evidence package at a time to `scripts/local_final_copy_reconcile.py`.
 
-Gemini returns:
+The local final-copy reconciliation returns:
 
 - exactly three Description sentences;
 - evidence IDs for each sentence;
@@ -247,7 +245,7 @@ Required industry tail:
 #ShortDrama #MiniSeries #BingeWatch #PlotTwist #MoboReels
 ```
 
-Gemini may not use other-account evidence or unused whole-drama events.
+Final copy may not use other-account evidence or unused whole-drama events.
 
 ## 12. Phase 8 — final copy evidence gate
 
@@ -522,7 +520,7 @@ Successful new repair behavior must be converted into a regression test before b
 
 `scripts/deliver_accounts.py` 在生成最终 timeline 时必须：
 
-1. 强制覆盖旧 plan/Gemini 坐标，将 `ScreenHookLine1` 与 `ScreenHookFire` 写为 `transform_y=-0.6710416667`。
+1. 强制覆盖旧 plan/外部模型坐标，将 `ScreenHookLine1` 与 `ScreenHookFire` 写为 `transform_y=-0.6710416667`。
 2. 将 `ScreenHookLine2` 写为 `transform_y=-0.78125`。
 3. 保持三条 Hook 轨道为 0-3 秒。
 4. 历史 `post_hook` 箭头组已停用；第 3 秒 Hook 文字消失时不得切断剧情。
