@@ -37,6 +37,16 @@ Project root: `D:/fb_shorts_automation_8Accounts`
 5. Boundary booleans are never trusted alone. Gates recheck exact subtitle ranges, sentence/action boundaries, continuity, CTA evidence binding, account coverage, and source overlap.
 6. Before any Jianying draft/export, `validate_pre_export_account_batch()` must validate the exact compiled render jobs for the requested account/video matrix.
 
+## Token-Light Formal Workflow
+
+1. Default first read for production orientation is `scripts/formal_read_state.py`; do not open full candidate, QA, render-job, or subtitle-evidence files unless the compact state or a slice tool cannot answer the specific question.
+2. Use `scripts/formal_read_slice.py` for single candidate, subtitle evidence, final-edit evidence, and render-job slices.
+3. Use `scripts/formal_read_qa_failures.py` for failed-only QA summaries instead of reading full QA reports.
+4. Use `scripts/formal_hook_index.py` to persist and read compact hook candidates after global discovery.
+5. Hook discovery is the exception to local slicing: initial hook selection must keep global source visibility over subtitles, story context, action candidates, and visual evidence. Do not select hooks from local slices only.
+6. Token savings must not weaken hook gates: first-frame conflict, physical-action multi-frame evidence, return-beyond-preview, source-grounded cliffhanger, and same-account overlap checks remain blocking.
+7. Repair scope defaults to one `video_id` plus one `account_id`; cross-scope repairs require a deterministic gate to report a cross-scope issue.
+
 ## Publish Copy
 
 1. Publish copy is retained.

@@ -972,6 +972,63 @@
       ]
     }
   },
+  "token_light_state_workflow": {
+    "active": true,
+    "version": "2026-08-07-token-light-state-v1",
+    "purpose": "Reduce Codex context cost by exposing compact state, slices, hook indexes, and failed-only QA without weakening formal gates or changing production video format.",
+    "production_video_format_unchanged": true,
+    "must_not_change": [
+      "8-account formal production format",
+      "short_NNN dynamic short ids",
+      "50-60 second dynamic short duration including final black CTA",
+      "four-emotion-unit cycle",
+      "flash-forward, cause flashback, return-beyond-preview, source-grounded cliffhanger structure",
+      "Jianying export provenance requirement",
+      "publish-copy evidence coverage"
+    ],
+    "default_first_read_tool": "scripts/formal_read_state.py",
+    "large_artifact_reads_forbidden_by_default": true,
+    "large_artifact_read_allowed_only_for": [
+      "initial global hook discovery or story understanding",
+      "schema migration",
+      "corrupt or unreadable slice output diagnosis",
+      "missing slice-tool coverage"
+    ],
+    "slice_tools": {
+      "candidate_slice": "scripts/formal_read_slice.py --kind candidate",
+      "subtitle_evidence_slice": "scripts/formal_read_slice.py --kind evidence",
+      "final_edit_evidence_slice": "scripts/formal_read_slice.py --kind final-evidence",
+      "render_job_slice": "scripts/formal_read_slice.py --kind render-job",
+      "failed_qa_compact_read": "scripts/formal_read_qa_failures.py",
+      "hook_candidate_index": "scripts/formal_hook_index.py"
+    },
+    "repair_scope_policy": {
+      "full_plan_regeneration_forbidden_by_default": true,
+      "default_repair_unit": "one video_id plus one account_id",
+      "cross_scope_repair_allowed_only_when_deterministic_gate_reports_cross_scope_failure": true,
+      "failed_fields_only": true,
+      "compact_failure_report_required": true
+    },
+    "hook_quality_protection": {
+      "hook_discovery_must_keep_global_source_view": true,
+      "hook_selection_from_local_slices_only_forbidden": true,
+      "complete_subtitle_timeline_allowed_for_initial_hook_indexing": true,
+      "post_discovery_reads_should_use_hook_candidate_index": true,
+      "hook_candidate_index_path": "ai_assists/local_model/{drama_folder_name}/hook_candidate_index.jsonl",
+      "hook_index_is_state_not_authority": true,
+      "deterministic_gates_still_recheck_source_truth": true,
+      "token_saving_must_not_relax_opening_visual_verification": true,
+      "token_saving_must_not_relax_physical_action_multiframe_evidence": true,
+      "token_saving_must_not_relax_return_beyond_preview_or_cliffhanger_gates": true
+    },
+    "chatcut_style_state_model": {
+      "read_compact_state_before_large_files": true,
+      "read_one_slice_before_one_patch": true,
+      "separate_structure_validation_from_visual_proof": true,
+      "stable_error_code_preferred_over_long_log_context": true,
+      "generation_or_export_jobs_report_status_not_full_logs": true
+    }
+  },
   "repository_maintenance": {
     "active_repository_root": "D:/fb_shorts_automation_8Accounts",
     "github_remote": "https://github.com/hhb8109/fb_shorts_automation_8Accounts.git",

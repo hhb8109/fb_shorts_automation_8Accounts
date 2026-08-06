@@ -1,6 +1,6 @@
 {
   "ruleset_name": "codex_token_budget_rules",
-  "version": "2026-06-18",
+  "version": "2026-08-07-token-light-state-v1",
   "status": "active",
   "goal": "Avoid repeated full Codex creative regeneration.",
   "principles": {
@@ -9,6 +9,42 @@
     "full_plan_regeneration_forbidden_by_default": true,
     "repair_only_failed_fields": true,
     "compact_failure_report_required": true
+  },
+  "state_tooling_policy": {
+    "default_first_read": "scripts/formal_read_state.py",
+    "large_artifact_reads_forbidden_by_default": true,
+    "large_artifact_read_requires": [
+      "missing_slice_tool_coverage",
+      "hook_discovery_or_story_understanding_stage",
+      "schema_migration_or_corruption_diagnosis"
+    ],
+    "candidate_slice_tool": "scripts/formal_read_slice.py --kind candidate",
+    "evidence_slice_tool": "scripts/formal_read_slice.py --kind evidence",
+    "final_evidence_slice_tool": "scripts/formal_read_slice.py --kind final-evidence",
+    "render_job_slice_tool": "scripts/formal_read_slice.py --kind render-job",
+    "qa_failure_tool": "scripts/formal_read_qa_failures.py",
+    "hook_index_tool": "scripts/formal_hook_index.py",
+    "default_output_budget_kb": 4,
+    "single_scope_repair_unit": "one video_id plus one account_id unless a deterministic gate reports cross-scope failure"
+  },
+  "hook_token_safety_policy": {
+    "hook_discovery_must_keep_global_source_view": true,
+    "do_not_select_hooks_from_local_slices_only": true,
+    "complete_subtitle_timeline_allowed_for_initial_hook_indexing": true,
+    "post_discovery_reads_should_use_hook_candidate_index": true,
+    "hook_candidate_index_path": "ai_assists/local_model/{drama_folder_name}/hook_candidate_index.jsonl",
+    "hook_index_must_preserve": [
+      "first_frame_conflict",
+      "trigger_conflict_or_action",
+      "reaction_or_consequence",
+      "subtitle_or_visual_evidence",
+      "physical_action_certification",
+      "emotion_unit_fit",
+      "return_beyond_preview_possible",
+      "cliffhanger_linkage",
+      "same_account_overlap_risk"
+    ],
+    "token_savings_must_not_relax_hook_gates": true
   },
   "codex_usage_policy": {
     "first_pass": "Codex generates the full structured plan once.",
