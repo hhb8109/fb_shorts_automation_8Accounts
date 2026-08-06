@@ -143,6 +143,22 @@ def candidate_body_intervals(item: dict[str, Any]) -> list[tuple[str, float, flo
     return intervals
 
 
+def candidate_story_unit_keys(item: dict[str, Any]) -> set[str]:
+    keys: set[str] = set()
+    for segment in item.get("segments", []) or []:
+        if not isinstance(segment, dict):
+            continue
+        key = str(
+            segment.get("story_source_unit_id")
+            or segment.get("source_file")
+            or segment.get("episode_id")
+            or ""
+        ).strip()
+        if key:
+            keys.add(key)
+    return keys
+
+
 def interval_overlap_seconds(left: list[tuple[str, float, float]], right: list[tuple[str, float, float]]) -> float:
     return sum(
         max(0.0, min(end_a, end_b) - max(start_a, start_b))
@@ -490,11 +506,7 @@ def validate_candidate_quality(data: dict[str, Any], expected: set[tuple[str, st
                         issues.append(f"{prefix}:cta_duration_outside_2_to_3_seconds")
                 except (TypeError, ValueError, KeyError):
                     issues.append(f"{prefix}:cta_duration_invalid")
-                if expected_emotion == "identity_reversal" and len({
-                    str(segment.get("source_file") or segment.get("episode_id") or "")
-                    for segment in candidate_segments or []
-                    if isinstance(segment, dict)
-                }) < 2:
+                if expected_emotion == "identity_reversal" and len(candidate_story_unit_keys(item)) < 2:
                     issues.append(f"{prefix}:identity_reversal_cross_episode_contrast_required")
 
         cover_text = str(item.get("cover_text", "")).strip()

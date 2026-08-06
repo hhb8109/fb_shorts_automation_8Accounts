@@ -46,6 +46,14 @@
     ],
     "token_savings_must_not_relax_hook_gates": true
   },
+  "merged_long_source_policy": {
+    "active": true,
+    "single_long_mp4_may_contain_multiple_original_episodes": true,
+    "story_source_unit_id_required_for_source_internal_chapters": true,
+    "true_clip_timecodes_must_remain_source_file_local_start_local_end": true,
+    "same_account_overlap_still_measured_by_true_source_seconds": true,
+    "three_short_selection_must_follow_hook_and_story_beat_logic_before_spacing": true
+  },
   "codex_usage_policy": {
     "first_pass": "Codex generates the full structured plan once.",
     "local_pass": "Local scripts validate plan gates without asking Codex to rewrite.",

@@ -1021,6 +1021,22 @@
       "token_saving_must_not_relax_physical_action_multiframe_evidence": true,
       "token_saving_must_not_relax_return_beyond_preview_or_cliffhanger_gates": true
     },
+    "merged_long_source_policy": {
+      "active": true,
+      "user_source_mode": "The user may provide one long MP4 made by concatenating the original short-drama episodes.",
+      "true_source_coordinates_must_remain": [
+        "source_file",
+        "local_start_seconds",
+        "local_end_seconds"
+      ],
+      "story_unit_field": "story_source_unit_id",
+      "story_unit_purpose": "Represent a source-internal story chapter/window for hook selection, identity reversal contrast, and cross-stage bridge validation when a single physical MP4 contains multiple original episodes.",
+      "story_unit_must_not_change剪辑_timecodes": true,
+      "same_account_overlap_still_uses_true_source_file_and_seconds": true,
+      "hook_selection_must_use_hook_and_story_beat_quality_before_spacing": true,
+      "mechanical_spacing_without_hook_or_story_logic_forbidden": true,
+      "identity_reversal_cross_episode_contrast_may_use_distinct_story_source_unit_ids_when_source_file_is_a_merged_long_video": true
+    },
     "chatcut_style_state_model": {
       "read_compact_state_before_large_files": true,
       "read_one_slice_before_one_patch": true,

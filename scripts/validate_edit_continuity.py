@@ -224,6 +224,14 @@ def _source_key(segment: dict[str, Any]) -> str:
     return _text(segment.get("source_file") or segment.get("episode_id")).lower().replace("\\", "/")
 
 
+def _story_unit_key(segment: dict[str, Any]) -> str:
+    return _text(
+        segment.get("story_source_unit_id")
+        or segment.get("source_file")
+        or segment.get("episode_id")
+    ).lower().replace("\\", "/")
+
+
 def _segment_times(segment: dict[str, Any]) -> tuple[float, float]:
     start = float(segment.get("local_start_seconds"))
     end_value = segment.get("local_end_seconds")
@@ -369,7 +377,7 @@ def validate_video(video: dict[str, Any], account_id: str = "") -> list[str]:
                 issues.append(f"{prefix}:segment_{index + 1}_timecode_invalid")
 
     if is_short_video_id(video_id) and segments:
-        episode_keys = [_source_key(segment) for segment in segments if isinstance(segment, dict)]
+        episode_keys = [_story_unit_key(segment) for segment in segments if isinstance(segment, dict)]
         if len(set(episode_keys)) > 3:
             issues.append(f"{prefix}:short_video_source_episode_count_exceeds_3")
         if len(set(episode_keys)) > 1:
@@ -547,9 +555,9 @@ def validate_video(video: dict[str, Any], account_id: str = "") -> list[str]:
             )
             source_count = len(
                 {
-                    _source_key(segment)
+                    _story_unit_key(segment)
                     for segment in segments
-                    if isinstance(segment, dict) and _source_key(segment)
+                    if isinstance(segment, dict) and _story_unit_key(segment)
                 }
             )
             bridge = video.get("cross_episode_bridge")
@@ -658,7 +666,7 @@ def validate_video(video: dict[str, Any], account_id: str = "") -> list[str]:
                 issues.append(f"{prefix}:story_end_plus_cta_does_not_match_final_duration")
         except (TypeError, ValueError, KeyError):
             issues.append(f"{prefix}:cliffhanger_timing_invalid")
-        if expected_emotion == "identity_reversal" and len({_source_key(s) for s in segments if isinstance(s, dict)}) < 2:
+        if expected_emotion == "identity_reversal" and len({_story_unit_key(s) for s in segments if isinstance(s, dict)}) < 2:
             issues.append(f"{prefix}:identity_reversal_cross_episode_contrast_required")
 
         preview_id = _text(monetization.get("flashforward_hook_segment_id"))

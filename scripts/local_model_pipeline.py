@@ -16,7 +16,8 @@ INBOX_ROOT = Path("D:/inbox_8Accounts")
 CANDIDATE_ROOT = ROOT / "ai_assists" / "local_model"
 CODEX_PLAN_ROOT = ROOT / "codex_plans"
 VISUAL_EVIDENCE_ROOT = ROOT / "qa_reports" / "opening_visual_evidence"
-PIPELINE_VERSION = "2026-07-21-local-model-selection-v1"
+PIPELINE_VERSION = "2026-08-07-merged-source-story-units-v1"
+MERGED_SOURCE_UNIT_SECONDS = 180.0
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -117,11 +118,19 @@ def build_subtitle_evidence(drama: str) -> dict[str, Any]:
     episodes = list(story.get("episodes", []) or [])
     if not episodes:
         raise ValueError("combined_story.json has no episodes")
+    merged_long_source = len(episodes) == 1 and float(episodes[0].get("duration_seconds", 0) or 0) >= 600
     rows: list[dict[str, Any]] = []
     for record in parse_srt(paths["combined_srt"].read_text(encoding="utf-8-sig")):
         episode = episode_for_time(episodes, float(record["global_start_seconds"]))
         episode_id = str(episode.get("episode_id") or "")
         offset = float(episode.get("global_start_seconds", 0))
+        local_start = round(float(record["global_start_seconds"]) - offset, 3)
+        local_end = round(float(record["global_end_seconds"]) - offset, 3)
+        if merged_long_source:
+            unit_index = int(local_start // MERGED_SOURCE_UNIT_SECONDS) + 1
+            story_source_unit_id = f"{episode_id}_U{unit_index:02d}"
+        else:
+            story_source_unit_id = episode_id
         rows.append({
             "evidence_id": f"SUB_{episode_id}_{int(record['source_srt_index']):05d}",
             "episode_id": episode_id,
@@ -129,8 +138,10 @@ def build_subtitle_evidence(drama: str) -> dict[str, Any]:
             "source_file": episode.get("source_file"),
             "global_start_seconds": record["global_start_seconds"],
             "global_end_seconds": record["global_end_seconds"],
-            "local_start_seconds": round(float(record["global_start_seconds"]) - offset, 3),
-            "local_end_seconds": round(float(record["global_end_seconds"]) - offset, 3),
+            "local_start_seconds": local_start,
+            "local_end_seconds": local_end,
+            "story_source_unit_id": story_source_unit_id,
+            "merged_long_source": merged_long_source,
             "subtitle_text": record["subtitle_text"],
             "sentence_start_boundary": True,
             "sentence_end_boundary": True,
@@ -180,11 +191,30 @@ def grouped_by_episode(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, A
     return {key: value for key, value in grouped.items() if key and value}
 
 
+def grouped_by_story_unit(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        key = str(row.get("story_source_unit_id") or row.get("episode_id") or "")
+        if key:
+            grouped.setdefault(key, []).append(row)
+    for values in grouped.values():
+        values.sort(key=lambda item: float(item.get("local_start_seconds", 0)))
+    return {key: value for key, value in grouped.items() if key and value}
+
+
 def source_for(rows: list[dict[str, Any]], episode_id: str) -> str:
     for row in rows:
         if row.get("episode_id") == episode_id:
             return str(row.get("source_file") or "")
     return ""
+
+
+def row_episode_id(row: dict[str, Any]) -> str:
+    return str(row.get("episode_id") or "")
+
+
+def row_story_unit_id(row: dict[str, Any]) -> str:
+    return str(row.get("story_source_unit_id") or row.get("episode_id") or "")
 
 
 def eligible_episodes(grouped: dict[str, list[dict[str, Any]]], max_single_subtitle_seconds: float) -> list[str]:
@@ -249,12 +279,16 @@ def window_for_episode(rows: list[dict[str, Any]], preferred_index: int, target:
     return round(start, 3), round(end, 3), quotes[:6] or ["Selected complete subtitle unit."]
 
 
-def segment(rows: list[dict[str, Any]], segment_id: str, episode_id: str, start: float, end: float, function: str, quotes: list[str]) -> dict[str, Any]:
+def segment(rows: list[dict[str, Any]], segment_id: str, unit_rows: list[dict[str, Any]], start: float, end: float, function: str, quotes: list[str]) -> dict[str, Any]:
+    first = unit_rows[0] if unit_rows else {}
+    episode_id = row_episode_id(first)
     duration = round(end - start, 3)
     return {
         "segment_id": segment_id,
         "episode_id": episode_id,
-        "source_file": source_for(rows, episode_id),
+        "story_source_unit_id": row_story_unit_id(first),
+        "merged_long_source": bool(first.get("merged_long_source")),
+        "source_file": str(first.get("source_file") or source_for(rows, episode_id)),
         "local_start_seconds": start,
         "local_end_seconds": end,
         "duration_seconds": duration,
@@ -385,30 +419,90 @@ def account_angles() -> dict[str, str]:
     return {str(key): str(value) for key, value in (rules.get("account_angles") or {}).items()}
 
 
-def candidate_for(rows: list[dict[str, Any]], drama: str, account_id: str, video_id: str, video_offset: int) -> dict[str, Any]:
-    grouped = grouped_by_episode(rows)
-    episodes = list(grouped)
-    hook_episodes = eligible_episodes(grouped, 4.2)
-    body_episodes = eligible_episodes(grouped, 14.5)
-    account_number = int(account_id.rsplit("_", 1)[-1])
-    base = (account_number - 1) * 9 + video_offset * 3
-    selected_episodes = [
-        pick_episode(hook_episodes, base),
-        pick_episode(body_episodes, base + 1),
-        pick_episode(body_episodes, base + 2),
-        pick_episode(body_episodes, base + 1),
-        pick_episode(body_episodes, base + 2),
+HOOK_KEYWORDS = re.compile(
+    r"(?i)\b(coffin|wake|wakes|dug|blood|dead|dying|ancestor|undead|vampire|"
+    r"wolf|sovereign|traitor|artifact|magic|master|teach|mortal|impossible|"
+    r"throw up|put me down|bring her|descendant|phylactery|kill|betray)\b|[!?]"
+)
+
+
+def hook_score(rows: list[dict[str, Any]]) -> int:
+    text = " ".join(str(row.get("subtitle_text") or "") for row in rows[:4])
+    return len(HOOK_KEYWORDS.findall(text)) * 5 + min(20, len(text.split()))
+
+
+def story_units_by_quality(rows: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, Any]]]]:
+    grouped = grouped_by_story_unit(rows)
+    units = [
+        (unit_id, values)
+        for unit_id, values in grouped.items()
+        if len(values) >= 10
     ]
+    units.sort(
+        key=lambda pair: (
+            -max(hook_score(pair[1][index:index + 4]) for index in range(0, max(1, len(pair[1]) - 3))),
+            float(pair[1][0].get("local_start_seconds", 0)),
+        )
+    )
+    return units or list(grouped.items())
+
+
+def pick_story_unit(units: list[tuple[str, list[dict[str, Any]]]], account_number: int, video_offset: int, segment_index: int) -> tuple[str, list[dict[str, Any]]]:
+    if not units:
+        raise ValueError("empty story unit pool")
+    # Video role dominates the selection, account number only rotates within
+    # nearby high-quality units. This keeps hook/story logic ahead of spacing.
+    base = video_offset * 3 + (segment_index - 1)
+    rotation = (account_number - 1) % min(len(units), 3)
+    return units[(base + rotation) % len(units)]
+
+
+def preferred_hook_index(unit_rows: list[dict[str, Any]], account_number: int, video_offset: int) -> int:
+    best: tuple[int, int] | None = None
+    upper = max(1, len(unit_rows) - 3)
+    for index in range(upper):
+        score = hook_score(unit_rows[index:index + 4])
+        score -= abs(index - ((account_number + video_offset) % max(1, upper))) // 8
+        if best is None or score > best[0]:
+            best = (score, index)
+    return best[1] if best else 0
+
+
+def candidate_for(rows: list[dict[str, Any]], drama: str, account_id: str, video_id: str, video_offset: int) -> dict[str, Any]:
+    units = story_units_by_quality(rows)
+    account_number = int(account_id.rsplit("_", 1)[-1])
     segments = []
     evidence_texts = []
-    for index, episode_id in enumerate(selected_episodes, start=1):
-        episode_rows = grouped[episode_id]
-        preferred = int((index * len(episode_rows) / 7) + (account_number - 1) * 3 + video_offset * 2) % max(1, len(episode_rows))
+    selected_unit_ids: list[str] = []
+    unit_roles = {
+        1: 1,  # flash-forward hook
+        2: 2,  # cause flashback
+        3: 2,  # cause flashback continuation
+        4: 1,  # return beyond preview
+        5: 3,  # final source-grounded cliffhanger
+    }
+    for index in range(1, 6):
+        unit_id, unit_rows = pick_story_unit(units, account_number, video_offset, unit_roles[index])
+        selected_unit_ids.append(unit_id)
+        if index == 1:
+            preferred = preferred_hook_index(unit_rows, account_number, video_offset)
+        elif index == 4:
+            # Return to the opening story unit, but advance beyond the preview.
+            preferred = min(
+                max(0, len(unit_rows) - 8),
+                preferred_hook_index(unit_rows, account_number, video_offset) + 4,
+            )
+        else:
+            # Keep body windows inside the selected story unit but away from the
+            # opening hook, preserving story beat quality before dedupe spacing.
+            fraction = 0.28 if index in {2, 5} else 0.52
+            preferred = int(fraction * len(unit_rows) + account_number * 2 + video_offset * 3)
+            preferred = min(max(0, preferred), max(0, len(unit_rows) - 12))
         target = 4.0 if index == 1 else 13.0
         minimum = 3.2 if index == 1 else 11.2
-        start, end, quotes = window_for_episode(episode_rows, preferred, target=target, minimum=minimum)
+        start, end, quotes = window_for_episode(unit_rows, preferred, target=target, minimum=minimum)
         function = "opening_hook" if index == 1 else "cliffhanger" if index == 5 else "escalation"
-        segments.append(segment(rows, f"S{index}", episode_id, start, end, function, quotes))
+        segments.append(segment(rows, f"S{index}", unit_rows, start, end, function, quotes))
         evidence_texts.append(" ".join(quotes[:2]))
     story_duration = round(sum(float(item["duration_seconds"]) for item in segments), 3)
     cta_seconds = 2.5 if is_short_video_id(video_id) else 2.5
@@ -488,6 +582,8 @@ def candidate_for(rows: list[dict[str, Any]], drama: str, account_id: str, video
         "account_id": account_id,
         "video_id": video_id,
         "story_family_id": f"{account_id}_{video_id}_family",
+        "source_selection_method": "hook_story_unit_quality_then_overlap_gate",
+        "selected_story_source_unit_ids": selected_unit_ids,
         "primary_event": evidence_texts[0][:120],
         "main_conflict": conflict,
         "account_angle": angle,
@@ -608,6 +704,8 @@ def candidate_for(rows: list[dict[str, Any]], drama: str, account_id: str, video
         "cross_episode_bridge": {
             "same_conflict_chain": True,
             "bridge_evidence": " / ".join(text for text in evidence_texts[:3] if text)[:500],
+            "story_source_unit_ids": selected_unit_ids,
+            "merged_long_source_bridge": any(bool(segment.get("merged_long_source")) for segment in segments),
         },
         "00_screen_hook": {
             "line_1_text": "CHAINED LUNA",
